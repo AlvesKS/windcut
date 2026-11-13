@@ -19,7 +19,8 @@ run_fda_analysis(
   n_time_grid = 300,
   reference_group = NULL,
   comparison_group = NULL,
-  quiet = TRUE
+  quiet = TRUE,
+  min_interval_length = 1
 )
 }
 \arguments{
@@ -36,7 +37,8 @@ run_fda_analysis(
 \item{value_labels}{Optional named character vector or data frame with
 \code{variable} and \code{label} columns used for plot labels.}
 
-\item{alpha}{One or more significance levels used to extract intervals.}
+\item{alpha}{One or more significance levels used to extract intervals from
+the same set of corrected permutation p-values for each variable.}
 
 \item{n_permutations}{Number of permutations used by the interval-wise test.}
 
@@ -60,6 +62,12 @@ is used.}
 
 \item{quiet}{Logical; if \code{TRUE}, suppresses routine console output emitted by
 \code{fdatest::ITP2bspline()}.}
+
+\item{min_interval_length}{Minimum number of consecutive tested time points
+required for an interval to be retained. For daily series, this is the
+minimum number of consecutive days. Defaults to \code{1}, which retains every
+run that crosses the corrected p-value threshold. This post-test filter
+does not alter the corrected p-values.}
 }
 \value{
 A \code{windcut_fda_analysis} object with matrices, summaries,

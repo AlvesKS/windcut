@@ -70,7 +70,10 @@ features <- window_pane(
   windows = windows,
   reference_col = "assessment_time",
   id_col = "site_id",
-  response_col = "disease_intensity"
+  response_col = "disease_intensity",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  statistics = list(temp = c("mean", "min", "max"), rh = "mean",
+                    rain = "sum", leaf_wetness = "sum")
 )
 
 correlation_screen <- screen_feature_correlations(

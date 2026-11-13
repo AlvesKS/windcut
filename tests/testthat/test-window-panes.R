@@ -111,6 +111,8 @@ test_that("scan_windows returns one row per candidate window", {
     weather = weather,
     reference_time = as.POSIXct("2024-01-10 00:00:00", tz = "UTC"),
     windows = windows,
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
   )
 
@@ -126,6 +128,8 @@ test_that("scan_windows accepts a general reference time", {
     weather = weather,
     reference_time = as.POSIXct("2024-01-10 00:00:00", tz = "UTC"),
     windows = windows,
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
   )
 
@@ -141,6 +145,7 @@ test_that("scan_windows accepts user-selected statistics", {
     weather = weather,
     reference_time = as.POSIXct("2024-01-10 00:00:00", tz = "UTC"),
     windows = windows,
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = c("mean", "median", "max")
   )
 
@@ -160,11 +165,11 @@ test_that("scan_windows accepts arbitrary weather columns and custom statistics"
     reference_time = as.POSIXct("2024-01-10 00:00:00", tz = "UTC"),
     windows = windows,
     weather_cols = c("temp2m", "prectot", "sradiation"),
-    statistics = list(
+    statistics = setNames(rep(list(list(
       avg = "mean",
       spread = stats::sd,
       p90 = function(x, na.rm = TRUE) stats::quantile(x, probs = 0.9, na.rm = na.rm)
-    )
+    )), 3), c("temp2m", "prectot", "sradiation"))
   )
 
   expect_true(all(c("temp2m_avg", "prectot_spread", "sradiation_p90") %in% names(scanned)))
@@ -185,10 +190,8 @@ test_that("scan_windows accepts custom weather column names", {
     reference_time = as.POSIXct("2024-01-10 00:00:00", tz = "UTC"),
     windows = windows,
     time_col = "timestamp",
-    temp_col = "air_temp",
-    rh_col = "rel_humidity",
-    rain_col = "rainfall",
-    leaf_wetness_col = "wet_hours"
+    weather_cols = c(temp = "air_temp", rh = "rel_humidity", rain = "rainfall", leaf_wetness = "wet_hours"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum")
   )
 
   expect_equal(nrow(scanned), nrow(windows))
@@ -211,6 +214,8 @@ test_that("window_pane builds a model-ready wide table", {
     reference_col = "assessment_time",
     id_col = "assessment_id",
     response_col = "disease_intensity",
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
   )
 
@@ -234,6 +239,7 @@ test_that("window_pane uses selected statistics in feature names", {
     windows = windows,
     reference_col = "assessment_time",
     id_col = "assessment_id",
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = c("median", "sum")
   )
 
@@ -259,7 +265,10 @@ test_that("window_pane supports named arbitrary weather columns", {
     reference_col = "assessment_time",
     id_col = "assessment_id",
     weather_cols = c(air_temp = "temp2m", solar = "sradiation"),
-    statistics = list(mean = mean, sd = stats::sd)
+    statistics = list(
+      air_temp = list(mean = mean, sd = stats::sd),
+      solar = list(mean = mean, sd = stats::sd)
+    )
   )
 
   expect_true("air_temp_mean_window_p01_p03" %in% names(features))
@@ -295,6 +304,7 @@ test_that("threshold counts are regular statistics", {
     weather = weather,
     reference_time = as.POSIXct("2024-01-10 00:00:00", tz = "UTC"),
     windows = windows,
+    weather_cols = "rh",
     statistics = list(
       rh = list(hours_at_or_above_90 = count_at_or_above(90))
     )
@@ -329,6 +339,8 @@ test_that("window_pane can use site-specific reference dates", {
     reference_col = "planting_time",
     id_col = "site_id",
     response_col = "disease_intensity",
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
   )
 
@@ -369,10 +381,8 @@ test_that("window_pane accepts custom weather column names", {
     id_col = "site_id",
     response_col = "disease_intensity",
     time_col = "timestamp",
-    temp_col = "air_temp",
-    rh_col = "rel_humidity",
-    rain_col = "rainfall",
-    leaf_wetness_col = "wet_hours"
+    weather_cols = c(temp = "air_temp", rh = "rel_humidity", rain = "rainfall", leaf_wetness = "wet_hours"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum")
   )
 
   expect_equal(nrow(features), 3)
@@ -401,6 +411,8 @@ test_that("window_pane can infer reference_col from windows metadata", {
     assessments = references,
     windows = windows,
     id_col = "site_id",
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
   )
 
@@ -422,6 +434,8 @@ test_that("window_pane validates id and response columns clearly", {
       assessments = assessments,
       windows = windows,
       reference_col = "assessment_time",
+      weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+      statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
       id_col = "site_id"
     ),
     "`id_col` 'site_id' was not found in `assessments`."
@@ -436,6 +450,8 @@ test_that("window_pane validates id and response columns clearly", {
       ),
       windows = windows,
       reference_col = "assessment_time",
+      weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+      statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
       id_col = "assessment_id"
     )
   ))
@@ -446,6 +462,8 @@ test_that("window_pane validates id and response columns clearly", {
       assessments = assessments,
       windows = windows,
       reference_col = "assessment_time",
+      weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+      statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
       response_col = "missing_response"
     ),
     "`response_col` 'missing_response' was not found in `assessments`."
@@ -468,6 +486,8 @@ test_that("screen_window_features ranks window features by association", {
     windows = windows,
     reference_col = "assessment_time",
     id_col = "site_id",
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+    statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     response_col = "disease_intensity"
   )
 

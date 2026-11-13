@@ -237,6 +237,13 @@ features <- window_pane(
   id_col = "site_id",
   response_col = "disease_intensity",
   unit = "days",
+  weather_cols = c(
+    "daily_mean_temp",
+    "daily_mean_rh",
+    "daily_vpd",
+    "daily_sum_rain",
+    "daily_leaf_wetness_est"
+  ),
   statistics = summary_statistics
 )
 

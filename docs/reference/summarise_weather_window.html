@@ -9,7 +9,7 @@ weather time series."><meta property="og:image" content="https://alvesks.github.
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@ weather time series."><meta property="og:image" content="https://alvesks.github.
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Summarise Weather Inside a Single Window</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/AlvesKS/windcut/blob/HEAD/R/summarise_weather_window.R" class="external-link"><code>R/summarise_weather_window.R</code></a></small>
       <div class="d-none name"><code>summarise_weather_window.Rd</code></div>
     </div>
 
@@ -59,59 +59,37 @@ weather time series.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">summarise_weather_window</span><span class="op">(</span></span>
-<span>  <span class="va">weather</span>,</span>
-<span>  weather_cols <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  temp_col <span class="op">=</span> <span class="st">"temp"</span>,</span>
-<span>  rh_col <span class="op">=</span> <span class="st">"rh"</span>,</span>
-<span>  rain_col <span class="op">=</span> <span class="st">"rain"</span>,</span>
-<span>  leaf_wetness_col <span class="op">=</span> <span class="st">"leaf_wetness"</span>,</span>
-<span>  statistics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    temp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span><span class="op">)</span>,</span>
-<span>    rh <span class="op">=</span> <span class="st">"mean"</span>,</span>
-<span>    rain <span class="op">=</span> <span class="st">"sum"</span>,</span>
-<span>    leaf_wetness <span class="op">=</span> <span class="st">"sum"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">summarise_weather_window</span><span class="op">(</span><span class="va">weather</span>, <span class="va">weather_cols</span>, <span class="va">statistics</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-weather">weather<a class="anchor" aria-label="anchor" href="#arg-weather"></a></dt>
 <dd><p>A validated weather data frame.</p></dd>
 
 
-  <dt id="arg-weather-cols">weather_cols<a class="anchor" aria-label="anchor" href="#arg-weather-cols"></a></dt>
-<dd><p>Character vector of weather columns to summarize. If
-named, the names are used in the output feature names.</p></dd>
+<dt id="arg-weather-cols">weather_cols<a class="anchor" aria-label="anchor" href="#arg-weather-cols"></a></dt>
+<dd><p>Required character vector of existing numeric weather
+columns. Column names must be unique, non-missing, and non-empty. If named,
+every entry must have a unique, non-missing, non-empty output alias;
+<code>.conditions</code> is reserved. No columns are inferred. Use <code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>
+explicitly for condition-only summaries.</p></dd>
 
 
-  <dt id="arg-temp-col">temp_col<a class="anchor" aria-label="anchor" href="#arg-temp-col"></a></dt>
-<dd><p>Name of the temperature column.</p></dd>
-
-
-  <dt id="arg-rh-col">rh_col<a class="anchor" aria-label="anchor" href="#arg-rh-col"></a></dt>
-<dd><p>Name of the relative humidity column.</p></dd>
-
-
-  <dt id="arg-rain-col">rain_col<a class="anchor" aria-label="anchor" href="#arg-rain-col"></a></dt>
-<dd><p>Name of the rainfall column.</p></dd>
-
-
-  <dt id="arg-leaf-wetness-col">leaf_wetness_col<a class="anchor" aria-label="anchor" href="#arg-leaf-wetness-col"></a></dt>
-<dd><p>Name of the leaf wetness column.</p></dd>
-
-
-  <dt id="arg-statistics">statistics<a class="anchor" aria-label="anchor" href="#arg-statistics"></a></dt>
-<dd><p>Summary statistics to compute. Use a character vector to
+<dt id="arg-statistics">statistics<a class="anchor" aria-label="anchor" href="#arg-statistics"></a></dt>
+<dd><p>Required summary specification. Use a non-empty character vector to
 apply the same statistics to all <code>weather_cols</code>, such as
-<code>c("mean", "sd", "IQR")</code>. Use a named list to choose statistics by
-variable or to provide custom named functions. Use <code>.conditions</code> for
+<code>c("mean", "sd", "IQR")</code>. Alternatively, use a named list keyed by every
+selected column's output alias (or column name when unnamed), with no
+unknown keys. Each entry must be a non-empty character vector or a nested
+named list of functions or single function names, for example
+<code>list(temp = list(avg = "mean", spread = stats::sd))</code>. Statistic names
+must be unique, non-missing, and non-empty. No summaries are inferred.
+The optional <code>.conditions</code> entry is a named list of
 multivariable condition summaries such as
-<code>count_when(temp &gt;= 18 &amp; rh &gt;= 90)</code>. Threshold summaries should be
-specified here, for example
-<code>list(rh = list(days_at_or_above_90 = count_at_or_above(90)))</code>.</p></dd>
+<code>count_when(temp &gt;= 18 &amp; rh &gt;= 90)</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

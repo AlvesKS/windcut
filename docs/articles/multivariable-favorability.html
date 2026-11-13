@@ -182,10 +182,10 @@ humidity, rain, wetness, or any other columns in the weather table.</p>
 <div class="section level2">
 <h2 id="load-weather-and-disease-data">Load weather and disease data<a class="anchor" aria-label="anchor" href="#load-weather-and-disease-data"></a>
 </h2>
-<p>The condition expressions refer to the actual column names in the
-weather table. In this demo, the daily columns are named
-<code>daily_mean_temp</code>, <code>daily_mean_rh</code>,
-<code>daily_sum_rain</code>, and
+<p>The condition expressions refer to the original column names in the
+weather table, not aliases in <code>weather_cols</code>. In this demo,
+the daily columns are named <code>daily_mean_temp</code>,
+<code>daily_mean_rh</code>, <code>daily_sum_rain</code>, and
 <code>daily_sum_leaf_wetness</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">data</span>(window_pane_demo_data)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
@@ -400,13 +400,19 @@ multivariable process.</p>
 <span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
 <span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
 <span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>  <span class="at">unit =</span> <span class="st">"days"</span>,</span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>)</span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>features <span class="sc">%&gt;%</span></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>  <span class="fu">select</span>(site_id, disease_intensity, <span class="fu">contains</span>(<span class="st">"favorable"</span>), <span class="fu">contains</span>(<span class="st">"warm_rain"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(</span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>    <span class="st">"daily_mean_temp"</span>,</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>    <span class="st">"daily_mean_rh"</span>,</span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>    <span class="st">"daily_sum_rain"</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>    <span class="st">"daily_sum_leaf_wetness"</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>  ),</span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>)</span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>features <span class="sc">%&gt;%</span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>  <span class="fu">select</span>(site_id, disease_intensity, <span class="fu">contains</span>(<span class="st">"favorable"</span>), <span class="fu">contains</span>(<span class="st">"warm_rain"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="1%">

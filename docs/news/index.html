@@ -51,7 +51,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="windcut-010">windcut 0.1.0<a class="anchor" aria-label="anchor" href="#windcut-010"></a></h2>
-<ul><li>First version: package assemble.</li>
+<ul><li><p>Breaking API change: <code>aggregate_weather_daily()</code>, <code>window_pane()</code>, <code>scan_windows()</code> and <code>summarise_weather_window()</code> require explicit <code>weather_cols</code> and <code>statistics</code>. Column names no longer imply weather roles or default summaries. The <code>temp_col</code>, <code>rh_col</code>, <code>rain_col</code> and <code>leaf_wetness_col</code> arguments have been removed from these functions. For example, use <code>weather_cols = c(temperature = "T2M", rain = "PREC")</code> with <code>statistics = list(temperature = "mean", rain = "sum")</code>. For condition-only summaries, use <code>weather_cols = character()</code> and <code>statistics = list(.conditions = list(...))</code>; condition expressions refer to original input columns. Each selected variable must have summaries.</p></li>
+<li><p>First version: package assemble.</p></li>
+<li><p>Added <code>min_interval_length</code> to the FDA workflow so users can require a minimum run of consecutive tested time points before an interval is retained.</p></li>
 </ul></div>
   </main></div>
 

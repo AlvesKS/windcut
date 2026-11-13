@@ -104,9 +104,35 @@ test_that("functional_interval_test returns p-values and collapsed intervals", {
   )
 
   expect_true(is.data.frame(out$corrected_p_values))
-  expect_true(all(c("time", "corrected_p_value", "significant") %in% names(out$corrected_p_values)))
+  expect_true(all(c("time", "corrected_p_value", "significant", "retained") %in% names(out$corrected_p_values)))
   expect_true(is.numeric(out$significant_time))
+  expect_true(is.numeric(out$retained_time))
   expect_true(is.data.frame(out$intervals))
+  expect_true(all(c("start", "end", "n_time_points") %in% names(out$intervals)))
+})
+
+test_that("minimum FDA interval length removes short significant runs", {
+  values <- c(-11, 2:10, 19:22)
+
+  all_intervals <- .collapse_consecutive_intervals(values)
+  retained_intervals <- .collapse_consecutive_intervals(
+    values,
+    min_interval_length = 5
+  )
+
+  expect_equal(all_intervals$n_time_points, c(1L, 9L, 4L))
+  expect_equal(
+    retained_intervals,
+    data.frame(start = 2, end = 10, n_time_points = 9L)
+  )
+  expect_error(
+    .collapse_consecutive_intervals(values, min_interval_length = 0),
+    "single whole number"
+  )
+  expect_error(
+    .collapse_consecutive_intervals(values, min_interval_length = 2.5),
+    "single whole number"
+  )
 })
 
 test_that("plot_functional_on_scalar returns a ggplot for pffr models", {
@@ -155,6 +181,7 @@ test_that("run_fda_analysis handles the full multi-variable workflow", {
     value_labels = c(rh = "Relative humidity", temp = "Temperature"),
     alpha = c(0.05, 0.01),
     n_permutations = 50,
+    min_interval_length = 2,
     smooth_method = "spline",
     smooth_args = list(df = 4),
     n_time_grid = 25
@@ -164,8 +191,41 @@ test_that("run_fda_analysis handles the full multi-variable workflow", {
   expect_equal(out$value_cols, c("rh", "temp"))
   expect_true(all(c("variable", "variable_label", "alpha", "start", "end", "status") %in% names(out$interval_summary)))
   expect_equal(sort(unique(out$interval_summary$alpha)), c(0.01, 0.05))
+  expect_equal(out$min_interval_length, 2L)
+  expect_true(all(is.na(out$interval_summary$n_time_points) | out$interval_summary$n_time_points >= 2))
   expect_true("rh" %in% names(out$matrices))
   expect_true("rh" %in% names(out$summaries))
+
+  rh_005 <- out$interval_tests$rh$alpha_0_05
+  rh_001 <- out$interval_tests$rh$alpha_0_01
+  expect_identical(rh_005$test, rh_001$test)
+  expect_equal(
+    rh_005$corrected_p_values$corrected_p_value,
+    rh_001$corrected_p_values$corrected_p_value
+  )
+  expect_true(all(rh_001$significant_time %in% rh_005$significant_time))
+  expect_true(all(rh_001$retained_time %in% rh_005$retained_time))
+})
+
+test_that("run_fda_analysis validates minimum interval length", {
+  data <- data.frame(
+    site_id = rep(c("S1", "S2"), each = 3),
+    dap = rep(1:3, 2),
+    wm_class = rep(c("wm-", "wm+"), each = 3),
+    rh = 1:6
+  )
+
+  expect_error(
+    run_fda_analysis(
+      data = data,
+      id_col = "site_id",
+      time_col = "dap",
+      group_col = "wm_class",
+      value_cols = "rh",
+      min_interval_length = 0
+    ),
+    "single whole number"
+  )
 })
 
 test_that("high-level FDA plotting and extraction functions return user-facing outputs", {

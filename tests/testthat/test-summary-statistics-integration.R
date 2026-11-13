@@ -9,6 +9,7 @@ test_that("window summaries accept strings, functions, and conditions", {
 
   out <- summarise_weather_window(
     weather,
+    weather_cols = c("temp", "rh", "rain"),
     statistics = list(
       temp = list(mean = "mean", hours_18_26 = count_between(18, 26)),
       rh = list(humid_hours = humid_hours(90)),
@@ -45,6 +46,7 @@ test_that("empty windows let summary functions define sensible defaults", {
 
   out <- summarise_weather_window(
     empty_weather,
+    weather_cols = c("temp", "rain"),
     statistics = list(
       temp = list(mean = "mean", hot_count = count_above(30)),
       rain = list(total = "sum", events = rain_events(0.2)),
@@ -78,6 +80,7 @@ test_that("window_pane keeps old summary_statistics behavior and supports condit
     assessments = assessments,
     windows = windows,
     id_col = "assessment_id",
+    weather_cols = c("temp", "rain"),
     statistics = list(temp = c("mean", "max"), rain = "sum")
   )
 
@@ -86,6 +89,7 @@ test_that("window_pane keeps old summary_statistics behavior and supports condit
     assessments = assessments,
     windows = windows,
     id_col = "assessment_id",
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness_est"),
     statistics = list(
       temp = list(mean = "mean", hours_18_26 = count_between(18, 26)),
       rh = list(humid_hours = humid_hours(90)),
@@ -123,6 +127,7 @@ test_that("condition-only statistics do not require default weather column names
     assessments = assessments,
     windows = windows,
     id_col = "site_id",
+    weather_cols = character(),
     statistics = list(
       .conditions = list(
         favorable_hours = count_when(temp2m >= 18 & temp2m <= 26 & relhum >= 90)
@@ -145,6 +150,7 @@ test_that("aggregate_weather_daily supports condition summaries", {
   daily <- aggregate_weather_daily(
     weather,
     id_col = "site_id",
+    weather_cols = character(),
     statistics = list(
       .conditions = list(
         favorable_hours = count_when(temp2m >= 18 & temp2m <= 26 & relhum >= 90)

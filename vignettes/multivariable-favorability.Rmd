@@ -54,9 +54,9 @@ columns in the weather table.
 
 ## Load weather and disease data
 
-The condition expressions refer to the actual column names in the weather
-table. In this demo, the daily columns are named `daily_mean_temp`,
-`daily_mean_rh`, `daily_sum_rain`, and `daily_sum_leaf_wetness`.
+The condition expressions refer to the original column names in the weather
+table, not aliases in `weather_cols`. In this demo, the daily columns are named
+`daily_mean_temp`, `daily_mean_rh`, `daily_sum_rain`, and `daily_sum_leaf_wetness`.
 
 ```{r}
 data(window_pane_demo_data)
@@ -202,6 +202,12 @@ features <- window_pane(
   id_col = "site_id",
   response_col = "disease_intensity",
   unit = "days",
+  weather_cols = c(
+    "daily_mean_temp",
+    "daily_mean_rh",
+    "daily_sum_rain",
+    "daily_sum_leaf_wetness"
+  ),
   statistics = summary_statistics
 )
 

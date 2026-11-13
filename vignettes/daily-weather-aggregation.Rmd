@@ -37,10 +37,11 @@ disease workflows, daily data are easier to inspect and easier to explain:
 temperature can be represented by daily mean, minimum, or maximum; rainfall by
 daily total; and leaf wetness by daily wet hours or daily proportion.
 
-The important point is that the aggregation is an analysis decision. `windcut`
-does not need to hide it. Use `aggregate_weather_daily()` when your source data
-are hourly or sub-daily and you want to define the daily values before creating
-candidate windows.
+The important point is that the aggregation is an analysis decision. Supply
+both `weather_cols` and `statistics` explicitly: column names do not select
+variables or imply which summaries to compute. Use `aggregate_weather_daily()`
+when your source data are hourly or sub-daily and you want to define the daily
+values before creating candidate windows.
 
 ## Start from hourly weather
 
@@ -59,19 +60,30 @@ hourly_weather %>%
   knitr::kable()
 ```
 
-## Use the default daily summaries
+## Select columns and specify daily summaries
 
-The default daily aggregation keeps the usual `windcut` weather-column names.
-Temperature and relative humidity are averaged, rainfall is summed, and
-leaf-wetness observations are summed. With hourly source data, the daily
-leaf-wetness sum can be interpreted as wet hours. The output column names always
-show the time scale, statistic, and variable, such as `daily_mean_temp` and
-`daily_sum_rain`.
+Here we select four columns by their original names and specify a statistic for
+each one. We choose means for temperature and relative humidity and sums for
+rainfall and leaf wetness; these are analysis choices, not semantic defaults.
+Only with one sampled 0/1 leaf-wetness value per hour does its sum correspond to
+sampled wet hours. A sum adds observations; it does not physically integrate
+rates or weight irregular samples by elapsed time. Check units and sampling
+intervals before interpreting a sum as a total or duration.
+
+The output names combine the prefix, statistic, and selected variable,
+such as `daily_mean_temp` and `daily_sum_rain`.
 
 ```{r}
 daily_weather <- aggregate_weather_daily(
   weather = hourly_weather,
-  id_col = "site_id"
+  id_col = "site_id",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  statistics = list(
+    temp = "mean",
+    rh = "mean",
+    rain = "sum",
+    leaf_wetness = "sum"
+  )
 )
 
 daily_weather %>%
@@ -105,7 +117,14 @@ daily_from_timestamp <- aggregate_weather_daily(
   weather = timestamp_weather,
   id_col = "site_id",
   time_col = "timestamp",
-  date_col = "weather_date"
+  date_col = "weather_date",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  statistics = list(
+    temp = "mean",
+    rh = "mean",
+    rain = "sum",
+    leaf_wetness = "sum"
+  )
 )
 
 daily_from_timestamp %>%
@@ -128,7 +147,14 @@ daily_from_existing_day <- aggregate_weather_daily(
   weather = weather_with_day,
   id_col = "site_id",
   time_col = "time",
-  date_col = "weather_day"
+  date_col = "weather_day",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  statistics = list(
+    temp = "mean",
+    rh = "mean",
+    rain = "sum",
+    leaf_wetness = "sum"
+  )
 )
 
 daily_from_existing_day %>%
@@ -174,6 +200,7 @@ variable. This is compact when the same summaries make sense for all variables.
 daily_many_stats <- aggregate_weather_daily(
   weather = hourly_weather,
   id_col = "site_id",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = c("mean", "min", "max")
 )
 
@@ -184,15 +211,18 @@ daily_many_stats %>%
   knitr::kable()
 ```
 
-A named list is better when each weather variable needs its own daily
-definition. In this example, temperature gets mean, minimum, and maximum;
-relative humidity gets mean and median; rainfall gets total and maximum hourly
-rainfall; and leaf wetness gets wet hours.
+A named list is useful when each weather variable needs its own daily
+definition. Its variable entries must match exactly the selected names in
+`weather_cols` (or their aliases), apart from the optional `.conditions` entry.
+It does not select additional columns. In this example, temperature gets mean,
+minimum, and maximum; relative humidity gets mean and median; rainfall gets
+total and maximum hourly rainfall; and leaf wetness gets sampled wet hours.
 
 ```{r}
 daily_selected_stats <- aggregate_weather_daily(
   weather = hourly_weather,
   id_col = "site_id",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(
     temp = c("mean", "min", "max"),
     rh = c("mean", "median"),
@@ -208,6 +238,11 @@ daily_selected_stats %>%
   knitr::kable()
 ```
 
+Named summaries belong inside the corresponding variable entry. For example,
+`leaf_wetness = list(wet_hours = "sum")` names the result
+`daily_wet_hours_leaf_wetness`. Custom functions use the same nesting, such as
+`temp = list(range = function(x) diff(range(x, na.rm = TRUE)))`.
+
 ## Summarize daily biological conditions
 
 Daily aggregation can also count multivariable conditions within each day. This
@@ -219,6 +254,7 @@ hours using `.conditions`.
 daily_condition_stats <- aggregate_weather_daily(
   weather = hourly_weather,
   id_col = "site_id",
+  weather_cols = c("temp", "rh"),
   statistics = list(
     temp = "mean",
     rh = "mean",
@@ -233,6 +269,28 @@ daily_condition_stats %>%
   select(site_id, date, daily_mean_temp, daily_mean_rh, daily_favorable_hours) %>%
   slice_head(n = 8) %>%
   knitr::kable()
+```
+
+For conditions alone, select no individual weather columns. Condition
+expressions still use the original columns in the full daily group, not any
+aliases from `weather_cols`.
+
+```{r}
+daily_conditions_only <- aggregate_weather_daily(
+  weather = hourly_weather,
+  id_col = "site_id",
+  weather_cols = character(),
+  statistics = list(
+    .conditions = list(
+      favorable_hours = count_when(temp >= 18 & temp <= 26 & rh >= 90)
+    )
+  )
+)
+
+stopifnot(identical(
+  daily_conditions_only$daily_favorable_hours,
+  daily_condition_stats$daily_favorable_hours
+))
 ```
 
 The plot below checks whether the condition behaves as expected through time.
@@ -257,7 +315,8 @@ daily_condition_stats %>%
 Field datasets often use names such as `temp2m`, `prectot`, or `sradiation`.
 Use `weather_cols` to tell `windcut` which columns should be aggregated. The
 simplest approach is to pass the real column names and use those same names in
-`statistics`.
+`statistics`. There is no special meaning attached to names such as `temp2m`
+or `prectot`: only the specified statistics are computed.
 
 ```{r}
 custom_hourly <- hourly_weather %>%
@@ -288,7 +347,9 @@ custom_daily %>%
 
 If shorter output names are useful later, use a named `weather_cols` vector.
 The names on the left become the names used in `statistics` and in the output
-columns; the names on the right are the columns in the original dataset.
+columns; the values on the right are the columns in the original dataset. For
+example, `air_temp = "temp2m"` with `air_temp = c("mean", "max")` produces
+`daily_mean_air_temp` and `daily_max_air_temp` without renaming the input.
 
 ```{r}
 custom_daily_short_names <- aggregate_weather_daily(
@@ -366,6 +427,12 @@ features <- window_pane(
     rh = "daily_mean_rh",
     rain = "daily_sum_rain",
     leaf_wetness = "daily_sum_leaf_wetness"
+  ),
+  statistics = list(
+    temp = c("mean", "min", "max"),
+    rh = "mean",
+    rain = "sum",
+    leaf_wetness = "sum"
   ),
   unit = "days"
 )

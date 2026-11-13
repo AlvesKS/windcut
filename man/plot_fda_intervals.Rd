@@ -2,13 +2,13 @@
 % Please edit documentation in R/fda_utils.R
 \name{plot_fda_intervals}
 \alias{plot_fda_intervals}
-\title{Plot FDA Significant Intervals}
+\title{Plot FDA Retained Intervals}
 \usage{
 plot_fda_intervals(
   analysis,
   alpha = NULL,
   show_none = TRUE,
-  title = "Significant FDA intervals",
+  title = "Retained FDA intervals",
   xlab = "Time"
 )
 }
@@ -19,7 +19,7 @@ plot_fda_intervals(
 \item{alpha}{Optional significance levels to plot. If \code{NULL}, all alpha
 values stored in \code{analysis} are shown.}
 
-\item{show_none}{Logical; if \code{TRUE}, labels variables with no significant
+\item{show_none}{Logical; if \code{TRUE}, labels variables with no retained
 interval.}
 
 \item{title}{Plot title.}
@@ -30,5 +30,5 @@ interval.}
 A \code{ggplot2} object.
 }
 \description{
-Plot FDA Significant Intervals
+Plot FDA Retained Intervals
 }

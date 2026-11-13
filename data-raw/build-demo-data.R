@@ -13,6 +13,7 @@ window_weather <- simulate_weather_series(
 window_weather_daily <- aggregate_weather_daily(
   weather = window_weather,
   id_col = "site_id",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(
     temp = "mean",
     rh = "mean",

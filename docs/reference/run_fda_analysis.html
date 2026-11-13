@@ -5,7 +5,7 @@ with interval-wise permutation tests, and stores tidy summaries for plotting
 and feature extraction."><meta property="og:description" content="Runs the main FDA workflow for one or more weather variables: creates
 subject-by-time matrices, computes smoothed group means, compares two groups
 with interval-wise permutation tests, and stores tidy summaries for plotting
-and feature extraction."><meta property="og:image" content="https://example.org/windcut/logo.png"></head><body>
+and feature extraction."><meta property="og:image" content="https://alvesks.github.io/windcut/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -13,7 +13,7 @@ and feature extraction."><meta property="og:image" content="https://example.org/
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,6 +26,9 @@ and feature extraction."><meta property="og:image" content="https://example.org/
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Tutorials</h6></li>
     <li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with windcut</a></li>
+    <li><a class="dropdown-item" href="../articles/daily-weather-aggregation.html">Daily Weather Aggregation</a></li>
+    <li><a class="dropdown-item" href="../articles/biological-weather-summaries.html">Deriving biologically meaningful weather summaries</a></li>
+    <li><a class="dropdown-item" href="../articles/multivariable-favorability.html">Summarizing multivariable disease-favorable conditions</a></li>
     <li><a class="dropdown-item" href="../articles/window-pane-workflow.html">Window-Pane Workflow</a></li>
     <li><a class="dropdown-item" href="../articles/feature-screening.html">Feature Screening for Disease Modeling</a></li>
     <li><a class="dropdown-item" href="../articles/functional-data-analysis.html">Functional Data Analysis for Weather Series</a></li>
@@ -34,6 +37,7 @@ and feature extraction."><meta property="og:image" content="https://example.org/
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/AlvesKS/windcut/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-lightswitch" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Light switch"><span class="fa fa-sun"></span></button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-lightswitch"><li><button class="dropdown-item" data-bs-theme-value="light"><span class="fa fa-sun"></span> Light</button></li>
@@ -48,7 +52,7 @@ and feature extraction."><meta property="og:image" content="https://example.org/
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Run a Functional Data Analysis Workflow</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/AlvesKS/windcut/blob/HEAD/R/fda_utils.R" class="external-link"><code>R/fda_utils.R</code></a></small>
       <div class="d-none name"><code>run_fda_analysis.Rd</code></div>
     </div>
 
@@ -76,7 +80,8 @@ and feature extraction.</p>
 <span>  n_time_grid <span class="op">=</span> <span class="fl">300</span>,</span>
 <span>  reference_group <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  comparison_group <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  quiet <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  quiet <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  min_interval_length <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -110,7 +115,8 @@ and feature extraction.</p>
 
 
 <dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
-<dd><p>One or more significance levels used to extract intervals.</p></dd>
+<dd><p>One or more significance levels used to extract intervals from
+the same set of corrected permutation p-values for each variable.</p></dd>
 
 
 <dt id="arg-n-permutations">n_permutations<a class="anchor" aria-label="anchor" href="#arg-n-permutations"></a></dt>
@@ -150,6 +156,14 @@ is used.</p></dd>
 <dt id="arg-quiet">quiet<a class="anchor" aria-label="anchor" href="#arg-quiet"></a></dt>
 <dd><p>Logical; if <code>TRUE</code>, suppresses routine console output emitted by
 <code><a href="https://rdrr.io/pkg/fdatest/man/ITP2bspline.html" class="external-link">fdatest::ITP2bspline()</a></code>.</p></dd>
+
+
+<dt id="arg-min-interval-length">min_interval_length<a class="anchor" aria-label="anchor" href="#arg-min-interval-length"></a></dt>
+<dd><p>Minimum number of consecutive tested time points
+required for an interval to be retained. For daily series, this is the
+minimum number of consecutive days. Defaults to <code>1</code>, which retains every
+run that crosses the corrected p-value threshold. This post-test filter
+does not alter the corrected p-values.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -191,8 +191,14 @@ functional_group_summary <- function(
 #' @param value_cols Weather variable columns to analyze.
 #' @param value_labels Optional named character vector or data frame with
 #'   `variable` and `label` columns used for plot labels.
-#' @param alpha One or more significance levels used to extract intervals.
+#' @param alpha One or more significance levels used to extract intervals from
+#'   the same set of corrected permutation p-values for each variable.
 #' @param n_permutations Number of permutations used by the interval-wise test.
+#' @param min_interval_length Minimum number of consecutive tested time points
+#'   required for an interval to be retained. For daily series, this is the
+#'   minimum number of consecutive days. Defaults to `1`, which retains every
+#'   run that crosses the corrected p-value threshold. This post-test filter
+#'   does not alter the corrected p-values.
 #' @param smooth_method Smoothing method used for group mean curves. One of
 #'   `"none"`, `"lowess"`, or `"spline"`.
 #' @param smooth_args Named list of extra arguments passed to the smoothing
@@ -226,7 +232,8 @@ run_fda_analysis <- function(
     n_time_grid = 300,
     reference_group = NULL,
     comparison_group = NULL,
-    quiet = TRUE
+    quiet = TRUE,
+    min_interval_length = 1
 ) {
   smooth_method <- match.arg(smooth_method)
 
@@ -247,6 +254,8 @@ run_fda_analysis <- function(
   if (!is.numeric(n_permutations) || length(n_permutations) != 1 || n_permutations < 1) {
     stop("`n_permutations` must be a single positive number.", call. = FALSE)
   }
+
+  min_interval_length <- .validate_min_interval_length(min_interval_length)
 
   if (is.null(time_grid)) {
     observed_time <- sort(unique(data[[time_col]]))
@@ -289,17 +298,19 @@ run_fda_analysis <- function(
       smooth_args = smooth_args
     )
 
+    base_test <- functional_interval_test(
+      group0 = group0,
+      group1 = group1,
+      n_permutations = n_permutations,
+      alpha = alpha[[1]],
+      min_interval_length = min_interval_length,
+      time = matrix_obj$time,
+      quiet = quiet
+    )
+
     tests_for_variable <- list()
     for (alpha_value in alpha) {
-      test_obj <- functional_interval_test(
-        group0 = group0,
-        group1 = group1,
-        n_permutations = n_permutations,
-        alpha = alpha_value,
-        time = matrix_obj$time,
-        quiet = quiet
-      )
-
+      test_obj <- .rethreshold_functional_interval_test(base_test, alpha_value)
       alpha_name <- .alpha_name(alpha_value)
       tests_for_variable[[alpha_name]] <- test_obj
       interval_rows[[length(interval_rows) + 1L]] <- .fda_interval_rows(
@@ -329,6 +340,7 @@ run_fda_analysis <- function(
     group_map = group_map,
     alpha = alpha,
     n_permutations = n_permutations,
+    min_interval_length = min_interval_length,
     smooth_method = smooth_method,
     smooth_args = smooth_args,
     time_grid = time_grid,
@@ -516,13 +528,13 @@ fit_fda_group_model <- function(
   )
 }
 
-#' Plot FDA Significant Intervals
+#' Plot FDA Retained Intervals
 #'
 #' @param analysis A `windcut_fda_analysis` object returned by
 #'   [run_fda_analysis()].
 #' @param alpha Optional significance levels to plot. If `NULL`, all alpha
 #'   values stored in `analysis` are shown.
-#' @param show_none Logical; if `TRUE`, labels variables with no significant
+#' @param show_none Logical; if `TRUE`, labels variables with no retained
 #'   interval.
 #' @param title Plot title.
 #' @param xlab Label for the x-axis.
@@ -533,7 +545,7 @@ plot_fda_intervals <- function(
     analysis,
     alpha = NULL,
     show_none = TRUE,
-    title = "Significant FDA intervals",
+    title = "Retained FDA intervals",
     xlab = "Time"
 ) {
   .check_fda_analysis(analysis)
@@ -580,7 +592,7 @@ plot_fda_intervals <- function(
       x_position <- min(analysis$time_grid, na.rm = TRUE) + diff(range(analysis$time_grid, na.rm = TRUE)) * 0.08
       p <- p + ggplot2::geom_text(
         data = none_rows,
-        ggplot2::aes(x = x_position, y = variable_label, label = "no significant interval"),
+        ggplot2::aes(x = x_position, y = variable_label, label = "no retained interval"),
         inherit.aes = FALSE,
         color = "gray45",
         size = 3.3,
@@ -592,15 +604,15 @@ plot_fda_intervals <- function(
   p
 }
 
-#' Extract Features from FDA Significant Intervals
+#' Extract Features from Retained FDA Intervals
 #'
-#' Converts significant FDA intervals into ordinary subject-level predictors for
+#' Converts retained FDA intervals into ordinary subject-level predictors for
 #' downstream modeling.
 #'
 #' @param analysis A `windcut_fda_analysis` object returned by
 #'   [run_fda_analysis()].
-#' @param alpha Significance level used to select intervals. If `NULL`, the
-#'   first alpha value stored in `analysis` is used.
+#' @param alpha Significance level used to select retained intervals. If
+#'   `NULL`, the first alpha value stored in `analysis` is used.
 #' @param value_cols Optional subset of weather variables to extract.
 #' @param prefix Prefix used in feature names.
 #' @param statistics Interval statistics to compute. Use function names such as
@@ -901,13 +913,17 @@ plot_functional_on_scalar <- function(
 #' @param group1 Numeric matrix for the comparison group.
 #' @param n_permutations Number of permutations used by the interval-wise test.
 #' @param alpha Significance level used when extracting intervals.
+#' @param min_interval_length Minimum number of consecutive tested time points
+#'   required for an interval to be retained. For daily series, this is the
+#'   minimum number of consecutive days. Defaults to `1`. This is a post-test
+#'   filter and does not alter the corrected p-values.
 #' @param time Numeric vector of time values corresponding to matrix columns.
 #' @param quiet Logical; if `TRUE`, suppresses routine console output emitted by
 #'   `fdatest::ITP2bspline()`.
 #'
-#' @return A list with the raw test object, a table of corrected p-values by
-#'   time value, the selected significance level, the significant time
-#'   values, and a table of collapsed significant intervals.
+#' @return A list with the raw test object, corrected p-values and indicators
+#'   for threshold crossing and interval retention, the threshold-crossing and
+#'   retained time values, and a table of retained intervals.
 #' @export
 functional_interval_test <- function(
     group0,
@@ -915,8 +931,11 @@ functional_interval_test <- function(
     n_permutations = 1000,
     alpha = 0.05,
     time = NULL,
-    quiet = TRUE
+    quiet = TRUE,
+    min_interval_length = 1
 ) {
+  min_interval_length <- .validate_min_interval_length(min_interval_length)
+
   if (!requireNamespace("fdatest", quietly = TRUE)) {
     stop("Package `fdatest` is required for `functional_interval_test()`. Install it first.", call. = FALSE)
   }
@@ -936,11 +955,16 @@ functional_interval_test <- function(
   }
 
   significant <- time[which(pvals < alpha)]
-  intervals <- .collapse_consecutive_intervals(significant)
+  intervals <- .collapse_consecutive_intervals(
+    significant,
+    min_interval_length = min_interval_length
+  )
+  retained <- .interval_membership(time, intervals)
   corrected_p_values <- data.frame(
     time = time,
     corrected_p_value = pvals,
     significant = pvals < alpha,
+    retained = retained,
     stringsAsFactors = FALSE
   )
 
@@ -948,9 +972,34 @@ functional_interval_test <- function(
     test = result,
     corrected_p_values = corrected_p_values,
     alpha = alpha,
+    min_interval_length = min_interval_length,
     significant_time = significant,
+    retained_time = time[retained],
     intervals = intervals
   )
+}
+
+.rethreshold_functional_interval_test <- function(test, alpha) {
+  corrected <- test$corrected_p_values
+  corrected$significant <- corrected$corrected_p_value < alpha
+  significant <- corrected$time[corrected$significant]
+  min_interval_length <- test$min_interval_length
+  if (is.null(min_interval_length)) {
+    min_interval_length <- 1
+  }
+  intervals <- .collapse_consecutive_intervals(
+    significant,
+    min_interval_length = min_interval_length
+  )
+  corrected$retained <- .interval_membership(corrected$time, intervals)
+
+  test$corrected_p_values <- corrected
+  test$alpha <- alpha
+  test$min_interval_length <- min_interval_length
+  test$significant_time <- significant
+  test$retained_time <- corrected$time[corrected$retained]
+  test$intervals <- intervals
+  test
 }
 
 #' Extract Features from Functional Intervals
@@ -1065,15 +1114,59 @@ extract_interval_features <- function(
   out
 }
 
-.collapse_consecutive_intervals <- function(values) {
+.validate_min_interval_length <- function(min_interval_length) {
+  valid <- is.numeric(min_interval_length) &&
+    length(min_interval_length) == 1 &&
+    !is.na(min_interval_length) &&
+    is.finite(min_interval_length) &&
+    min_interval_length >= 1 &&
+    min_interval_length == floor(min_interval_length)
+
+  if (!valid) {
+    stop("`min_interval_length` must be a single whole number of at least 1.", call. = FALSE)
+  }
+
+  as.integer(min_interval_length)
+}
+
+.collapse_consecutive_intervals <- function(values, min_interval_length = 1) {
+  min_interval_length <- .validate_min_interval_length(min_interval_length)
+
   if (length(values) == 0) {
-    return(data.frame(start = numeric(), end = numeric()))
+    return(data.frame(
+      start = numeric(),
+      end = numeric(),
+      n_time_points = integer()
+    ))
   }
 
   groups <- split(values, cumsum(c(1, diff(values) != 1)))
+  groups <- groups[lengths(groups) >= min_interval_length]
+  if (length(groups) == 0) {
+    return(data.frame(
+      start = numeric(),
+      end = numeric(),
+      n_time_points = integer()
+    ))
+  }
+
   data.frame(
     start = vapply(groups, function(x) x[[1]], numeric(1)),
-    end = vapply(groups, function(x) x[[length(x)]], numeric(1))
+    end = vapply(groups, function(x) x[[length(x)]], numeric(1)),
+    n_time_points = lengths(groups),
+    row.names = NULL
+  )
+}
+
+.interval_membership <- function(time, intervals) {
+  if (nrow(intervals) == 0) {
+    return(rep(FALSE, length(time)))
+  }
+
+  vapply(
+    time,
+    function(value) any(value >= intervals$start & value <= intervals$end),
+    logical(1)
   )
 }
 
@@ -1214,7 +1307,8 @@ extract_interval_features <- function(
       alpha_label = alpha_label,
       start = NA_real_,
       end = NA_real_,
-      status = "No significant interval",
+      n_time_points = NA_integer_,
+      status = "No retained interval",
       stringsAsFactors = FALSE
     ))
   }
@@ -1226,7 +1320,8 @@ extract_interval_features <- function(
     alpha_label = alpha_label,
     start = intervals$start,
     end = intervals$end,
-    status = "Significant interval",
+    n_time_points = intervals$n_time_points,
+    status = "Retained interval",
     stringsAsFactors = FALSE
   )
 }

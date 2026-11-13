@@ -8,7 +8,8 @@ functional_interval_test(
   n_permutations = 1000,
   alpha = 0.05,
   time = NULL,
-  quiet = TRUE
+  quiet = TRUE,
+  min_interval_length = 1
 )
 }
 \arguments{
@@ -20,15 +21,20 @@ functional_interval_test(
 
   \item{alpha}{Significance level used when extracting intervals.}
 
+  \item{min_interval_length}{Minimum number of consecutive tested time points
+  required for an interval to be retained. For daily series, this is the
+  minimum number of consecutive days. Defaults to \code{1}. This post-test
+  filter does not alter the corrected p-values.}
+
   \item{time}{Numeric vector of time values corresponding to matrix columns.}
 
   \item{quiet}{Logical; if \code{TRUE}, suppresses routine console output emitted by
   \code{fdatest::ITP2bspline()}.}
 }
 \value{
-A list with the raw test object, a table of corrected p-values by
-time value, the selected significance level, the significant time
-values, and a table of collapsed significant intervals.
+A list with the raw test object, corrected p-values and indicators for
+threshold crossing and interval retention, the threshold-crossing and retained
+time values, and a table of retained intervals.
 }
 \description{
 Runs \code{fdatest::ITP2bspline()} to compare two groups of functional

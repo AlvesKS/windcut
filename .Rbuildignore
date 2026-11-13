@@ -1,7 +1,10 @@
 ^data-raw$
 ^README\.Rmd$
 ^\.github$
+^\.git$
+^\.agents$
 ^\.cache$
+^\.tmp\.driveupload$
 ^\.pkgdown-assets$
 ^\.r-library$
 ^windcut\.Rcheck$
@@ -16,4 +19,6 @@
 ^scripts$
 ^windcut\.Rproj$
 ^articles$
+^manuscript-mee$
+^tmp$
 ^windcut_.*[.]tar[.]gz$

@@ -48,7 +48,7 @@ pak::pak("AlvesKS/windcut")
 ```r
 library(windcut)
 
-weather <- window_pane_demo_data$weather_daily
+weather <- window_pane_demo_data$weather
 assessments <- window_pane_demo_data$assessments
 
 windows <- make_windows(
@@ -100,6 +100,14 @@ multivariable conditions. This lets you create predictors such as humid
 observations, temperature-range exposure, rain events, wetness spells, and
 infection-favorable periods.
 
+Supply both `weather_cols` and `statistics` explicitly. An unnamed
+`weather_cols` vector keeps the original column names; a named vector uses its
+names as output aliases. A shared character vector of statistics applies to
+every selected variable. A named list must cover exactly those variables (or
+aliases), with custom functions nested under each variable and an optional
+`.conditions` entry. For conditions alone, use `weather_cols = character()`.
+Condition expressions refer to original input column names, not aliases.
+
 ```r
 weather <- simulate_weather_series()
 
@@ -143,6 +151,7 @@ features <- window_pane(
   assessments = assessments,
   windows = windows,
   reference_col = "assessment_time",
+  weather_cols = c("temp", "rh", "rain", "leaf_wetness_est"),
   statistics = summary_statistics
 )
 ```

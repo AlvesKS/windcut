@@ -16,17 +16,10 @@
 #'   `weather`, it is used for daily grouping. If it does not exist,
 #'   `aggregate_weather_daily()` derives it from `time_col` and creates it in
 #'   the output.
-#' @param weather_cols Character vector of weather columns to aggregate. If
-#'   named, the names are used in the output column names.
-#' @param temp_col Name of the temperature column.
-#' @param rh_col Name of the relative humidity column.
-#' @param rain_col Name of the rainfall column.
-#' @param leaf_wetness_col Name of the leaf wetness column.
-#' @param statistics Daily statistics to compute. Use a character vector to
-#'   apply the same statistics to all `weather_cols`, such as
-#'   `c("mean", "max")`. Use a named list to choose statistics by variable or
-#'   to provide custom named functions. Use `.conditions` for multivariable
-#'   condition summaries.
+#' @inheritParams summarise_weather_window
+#' @details The configured ID, time, and date columns cannot be selected in
+#'   `weather_cols`. Summary output names must be unique and must not overwrite
+#'   retained metadata. An input with no rows is rejected.
 #' @param keep_time If `TRUE`, include a daily `POSIXct` time column at midnight.
 #'   This requires either `time_col` or an existing `date_col`.
 #' @param name_prefix Prefix used in aggregated weather columns. The default
@@ -40,6 +33,7 @@
 #' aggregate_weather_daily(
 #'   hourly,
 #'   id_col = "site_id",
+#'   weather_cols = c("temp", "rh", "rain"),
 #'   statistics = list(temp = c("mean", "max"), rh = "mean", rain = "sum")
 #' )
 #'
@@ -49,17 +43,8 @@ aggregate_weather_daily <- function(
     id_col = NULL,
     time_col = "time",
     date_col = "date",
-    weather_cols = NULL,
-    temp_col = "temp",
-    rh_col = "rh",
-    rain_col = "rain",
-    leaf_wetness_col = "leaf_wetness",
-    statistics = list(
-      temp = "mean",
-      rh = "mean",
-      rain = "sum",
-      leaf_wetness = "sum"
-    ),
+    weather_cols,
+    statistics,
     keep_time = TRUE,
     name_prefix = "daily"
 ) {
@@ -79,29 +64,21 @@ aggregate_weather_daily <- function(
     stop("`name_prefix` must be a single character string.", call. = FALSE)
   }
 
-  weather_cols_was_null <- is.null(weather_cols)
-  if (weather_cols_was_null && .statistics_condition_only(statistics)) {
-    weather_cols <- stats::setNames(character(), character())
-  } else if (is.character(weather_cols) && length(weather_cols) == 0) {
-    weather_cols <- stats::setNames(character(), character())
-  } else {
-    weather_cols <- .resolve_weather_cols(
-      weather_cols,
-      temp_col = temp_col,
-      rh_col = rh_col,
-      rain_col = rain_col,
-      leaf_wetness_col = leaf_wetness_col
-    )
-  }
-  weather_cols <- .extend_weather_cols_from_statistics(
-    weather_cols,
-    statistics,
-    names(weather),
-    replace_defaults = weather_cols_was_null
+  weather_cols <- .resolve_weather_cols(
+    weather_cols, weather, metadata_cols = c(id_col, time_col, date_col)
   )
-
-  if (!is.data.frame(weather)) {
-    stop("`weather` must be a data frame.", call. = FALSE)
+  statistics <- .resolve_window_statistics(statistics, names(weather_cols))
+  daily_names <- unlist(lapply(names(statistics), function(variable) {
+    vapply(names(statistics[[variable]]), function(statistic) {
+      .daily_output_name(if (variable == ".conditions") "" else variable, statistic, name_prefix)
+    }, character(1))
+  }), use.names = FALSE)
+  .validate_summary_names(
+    c(id_col, date_col, if (keep_time) time_col, daily_names),
+    "Daily output names"
+  )
+  if (nrow(weather) == 0) {
+    stop("`weather` must contain at least one row for daily aggregation.", call. = FALSE)
   }
   has_date_col <- date_col %in% names(weather)
   if (is.null(time_col) && !has_date_col) {
@@ -133,7 +110,6 @@ aggregate_weather_daily <- function(
     stop("`time_col` could not be converted to valid POSIXct values.", call. = FALSE)
   }
 
-  statistics <- .resolve_window_statistics(statistics, names(weather_cols))
   if (has_date_col) {
     weather$.windcut_date <- as.Date(weather[[date_col]])
     if (any(is.na(weather$.windcut_date))) {

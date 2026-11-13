@@ -140,25 +140,26 @@
 <span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a>  <span class="at">windows =</span> windows,</span>
 <span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
 <span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
-<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a>    <span class="at">daily_mean_temp =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">days_18_26 =</span> <span class="fu">count_between</span>(<span class="dv">18</span>, <span class="dv">26</span>)),</span>
-<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a>    <span class="at">daily_mean_rh =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">humid_days =</span> <span class="fu">humid_hours</span>(<span class="dv">90</span>)),</span>
-<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a>    <span class="at">daily_sum_rain =</span> <span class="fu">list</span>(<span class="at">total =</span> <span class="st">"sum"</span>)</span>
-<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a>  )</span>
-<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a>)</span>
-<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a></span>
-<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a>screened <span class="ot">&lt;-</span> <span class="fu">screen_window_features</span>(</span>
-<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a>  <span class="at">data =</span> features,</span>
-<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"spearman"</span></span>
-<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a>)</span>
-<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a></span>
-<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a>less_redundant <span class="ot">&lt;-</span> <span class="fu">screen_feature_correlations</span>(</span>
-<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a>  <span class="at">data =</span> features,</span>
-<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a>  <span class="at">exclude_cols =</span> <span class="fu">c</span>(<span class="st">"site_id"</span>, <span class="st">"assessment_time"</span>, <span class="st">"disease_intensity"</span>),</span>
-<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"spearman"</span>,</span>
-<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a>  <span class="at">threshold =</span> <span class="fl">0.8</span></span>
-<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a>)</span></code></pre></div>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"daily_mean_temp"</span>, <span class="st">"daily_mean_rh"</span>, <span class="st">"daily_sum_rain"</span>),</span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a>    <span class="at">daily_mean_temp =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">days_18_26 =</span> <span class="fu">count_between</span>(<span class="dv">18</span>, <span class="dv">26</span>)),</span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a>    <span class="at">daily_mean_rh =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">humid_days =</span> <span class="fu">humid_hours</span>(<span class="dv">90</span>)),</span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a>    <span class="at">daily_sum_rain =</span> <span class="fu">list</span>(<span class="at">total =</span> <span class="st">"sum"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a>  )</span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a>)</span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a>screened <span class="ot">&lt;-</span> <span class="fu">screen_window_features</span>(</span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a>  <span class="at">data =</span> features,</span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"spearman"</span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a>)</span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a>less_redundant <span class="ot">&lt;-</span> <span class="fu">screen_feature_correlations</span>(</span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a>  <span class="at">data =</span> features,</span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a>  <span class="at">exclude_cols =</span> <span class="fu">c</span>(<span class="st">"site_id"</span>, <span class="st">"assessment_time"</span>, <span class="st">"disease_intensity"</span>),</span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"spearman"</span>,</span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a>  <span class="at">threshold =</span> <span class="fl">0.8</span></span>
+<span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a>)</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="core-ideas">Core ideas<a class="anchor" aria-label="anchor" href="#core-ideas"></a>

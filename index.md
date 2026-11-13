@@ -76,6 +76,7 @@ features <- window_pane(
   windows = windows,
   id_col = "site_id",
   response_col = "disease_intensity",
+  weather_cols = c("daily_mean_temp", "daily_mean_rh", "daily_sum_rain"),
   statistics = list(
     daily_mean_temp = list(mean = "mean", days_18_26 = count_between(18, 26)),
     daily_mean_rh = list(mean = "mean", humid_days = humid_hours(90)),

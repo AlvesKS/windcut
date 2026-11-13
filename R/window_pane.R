@@ -16,17 +16,12 @@
 #'   this column is present in both `weather` and `assessments`, each row is
 #'   matched to the weather series from the same ID.
 #' @param response_col Optional response column, such as disease intensity.
-#' @param weather_cols Character vector of weather columns to summarize. If
-#'   named, the names are used in the output feature names.
+#' @inheritParams summarise_weather_window
 #' @param time_col Name of the weather timestamp column.
-#' @param temp_col Name of the temperature column.
-#' @param rh_col Name of the relative humidity column. This is only used when
-#'   `weather_cols = NULL`.
-#' @param rain_col Name of the rainfall column.
-#' @param leaf_wetness_col Name of the leaf wetness column.
 #' @param unit Time unit for relative-time windows. One of `"days"` or
 #'   `"hours"`.
-#' @param statistics Summary statistics passed to [summarise_weather_window()].
+#' @details Configured time, ID, reference, and response columns cannot be
+#'   selected in `weather_cols`. Empty assessment tables are rejected.
 #'
 #' @return A wide data frame with one row per reference event.
 #' @export
@@ -37,41 +32,12 @@ window_pane <- function(
     reference_col = NULL,
     id_col = NULL,
     response_col = NULL,
-    weather_cols = NULL,
+    weather_cols,
     time_col = "time",
-    temp_col = "temp",
-    rh_col = "rh",
-    rain_col = "rain",
-    leaf_wetness_col = "leaf_wetness",
     unit = c("days", "hours"),
-    statistics = list(
-      temp = c("mean", "min", "max"),
-      rh = "mean",
-      rain = "sum",
-      leaf_wetness = "sum"
-    )
+    statistics
 ) {
   unit <- match.arg(unit)
-  weather_cols_was_null <- is.null(weather_cols)
-  if (weather_cols_was_null && .statistics_condition_only(statistics)) {
-    weather_cols <- stats::setNames(character(), character())
-  } else if (is.character(weather_cols) && length(weather_cols) == 0) {
-    weather_cols <- stats::setNames(character(), character())
-  } else {
-    weather_cols <- .resolve_weather_cols(
-      weather_cols,
-      temp_col = temp_col,
-      rh_col = rh_col,
-      rain_col = rain_col,
-      leaf_wetness_col = leaf_wetness_col
-    )
-  }
-  weather_cols <- .extend_weather_cols_from_statistics(
-    weather_cols,
-    statistics,
-    names(weather),
-    replace_defaults = weather_cols_was_null
-  )
 
   if (!is.data.frame(assessments)) {
     stop("`assessments` must be a data frame.", call. = FALSE)
@@ -82,6 +48,14 @@ window_pane <- function(
   }
   if (is.null(reference_col)) {
     reference_col <- "assessment_time"
+  }
+  weather_cols <- .resolve_weather_cols(
+    weather_cols, weather,
+    metadata_cols = c(time_col, id_col, reference_col, response_col)
+  )
+  statistics <- .resolve_window_statistics(statistics, names(weather_cols))
+  if (nrow(assessments) == 0) {
+    stop("`assessments` must contain at least one row.", call. = FALSE)
   }
 
   if (!reference_col %in% names(assessments)) {
@@ -117,10 +91,6 @@ window_pane <- function(
       windows = windows,
       weather_cols = weather_cols,
       time_col = time_col,
-      temp_col = temp_col,
-      rh_col = rh_col,
-      rain_col = rain_col,
-      leaf_wetness_col = leaf_wetness_col,
       unit = unit,
       statistics = statistics
     )
@@ -130,6 +100,9 @@ window_pane <- function(
       c(names(windows), "window_start", "window_end")
     )
     feature_names <- as.vector(outer(metric_cols, scanned$label, paste, sep = "_"))
+    .validate_summary_names(
+      c(id_col, reference_col, response_col, feature_names), "Feature output names"
+    )
     feature_values <- as.vector(t(scanned[, metric_cols, drop = FALSE]))
     row <- stats::setNames(as.list(feature_values), feature_names)
 

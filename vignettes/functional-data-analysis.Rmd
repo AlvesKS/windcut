@@ -41,8 +41,9 @@ classes and, if so, where along the time axis that difference appears.
 This vignette is inspired by the functional data analysis and feature
 engineering strategy described by [Alves et al. (2025)](https://doi.org/10.1094/PHYTO-01-25-0008-FI).
 The package workflow is more general than the analysis in that paper: the user
-chooses the weather variables, smoothing method, p-value threshold, and number
-of permutations.
+chooses the weather variables, smoothing method, p-value threshold, number of
+permutations, and minimum number of consecutive time points required to retain
+an interval.
 
 The main user-facing function is `run_fda_analysis()`. It does the repetitive
 work that users should not have to code by hand: building subject-by-time
@@ -58,7 +59,7 @@ workflows should start with this sequence:
 | Plot class mean curves | `plot_fda_means()` |
 | Plot class differences | `plot_fda_difference()` |
 | Plot corrected p-values | `plot_fda_p_values()` |
-| Plot significant intervals | `plot_fda_intervals()` |
+| Plot retained intervals | `plot_fda_intervals()` |
 | Extract modeling features | `extract_fda_features()` |
 
 <div class="tutorial-note">
@@ -112,8 +113,8 @@ knitr::kable(class_counts)
 
 This single call is the core of the vignette. The user tells `windcut` which
 columns identify the site, time axis, disease class, and weather variables. The
-same call also chooses the smoothing method, p-value thresholds, and number of
-permutations.
+same call also chooses the smoothing method, p-value thresholds, number of
+permutations, and minimum retained interval length.
 
 ```{r}
 fda_fit <- run_fda_analysis(
@@ -126,12 +127,13 @@ fda_fit <- run_fda_analysis(
   smooth_method = "spline",
   smooth_args = list(spar = 0.65),
   alpha = c(0.05, 0.01),
-  n_permutations = 200
+  n_permutations = 200,
+  min_interval_length = 5
 )
 ```
 
 The object stores the decisions used in the analysis and tidy interval results.
-The interval table already includes variables with no significant interval, so
+The interval table already includes variables with no retained interval, so
 the user does not need to write special-case code for them.
 
 ```{r}
@@ -178,16 +180,16 @@ plot_fda_p_values(
 )
 ```
 
-## Step 4: Compare significant intervals across variables
+## Step 4: Compare retained intervals across variables
 
 The interval plot summarizes the interval-wise tests for all weather variables.
-Each segment is a time period where the two disease classes differ for that
-variable. Variables with no significant interval are labeled explicitly.
+Each segment is a threshold-crossing run that also meets the selected minimum
+length. Variables with no retained interval are labeled explicitly.
 
 ```{r}
 plot_fda_intervals(
   fda_fit,
-  title = "Significant FDA intervals by variable",
+  title = "Retained FDA intervals by variable",
   xlab = "Days relative to planting"
 )
 ```
@@ -195,7 +197,10 @@ plot_fda_intervals(
 Using two alpha values is useful because the user can see how conservative
 thresholds change the candidate periods. In this example, `alpha = 0.05` is the
 main feature-engineering threshold, while `alpha = 0.01` shows the stricter
-alternative.
+alternative. The setting `min_interval_length = 5` retains only runs containing
+at least five consecutive tested days. This is an interpretability filter
+applied after testing; it does not change the corrected p-values or create
+additional statistical evidence.
 
 ## Step 5: Fit a function-on-scalar model
 
@@ -229,10 +234,10 @@ plot_functional_on_scalar(
 
 ## Step 6: Extract features for modeling
 
-The final step converts significant FDA intervals into ordinary site-level
+The final step converts retained FDA intervals into ordinary site-level
 predictors. The result is a regular data frame: one row per site and one column
 per interval-derived feature. The `statistics` argument controls how each
-significant interval is summarized for each site.
+retained interval is summarized for each site.
 
 When the same summaries make sense for every variable, give `statistics` as a
 character vector.
@@ -322,7 +327,8 @@ mainly decides which biological comparison to make:
 2. which disease classes are compared,
 3. which weather variables are screened,
 4. which smoothing method is used,
-5. which p-value thresholds define candidate intervals.
+5. which p-value thresholds define candidate intervals,
+6. how many consecutive time points an interval must contain to be retained.
 
 The lower-level functions remain available for users who want to customize a
 single step, but the standard workflow should require only a few package

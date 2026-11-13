@@ -47,6 +47,7 @@ test_that("aggregate_weather_daily creates daily rows by series", {
   daily <- aggregate_weather_daily(
     hourly,
     id_col = "site_id",
+    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(
       temp = c("mean", "max"),
       rh = "mean",
@@ -110,6 +111,7 @@ test_that("aggregate_weather_daily can use an existing date column", {
     id_col = "site_id",
     time_col = "time",
     date_col = "weather_day",
+    weather_cols = c("temp", "rain"),
     statistics = list(temp = "mean", rain = "sum")
   )
 

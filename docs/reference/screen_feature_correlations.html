@@ -5,7 +5,7 @@ correlated features. This is useful after window_pane() creates many
 metric-window columns."><meta property="og:description" content="Computes pairwise correlations among numeric candidate predictors and suggests
 a reduced set of variables for modeling workflows that should avoid strongly
 correlated features. This is useful after window_pane() creates many
-metric-window columns."><meta property="og:image" content="https://example.org/windcut/logo.png"></head><body>
+metric-window columns."><meta property="og:image" content="https://alvesks.github.io/windcut/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -13,7 +13,7 @@ metric-window columns."><meta property="og:image" content="https://example.org/w
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,6 +26,9 @@ metric-window columns."><meta property="og:image" content="https://example.org/w
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Tutorials</h6></li>
     <li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with windcut</a></li>
+    <li><a class="dropdown-item" href="../articles/daily-weather-aggregation.html">Daily Weather Aggregation</a></li>
+    <li><a class="dropdown-item" href="../articles/biological-weather-summaries.html">Deriving biologically meaningful weather summaries</a></li>
+    <li><a class="dropdown-item" href="../articles/multivariable-favorability.html">Summarizing multivariable disease-favorable conditions</a></li>
     <li><a class="dropdown-item" href="../articles/window-pane-workflow.html">Window-Pane Workflow</a></li>
     <li><a class="dropdown-item" href="../articles/feature-screening.html">Feature Screening for Disease Modeling</a></li>
     <li><a class="dropdown-item" href="../articles/functional-data-analysis.html">Functional Data Analysis for Weather Series</a></li>
@@ -34,6 +37,7 @@ metric-window columns."><meta property="og:image" content="https://example.org/w
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/AlvesKS/windcut/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-lightswitch" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Light switch"><span class="fa fa-sun"></span></button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-lightswitch"><li><button class="dropdown-item" data-bs-theme-value="light"><span class="fa fa-sun"></span> Light</button></li>
@@ -48,7 +52,7 @@ metric-window columns."><meta property="og:image" content="https://example.org/w
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Screen Pairwise Correlations Among Candidate Features</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/AlvesKS/windcut/blob/HEAD/R/screen_feature_correlations.R" class="external-link"><code>R/screen_feature_correlations.R</code></a></small>
       <div class="d-none name"><code>screen_feature_correlations.Rd</code></div>
     </div>
 
@@ -149,7 +153,10 @@ redundant overall.</p>
 <span class="r-in"><span>  windows <span class="op">=</span> <span class="va">windows</span>,</span></span>
 <span class="r-in"><span>  reference_col <span class="op">=</span> <span class="st">"assessment_time"</span>,</span></span>
 <span class="r-in"><span>  id_col <span class="op">=</span> <span class="st">"site_id"</span>,</span></span>
-<span class="r-in"><span>  response_col <span class="op">=</span> <span class="st">"disease_intensity"</span></span></span>
+<span class="r-in"><span>  response_col <span class="op">=</span> <span class="st">"disease_intensity"</span>,</span></span>
+<span class="r-in"><span>  weather_cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  statistics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>temp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span><span class="op">)</span>, rh <span class="op">=</span> <span class="st">"mean"</span>,</span></span>
+<span class="r-in"><span>                    rain <span class="op">=</span> <span class="st">"sum"</span>, leaf_wetness <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">correlation_screen</span> <span class="op">&lt;-</span> <span class="fu">screen_feature_correlations</span><span class="op">(</span></span></span>
@@ -159,33 +166,19 @@ redundant overall.</p>
 <span class="r-in"><span>  threshold <span class="op">=</span> <span class="fl">0.8</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">correlation_screen</span><span class="op">$</span><span class="va">suggested_features</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "temp_mean_window_m10_m08"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [2] "temp_max_window_m10_m08"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "rh_mean_window_m10_m08"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [4] "rain_sum_window_m10_m08"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "leaf_wetness_sum_window_m10_m08"     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [6] "temp_mean_window_m09_m07"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "temp_min_window_m09_m07"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] "temp_max_window_m09_m07"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "temp_mean_window_m08_m06"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10] "rh_mean_window_m08_m06"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "temp_mean_window_m07_m05"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [12] "temp_min_window_m07_m05"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "temp_max_window_m07_m05"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [14] "rh_mean_window_m07_m05"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "rain_sum_window_m07_m05"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [16] "rh_hours_ge_threshold_window_m07_m05"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "temp_max_window_m06_m04"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [18] "rh_mean_window_m06_m04"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "rh_hours_ge_threshold_window_m06_m04"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [20] "temp_mean_window_m05_m03"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "temp_min_window_m05_m03"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [22] "rain_sum_window_m05_m03"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "temp_mean_window_m04_m02"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [24] "temp_mean_window_m03_m01"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "temp_min_window_m03_m01"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [26] "temp_max_window_m03_m01"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "rh_mean_window_m03_m01"              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "temp_mean_window_m10_m07"        "temp_min_window_m10_m07"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "temp_max_window_m10_m07"         "rh_mean_window_m10_m07"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "rain_sum_window_m10_m07"         "leaf_wetness_sum_window_m10_m07"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "temp_mean_window_m09_m06"        "temp_min_window_m09_m06"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "temp_max_window_m09_m06"         "temp_mean_window_m08_m05"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "rh_mean_window_m08_m05"          "leaf_wetness_sum_window_m08_m05"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "temp_mean_window_m07_m04"        "temp_min_window_m07_m04"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "temp_max_window_m07_m04"         "rh_mean_window_m07_m04"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "rain_sum_window_m07_m04"         "temp_max_window_m06_m03"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "rh_mean_window_m06_m03"          "temp_mean_window_m05_m02"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "temp_min_window_m05_m02"         "rh_mean_window_m05_m02"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "temp_mean_window_m04_m01"        "temp_min_window_m04_m01"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "temp_max_window_m04_m01"         "leaf_wetness_sum_window_m04_m01"</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -2,7 +2,7 @@
 % Please edit documentation in R/fda_utils.R
 \name{extract_fda_features}
 \alias{extract_fda_features}
-\title{Extract Features from FDA Significant Intervals}
+\title{Extract Features from Retained FDA Intervals}
 \usage{
 extract_fda_features(
   analysis,
@@ -16,8 +16,8 @@ extract_fda_features(
 \item{analysis}{A \code{windcut_fda_analysis} object returned by
 \code{\link[=run_fda_analysis]{run_fda_analysis()}}.}
 
-\item{alpha}{Significance level used to select intervals. If \code{NULL}, the
-first alpha value stored in \code{analysis} is used.}
+\item{alpha}{Significance level used to select retained intervals. If
+\code{NULL}, the first alpha value stored in \code{analysis} is used.}
 
 \item{value_cols}{Optional subset of weather variables to extract.}
 
@@ -33,6 +33,6 @@ A wide data frame with one row per subject and one column per
 extracted FDA feature.
 }
 \description{
-Converts significant FDA intervals into ordinary subject-level predictors for
+Converts retained FDA intervals into ordinary subject-level predictors for
 downstream modeling.
 }
