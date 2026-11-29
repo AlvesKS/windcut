@@ -14,7 +14,10 @@ window_pane(
   weather_cols,
   time_col = "time",
   unit = c("days", "hours"),
-  statistics
+  statistics,
+  site_col = id_col,
+  sampling_interval = NULL,
+  max_allowed_missing_pct = NULL
 )
 }
 \arguments{
@@ -23,15 +26,14 @@ window_pane(
 \item{assessments}{A data frame containing reference times and optional IDs
 or responses.}
 
-\item{windows}{A data frame created by \code{\link[=make_windows]{make_windows()}}.}
+\item{windows}{A data frame created by \code{\link[=make_windows]{make_windows()}} or \code{\link[=define_windows]{define_windows()}}.}
 
 \item{reference_col}{Name of the reference timestamp column. If \code{NULL}, the
 function uses metadata stored by \code{\link[=make_windows]{make_windows()}} or falls back to
 \code{"assessment_time"}.}
 
-\item{id_col}{Optional site, location, or assessment identifier column. When
-this column is present in both \code{weather} and \code{assessments}, each row is
-matched to the weather series from the same ID.}
+\item{id_col}{Optional identifier column from \code{assessments} to retain.
+By default it also serves as the site key.}
 
 \item{response_col}{Optional response column, such as disease intensity.}
 
@@ -57,9 +59,26 @@ must be unique, non-missing, and non-empty. No summaries are inferred.
 The optional \code{.conditions} entry is a named list of
 multivariable condition summaries such as
 \code{count_when(temp >= 18 & rh >= 90)}.}
+
+\item{site_col}{Column used to match sites in both tables. Defaults to
+\code{id_col}. Set explicitly to \code{NULL} for one shared weather series, even
+when retaining an assessment identifier with \code{id_col}. A site key must
+contain no missing or blank values and every assessment site must have weather.}
+
+\item{sampling_interval}{Expected spacing between measurements, in \code{unit}.
+If \code{NULL}, uses the shortest gap between recorded timestamps within the
+series, or one unit if fewer than two timestamps are available. Supply the
+spacing when gaps may hide the actual sampling frequency.}
+
+\item{max_allowed_missing_pct}{Optional maximum missing percentage (0 to 100).
+Drop a predictor column if any assessment exceeds the limit. Its diagnostics
+remain in \code{coverage}. \code{NULL} keeps all predictor columns.}
 }
 \value{
-A wide data frame with one row per reference event.
+A list with two data frames in assessment order. \code{features} holds
+identifiers, the optional response, and predictors. \code{coverage} holds
+identifiers, row counts, and missing percentages. A single message reports
+missing data when present.
 }
 \description{
 Applies \code{\link[=scan_windows]{scan_windows()}} to many site-specific reference dates and returns a
@@ -68,6 +87,6 @@ combination. The reference date can be an assessment date, planting date, or
 any other timestamp stored in the input table.
 }
 \details{
-Configured time, ID, reference, and response columns cannot be
+Configured time, ID, site, reference, and response columns cannot be
 selected in \code{weather_cols}. Empty assessment tables are rejected.
 }

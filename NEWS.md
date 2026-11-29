@@ -1,3 +1,35 @@
+# windcut 0.2.0
+
+- Added `define_windows()` for custom relative-time windows, including
+  overlapping intervals. The resulting grid works with the existing
+  window-pane functions.
+
+- FDA rejects duplicate subject-time records and infinite measurements before
+  testing intervals or extracting predictors.
+
+- FDA interval extraction now returns separate `features` and `coverage`
+  tables. Empty intervals return `NA`, and `max_allowed_missing_pct`
+  optionally removes predictors while retaining their diagnostics.
+
+- Breaking API change: `window_pane()`, `scan_windows()`, and
+  `summarise_weather_window()` return a list with `features` and `coverage`
+  data frames. Use `result$features` in existing modeling code and
+  `result$coverage` to inspect missing data and observation counts.
+
+- Window summaries report missing percentages per predictor. Empty and
+  all-missing windows return `NA`. Supply `sampling_interval` to set the
+  expected observation spacing and `max_allowed_missing_pct` to remove
+  predictors exceeding a user-defined coverage limit.
+
+- `window_pane()` now checks the site key in both input tables and rejects
+  missing, blank, or unmatched site IDs. Use `site_col = NULL` explicitly when
+  `id_col` identifies assessments that share one weather series.
+
+- FDA feature names now use the same endpoint codes as the default window-pane
+  labels (for example, `fda_rh_mean_m02_z00` in place of `fda_rh_mean_-2_0`).
+  FDA interval extraction still includes both endpoints; existing window-pane
+  column names are unchanged.
+
 # windcut 0.1.0
 
 - Breaking API change: `aggregate_weather_daily()`, `window_pane()`,

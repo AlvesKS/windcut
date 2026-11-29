@@ -82,7 +82,7 @@ features <- window_pane(
     daily_mean_rh = list(mean = "mean", humid_days = humid_hours(90)),
     daily_sum_rain = list(total = "sum")
   )
-)
+)$features
 
 screened <- screen_window_features(
   data = features,

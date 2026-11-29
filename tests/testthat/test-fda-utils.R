@@ -259,7 +259,7 @@ test_that("high-level FDA plotting and extraction functions return user-facing o
   expect_s3_class(plot_fda_p_values(out, "rh"), "ggplot")
   expect_s3_class(plot_fda_intervals(out), "ggplot")
 
-  features <- extract_fda_features(out, alpha = 0.05)
+  features <- extract_fda_features(out, alpha = 0.05)$features
   expect_true("site_id" %in% names(features))
   expect_equal(nrow(features), length(unique(data$site_id)))
 })
@@ -301,15 +301,15 @@ test_that("extract_fda_features accepts different statistics by variable", {
       rh = c("mean", "min"),
       rain = list(total = "sum", max = "max")
     )
-  )
+  )$features
 
   expect_true(all(c(
-    "fda_rh_mean_2_4",
-    "fda_rh_min_2_4",
-    "fda_rain_total_2_4",
-    "fda_rain_max_2_4"
+    "fda_rh_mean_p02_p04",
+    "fda_rh_min_p02_p04",
+    "fda_rain_total_p02_p04",
+    "fda_rain_max_p02_p04"
   ) %in% names(features)))
-  expect_equal(features$fda_rain_total_2_4[features$site_id == "S01"], 1.2)
+  expect_equal(features$fda_rain_total_p02_p04[features$site_id == "S01"], 1.2)
 
   subset_features <- extract_fda_features(
     analysis,
@@ -319,10 +319,102 @@ test_that("extract_fda_features accepts different statistics by variable", {
       rh = "mean",
       rain = "sum"
     )
+  )$features
+
+  expect_true("fda_rh_mean_p02_p04" %in% names(subset_features))
+  expect_false("fda_rain_sum_p02_p04" %in% names(subset_features))
+})
+
+test_that("FDA validates duplicate pairs and infinite readings before analysis", {
+  weather <- data.frame(
+    site = c("A", "A", "B", "B"),
+    day = c(0, 1, 0, 1),
+    group = c("a", "a", "b", "b"),
+    rain = c(0, NA, 2, 3),
+    temp = c(20, 21, 22, 23)
+  )
+  intervals <- data.frame(start = 0, end = 1)
+  matrix <- make_functional_matrix(weather, "site", "day", "rain")
+  expect_identical(unname(matrix$y[1, ]), c(0, NA_real_))
+
+  run <- function(data) run_fda_analysis(
+    data, "site", "day", "group", c("rain", "temp"), n_permutations = 1
+  )
+  duplicate <- rbind(weather, transform(weather[1, ], rain = 99))
+  expect_error(run(duplicate), "subject-time pairs must be unique")
+  expect_error(
+    extract_interval_features(duplicate, "site", "day", "rain", intervals),
+    "subject-time pairs must be unique"
   )
 
-  expect_true("fda_rh_mean_2_4" %in% names(subset_features))
-  expect_false("fda_rain_sum_2_4" %in% names(subset_features))
+  for (infinite in c(Inf, -Inf)) {
+    invalid <- weather
+    invalid$temp[2] <- infinite
+    expect_error(run(invalid), "Measurements in 'temp' must not be infinite")
+    expect_error(
+      extract_interval_features(invalid, "site", "day", "temp", intervals),
+      "must not be infinite"
+    )
+  }
+})
+
+test_that("FDA extraction separates coverage and keeps working after empty intervals", {
+  data <- data.frame(
+    site = c("B", "B", "A", "A", "A"),
+    day = c(0, 2, 0, 1, 2),
+    rain = c(NA_real_, 6, 0, 0, 0)
+  )
+  intervals <- data.frame(start = c(0, 8), end = c(2, 9))
+  expect_message(
+    result <- extract_interval_features(data, "site", "day", "rain", intervals, statistics = "sum"),
+    "2 weather predictor"
+  )
+  expect_named(result, c("features", "coverage"))
+  expect_named(result$features, c("site", "rain_sum_z00_p02", "rain_sum_p08_p09"))
+  expect_identical(result$features$site, c("B", "A"))
+  expect_identical(result$coverage$site, result$features$site)
+  expect_equal(result$features$rain_sum_z00_p02, c(6, 0))
+  expect_equal(result$coverage$n_obs_rain_z00_p02, c(2, 3))
+  expect_equal(result$coverage$n_expected_rain_p08_p09, c(0, 0))
+  expect_equal(result$coverage$missing_pct_rain_sum_z00_p02, c(200/3, 0))
+  expect_equal(result$coverage$missing_pct_rain_sum_p08_p09, c(100, 100))
+  expect_true(all(is.na(result$features$rain_sum_p08_p09)))
+
+  data_no_rain_b <- data
+  data_no_rain_b$rain[data_no_rain_b$site == "B"] <- NA_real_
+  expect_message(
+    missing_subject <- extract_interval_features(
+      data_no_rain_b, "site", "day", "rain", intervals[1, ], statistics = "sum"
+    ),
+    "1 weather predictor"
+  )
+  expect_identical(missing_subject$features$rain_sum_z00_p02, c(NA_real_, 0))
+  expect_equal(missing_subject$coverage$missing_pct_rain_sum_z00_p02, c(100, 0))
+
+  analysis <- structure(list(
+    data = data, id_col = "site", time_col = "day", value_cols = "rain", alpha = 0.05,
+    time_grid = seq(0, 9, by = 0.1),
+    interval_summary = data.frame(variable = "rain", alpha = 0.05, intervals)
+  ), class = "windcut_fda_analysis")
+  expect_message(default <- extract_fda_features(analysis, statistics = "sum"), "missing data")
+  expect_equal(default$coverage$n_expected_fda_rain_z00_p02, c(3, 3))
+  expect_message(
+    filtered <- extract_fda_features(analysis, statistics = "sum", time_grid = 0:9,
+                                    max_allowed_missing_pct = 200/3),
+    "1 predictor"
+  )
+  expect_named(filtered$features, c("site", "fda_rain_sum_z00_p02"))
+  expect_equal(filtered$coverage$n_expected_fda_rain_p08_p09, c(2, 2))
+  expect_equal(filtered$coverage$missing_pct_fda_rain_sum_p08_p09, c(100, 100))
+
+  expect_error(
+    extract_interval_features(data, "site", "day", "rain", intervals, time_grid = c(0, 2)),
+    "include all recorded times"
+  )
+  analysis$interval_summary <- analysis$interval_summary[FALSE, ]
+  empty <- extract_fda_features(analysis)
+  expect_identical(empty$features, empty$coverage)
+  expect_named(empty$features, "site")
 })
 
 test_that("fit_fda_group_model fits pffr models from FDA workflow objects", {

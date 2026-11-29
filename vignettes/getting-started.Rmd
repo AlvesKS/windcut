@@ -243,7 +243,7 @@ single_site_scan <- scan_windows(
   windows = windows,
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 single_site_scan |>
   select(label, daily_mean_temp_mean, daily_mean_temp_days_18_26,
@@ -279,9 +279,12 @@ ggplot(plot_weather, aes(time, daily_mean_temp)) +
 
 ## Build the feature table
 
-`window_pane()` repeats the same scan for every site in the assessment table.
-The result is a wide feature table with one row per site and one column for each
-weather-summary-window combination.
+`window_pane()` repeats the scan for each row in the assessment table. With
+`id_col = "site_id"`, it uses only weather from the matching site. Both tables
+must have this column, and every assessment site must have a matching weather
+series. Use `$features` to get the modeling table with one row per assessment
+and one column for each weather-summary-window combination. Use `$coverage`
+to inspect missing percentages and observation counts separately.
 
 ```{r}
 features <- window_pane(
@@ -293,7 +296,7 @@ features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 feature_overview <- data.frame(
   rows = nrow(features),

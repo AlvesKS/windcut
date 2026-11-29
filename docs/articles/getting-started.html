@@ -6,16 +6,15 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Getting Started with windcut • windcut</title>
-<!-- favicons --><link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="apple-touch-icon" type="image/png" sizes="120x120" href="../apple-touch-icon-120x120.png">
-<link rel="apple-touch-icon" type="image/png" sizes="76x76" href="../apple-touch-icon-76x76.png">
-<link rel="apple-touch-icon" type="image/png" sizes="60x60" href="../apple-touch-icon-60x60.png">
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Getting Started with windcut">
 </head>
@@ -27,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/biological-weather-summaries.html">Deriving biologically meaningful weather summaries</a></li>
     <li><a class="dropdown-item" href="../articles/multivariable-favorability.html">Summarizing multivariable disease-favorable conditions</a></li>
     <li><a class="dropdown-item" href="../articles/window-pane-workflow.html">Window-Pane Workflow</a></li>
+    <li><a class="dropdown-item" href="../articles/user-defined-periods.html">User-Defined Weather Periods</a></li>
     <li><a class="dropdown-item" href="../articles/feature-screening.html">Feature Screening for Disease Modeling</a></li>
     <li><a class="dropdown-item" href="../articles/functional-data-analysis.html">Functional Data Analysis for Weather Series</a></li>
   </ul>
@@ -653,7 +653,7 @@ site. The dashed line marks the reference date. Each segment is one
 <span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="cn">NULL</span></span>
 <span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>) <span class="sc">+</span></span>
 <span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span></code></pre></div>
-<p><img src="getting-started_files/figure-html/unnamed-chunk-7-1.png" alt="ggplot2 chart showing weather data preparation or window-pane feature generation." width="672"></p>
+<p><img src="getting-started_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="ggplot2 chart showing weather data preparation or window-pane feature generation." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="select-the-weather-variables">Select the weather variables<a class="anchor" aria-label="anchor" href="#select-the-weather-variables"></a>
@@ -705,7 +705,7 @@ summary functions produce the expected columns.</p>
 <span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  <span class="at">windows =</span> windows,</span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>)</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>)<span class="sc">$</span>features</span>
 <span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a></span>
 <span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>single_site_scan <span class="sc">|&gt;</span></span>
 <span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>  <span class="fu">select</span>(label, daily_mean_temp_mean, daily_mean_temp_days_18_26,</span>
@@ -808,14 +808,19 @@ candidate windows.</p>
 <span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Daily mean temperature (deg C)"</span></span>
 <span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a>  <span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="getting-started_files/figure-html/unnamed-chunk-11-1.png" alt="ggplot2 chart showing weather data preparation or window-pane feature generation." width="672"></p>
+<p><img src="getting-started_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="ggplot2 chart showing weather data preparation or window-pane feature generation." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="build-the-feature-table">Build the feature table<a class="anchor" aria-label="anchor" href="#build-the-feature-table"></a>
 </h2>
-<p><code>window_pane()</code> repeats the same scan for every site in
-the assessment table. The result is a wide feature table with one row
-per site and one column for each weather-summary-window combination.</p>
+<p><code>window_pane()</code> repeats the scan for each row in the
+assessment table. With <code>id_col = "site_id"</code>, it uses only
+weather from the matching site. Both tables must have this column, and
+every assessment site must have a matching weather series. Use
+<code>$features</code> to get the modeling table with one row per
+assessment and one column for each weather-summary-window combination.
+Use <code>$coverage</code> to inspect missing percentages and
+observation counts separately.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
@@ -825,7 +830,7 @@ per site and one column for each weather-summary-window combination.</p>
 <span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
 <span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
 <span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>)</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>)<span class="sc">$</span>features</span>
 <span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a></span>
 <span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>feature_overview <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a>  <span class="at">rows =</span> <span class="fu">nrow</span>(features),</span>
@@ -840,7 +845,7 @@ per site and one column for each weather-summary-window combination.</p>
 </tr></thead>
 <tbody><tr class="odd">
 <td align="right">10</td>
-<td align="right">123</td>
+<td align="right">108</td>
 </tr></tbody>
 </table>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a></span>
@@ -848,16 +853,16 @@ per site and one column for each weather-summary-window combination.</p>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
-<table class="table">
+<table style="width:100%;" class="table">
 <colgroup>
 <col width="2%">
 <col width="5%">
-<col width="6%">
-<col width="7%">
-<col width="12%">
-<col width="14%">
+<col width="5%">
 <col width="11%">
 <col width="13%">
+<col width="10%">
+<col width="12%">
+<col width="11%">
 <col width="12%">
 <col width="14%">
 </colgroup>
@@ -865,86 +870,86 @@ per site and one column for each weather-summary-window combination.</p>
 <th align="left">site_id</th>
 <th align="left">assessment_time</th>
 <th align="right">disease_intensity</th>
-<th align="right">n_obs_window_m21_m14</th>
 <th align="right">daily_mean_temp_mean_window_m21_m14</th>
 <th align="right">daily_mean_temp_days_18_26_window_m21_m14</th>
 <th align="right">daily_mean_rh_mean_window_m21_m14</th>
 <th align="right">daily_mean_rh_humid_days_window_m21_m14</th>
 <th align="right">daily_sum_rain_total_window_m21_m14</th>
 <th align="right">daily_sum_rain_rainy_days_window_m21_m14</th>
+<th align="right">daily_sum_leaf_wetness_wet_days_window_m21_m14</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td align="left">S01</td>
 <td align="left">2024-05-18</td>
 <td align="right">75.2</td>
-<td align="right">7</td>
 <td align="right">21.05827</td>
 <td align="right">7</td>
 <td align="right">80.51589</td>
 <td align="right">0</td>
 <td align="right">24.41</td>
 <td align="right">7</td>
+<td align="right">7</td>
 </tr>
 <tr class="even">
 <td align="left">S02</td>
 <td align="left">2024-05-07</td>
 <td align="right">59.2</td>
-<td align="right">7</td>
 <td align="right">22.20018</td>
 <td align="right">7</td>
 <td align="right">80.08185</td>
 <td align="right">0</td>
 <td align="right">22.33</td>
 <td align="right">6</td>
+<td align="right">7</td>
 </tr>
 <tr class="odd">
 <td align="left">S03</td>
 <td align="left">2024-05-20</td>
 <td align="right">53.9</td>
-<td align="right">7</td>
 <td align="right">21.71440</td>
 <td align="right">7</td>
 <td align="right">80.33452</td>
 <td align="right">0</td>
 <td align="right">34.21</td>
 <td align="right">6</td>
+<td align="right">7</td>
 </tr>
 <tr class="even">
 <td align="left">S04</td>
 <td align="left">2024-04-12</td>
 <td align="right">71.7</td>
-<td align="right">7</td>
 <td align="right">22.87833</td>
 <td align="right">7</td>
 <td align="right">79.51744</td>
 <td align="right">0</td>
 <td align="right">9.04</td>
 <td align="right">5</td>
+<td align="right">7</td>
 </tr>
 <tr class="odd">
 <td align="left">S05</td>
 <td align="left">2024-04-29</td>
 <td align="right">80.9</td>
-<td align="right">7</td>
 <td align="right">22.28006</td>
 <td align="right">7</td>
 <td align="right">80.07179</td>
 <td align="right">0</td>
 <td align="right">12.47</td>
 <td align="right">7</td>
+<td align="right">7</td>
 </tr>
 <tr class="even">
 <td align="left">S06</td>
 <td align="left">2024-04-15</td>
 <td align="right">87.2</td>
-<td align="right">7</td>
 <td align="right">22.18375</td>
 <td align="right">7</td>
 <td align="right">80.34351</td>
 <td align="right">0</td>
 <td align="right">17.80</td>
 <td align="right">6</td>
+<td align="right">7</td>
 </tr>
 </tbody>
 </table>
@@ -1076,7 +1081,7 @@ periods deserve closer modeling and validation.</p>
 <span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
 <span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a>  <span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="getting-started_files/figure-html/unnamed-chunk-14-1.png" alt="ggplot2 chart showing weather data preparation or window-pane feature generation." width="672"></p>
+<p><img src="getting-started_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="ggplot2 chart showing weather data preparation or window-pane feature generation." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="recommended-workflow">Recommended workflow<a class="anchor" aria-label="anchor" href="#recommended-workflow"></a>
@@ -1105,7 +1110,7 @@ models.</li>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
     </footer>

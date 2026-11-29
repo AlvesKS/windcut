@@ -12,6 +12,9 @@
 #'   the sorted unique values in `time_col` are used.
 #' @param fill Value used for missing combinations.
 #'
+#' @details Each subject-time pair must be unique. Use `NA` for missing
+#'   measurements. Infinite measurements are rejected.
+#'
 #' @return A list with `y`, `time`, and `id`.
 #' @export
 make_functional_matrix <- function(
@@ -32,8 +35,21 @@ make_functional_matrix <- function(
     stop(sprintf("Missing required columns: %s", paste(missing_cols, collapse = ", ")), call. = FALSE)
   }
 
+  times <- data[[time_col]]
+  values <- data[[value_col]]
+  if (!is.numeric(times) || any(!is.finite(times)) || !is.numeric(values)) {
+    stop("Measurement times must be finite numbers and measurements must be numeric.", call. = FALSE)
+  }
+  if (anyNA(data[[id_col]]) || anyDuplicated(data[c(id_col, time_col)])) {
+    stop("Subject IDs must be present and subject-time pairs must be unique.", call. = FALSE)
+  }
+  if (any(is.infinite(values))) {
+    stop(sprintf("Measurements in '%s' must not be infinite. Use NA for missing values.", value_col),
+         call. = FALSE)
+  }
+
   if (is.null(time_grid)) {
-    time_grid <- sort(unique(data[[time_col]]))
+    time_grid <- sort(unique(times))
   }
 
   ids <- unique(data[[id_col]])
@@ -42,8 +58,8 @@ make_functional_matrix <- function(
   colnames(mat) <- as.character(time_grid)
 
   row_index <- match(data[[id_col]], ids)
-  col_index <- match(data[[time_col]], time_grid)
-  mat[cbind(row_index, col_index)] <- data[[value_col]]
+  col_index <- match(times, time_grid)
+  mat[cbind(row_index, col_index)] <- values
 
   list(
     y = mat,
@@ -266,18 +282,15 @@ run_fda_analysis <- function(
   groups <- .resolve_two_groups(group_map[[group_col]], reference_group, comparison_group)
   value_labels <- .resolve_value_labels(value_cols, value_labels)
 
-  matrices <- list()
+  matrices <- stats::setNames(lapply(value_cols, function(value_col) {
+    make_functional_matrix(data, id_col, time_col, value_col)
+  }), value_cols)
   summaries <- list()
   interval_tests <- list()
   interval_rows <- list()
 
   for (value_col in value_cols) {
-    matrix_obj <- make_functional_matrix(
-      data = data,
-      id_col = id_col,
-      time_col = time_col,
-      value_col = value_col
-    )
+    matrix_obj <- matrices[[value_col]]
 
     aligned_groups <- group_map[[group_col]][match(matrix_obj$id, group_map[[id_col]])]
     group0 <- matrix_obj$y[aligned_groups == groups$reference, , drop = FALSE]
@@ -321,7 +334,6 @@ run_fda_analysis <- function(
       )
     }
 
-    matrices[[value_col]] <- matrix_obj
     summaries[[value_col]] <- summary_obj
     interval_tests[[value_col]] <- tests_for_variable
   }
@@ -609,6 +621,11 @@ plot_fda_intervals <- function(
 #' Converts retained FDA intervals into ordinary subject-level predictors for
 #' downstream modeling.
 #'
+#' @details Feature names encode the interval endpoints using the same offset
+#'   codes as [make_windows()]: `m` for negative, `z00` for zero, and `p` for
+#'   positive offsets. FDA summaries include observations at both endpoints.
+#'   Subject-time pairs must be unique and infinite measurements are rejected.
+#'
 #' @param analysis A `windcut_fda_analysis` object returned by
 #'   [run_fda_analysis()].
 #' @param alpha Significance level used to select retained intervals. If
@@ -620,17 +637,21 @@ plot_fda_intervals <- function(
 #'   list by variable. When using a variable-level list, `.default` can supply
 #'   statistics for variables not named explicitly.
 #'
-#' @return A wide data frame with one row per subject and one column per
-#'   extracted FDA feature.
+#' @inheritParams extract_interval_features
+#' @return A list with `features` and `coverage` data frames, each with
+#'   one row per subject. The subject identifier appears in both tables.
 #' @export
 extract_fda_features <- function(
     analysis,
     alpha = NULL,
     value_cols = NULL,
     prefix = "fda",
-    statistics = "mean"
+    statistics = "mean",
+    time_grid = NULL,
+    max_allowed_missing_pct = NULL
 ) {
   .check_fda_analysis(analysis)
+  .validate_missing_pct(max_allowed_missing_pct)
 
   if (is.null(alpha)) {
     alpha <- analysis$alpha[[1]]
@@ -659,7 +680,7 @@ extract_fda_features <- function(
   ]
 
   if (nrow(interval_rows) == 0) {
-    return(out)
+    return(list(features = out, coverage = out))
   }
 
   statistics_by_variable <- .resolve_fda_feature_statistics(statistics, analysis$value_cols)
@@ -670,19 +691,22 @@ extract_fda_features <- function(
       next
     }
     feature_prefix <- paste(prefix, value_col, sep = "_")
-    features <- extract_interval_features(
+    interval_table <- .extract_interval_table(
       data = analysis$data,
       id_col = analysis$id_col,
       time_col = analysis$time_col,
       value_col = value_col,
       intervals = intervals,
       prefix = feature_prefix,
-      statistics = value_statistics
+      statistics = value_statistics,
+      time_grid = time_grid
     )
-    out <- merge(out, features, by = analysis$id_col, all.x = TRUE, sort = FALSE)
+    new_columns <- setdiff(names(interval_table), analysis$id_col)
+    .validate_summary_names(c(names(out), new_columns), "FDA output names")
+    out[new_columns] <- interval_table[new_columns]
   }
 
-  out
+  .fda_interval_result(out, analysis$id_col, max_allowed_missing_pct)
 }
 
 #' Plot Smoothed Functional Means by Group
@@ -1008,6 +1032,11 @@ functional_interval_test <- function(
 #' long-format weather series. This is useful after interval-wise testing has
 #' identified periods of functional divergence.
 #'
+#' @details Both interval endpoints are included. Feature names encode the
+#'   endpoints using the offset codes from [make_windows()], such as
+#'   `m02_z00` for an interval from -2 through 0. Subject-time pairs must be
+#'   unique and infinite measurements are rejected.
+#'
 #' @param data A data frame in long format.
 #' @param id_col Subject identifier column.
 #' @param time_col Time column, such as relative day or days after planting.
@@ -1016,9 +1045,18 @@ functional_interval_test <- function(
 #' @param prefix Prefix used when naming the resulting features.
 #' @param statistics Interval statistics to compute. Use function names such as
 #'   `"mean"`, `"sd"`, and `"IQR"`, or a named list of custom functions.
+#' @param time_grid Expected numeric measurement times on the original scale.
+#'   If `NULL`, uses the union of observed times across subjects. Supply the
+#'   expected grid to count times missing for every subject. Use measurement
+#'   times, rather than the denser grid used to plot smoothed curves.
+#' @param max_allowed_missing_pct Maximum missing percentage (0 to 100). Drop
+#'   a predictor if any subject exceeds this limit. `NULL` keeps all predictors.
+#'   The `coverage` table keeps the diagnostics for dropped predictors.
 #'
-#' @return A wide data frame with one row per subject and one column per
-#'   interval-derived feature.
+#' @return A list of two data frames with one row per subject. `features`
+#'   contains interval summaries. `coverage` contains recorded and expected
+#'   counts and missing percentages. An interval without any valid measurement
+#'   for a subject returns `NA` and 100 percent missing.
 #' @export
 extract_interval_features <- function(
     data,
@@ -1027,15 +1065,39 @@ extract_interval_features <- function(
     value_col,
     intervals,
     prefix = NULL,
-    statistics = "mean"
+    statistics = "mean",
+    time_grid = NULL,
+    max_allowed_missing_pct = NULL
 ) {
-  if (!all(c("start", "end") %in% names(intervals))) {
+  .validate_missing_pct(max_allowed_missing_pct)
+  out <- .extract_interval_table(data, id_col, time_col, value_col, intervals,
+                                 prefix, .resolve_interval_statistics(statistics), time_grid)
+  .fda_interval_result(out, id_col, max_allowed_missing_pct)
+}
+
+.extract_interval_table <- function(
+    data, id_col, time_col, value_col, intervals, prefix, statistics, time_grid
+) {
+  if (!is.data.frame(intervals) || !all(c("start", "end") %in% names(intervals))) {
     stop("`intervals` must contain `start` and `end` columns.", call. = FALSE)
   }
-  statistics <- .resolve_interval_statistics(statistics)
+  if (nrow(intervals) && (!is.numeric(intervals$start) || !is.numeric(intervals$end) ||
+      any(!is.finite(intervals$start) | !is.finite(intervals$end) | intervals$start > intervals$end))) {
+    stop("Interval bounds must be finite numbers with start at or before end.", call. = FALSE)
+  }
+  if (!is.null(time_grid)) {
+    if (!is.numeric(time_grid) || any(!is.finite(time_grid)) ||
+        anyDuplicated(time_grid) ||
+        (is.data.frame(data) && !all(data[[time_col]] %in% time_grid))) {
+      stop("`time_grid` must contain unique finite times and include all recorded times.", call. = FALSE)
+    }
+    time_grid <- sort(time_grid)
+  }
 
-  ids <- unique(data[[id_col]])
-  out <- data.frame(id = ids, stringsAsFactors = FALSE)
+  aligned <- make_functional_matrix(data, id_col, time_col, value_col, time_grid)
+  time_grid <- aligned$time
+  times <- data[[time_col]]
+  out <- data.frame(id = aligned$id, stringsAsFactors = FALSE)
   names(out)[1] <- id_col
 
   base_prefix <- if (is.null(prefix)) value_col else prefix
@@ -1044,22 +1106,40 @@ extract_interval_features <- function(
     start <- intervals$start[[i]]
     end <- intervals$end[[i]]
 
-    subset <- data[data[[time_col]] >= start & data[[time_col]] <= end, , drop = FALSE]
+    label <- paste(.format_offset(start), .format_offset(end), sep = "_")
+    interval_name <- paste(base_prefix, label, sep = "_")
+    grid_inside <- time_grid >= start & time_grid <= end
+    recorded_inside <- times >= start & times <= end
+    values <- aligned$y[, grid_inside, drop = FALSE]
+    expected <- ncol(values)
+    observed <- tabulate(match(data[[id_col]][recorded_inside], aligned$id), nbins = nrow(out))
+    valid <- rowSums(!is.na(values))
+    missing_pct <- if (expected > 0) 100 * (expected - valid) / expected else rep(100, nrow(out))
+    metrics <- paste(base_prefix, names(statistics), label, sep = "_")
+    count_names <- paste(c("n_obs", "n_expected"), interval_name, sep = "_")
+    .validate_summary_names(
+      c(names(out), count_names, metrics, paste0("missing_pct_", metrics)), "FDA output names"
+    )
+    out[[count_names[1]]] <- observed
+    out[[count_names[2]]] <- rep(expected, nrow(out))
 
-    for (statistic_name in names(statistics)) {
-      feature_name <- sprintf("%s_%s_%s_%s", base_prefix, statistic_name, start, end)
-      values <- stats::aggregate(
-        subset[[value_col]],
-        by = list(subset[[id_col]]),
-        FUN = function(z) .compute_window_statistic(z, statistics[[statistic_name]])
-      )
-
-      names(values) <- c(id_col, feature_name)
-      out <- merge(out, values, by = id_col, all.x = TRUE, sort = FALSE)
+    for (j in seq_along(statistics)) {
+      feature <- rep(NA_real_, nrow(out))
+      for (subject in which(valid > 0)) {
+        feature[subject] <- .compute_window_statistic(values[subject, ], statistics[[j]])
+      }
+      out[[metrics[j]]] <- feature
+      out[[paste0("missing_pct_", metrics[j])]] <- missing_pct
     }
   }
 
   out
+}
+
+.fda_interval_result <- function(out, id_col, limit) {
+  cols <- setdiff(names(out), id_col)
+  metrics <- cols[paste0("missing_pct_", cols) %in% names(out)]
+  .window_result(out, id_col, metrics, limit)
 }
 
 .resolve_interval_statistics <- function(statistics) {

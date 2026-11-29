@@ -6,16 +6,15 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Summarizing multivariable disease-favorable conditions • windcut</title>
-<!-- favicons --><link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="apple-touch-icon" type="image/png" sizes="120x120" href="../apple-touch-icon-120x120.png">
-<link rel="apple-touch-icon" type="image/png" sizes="76x76" href="../apple-touch-icon-76x76.png">
-<link rel="apple-touch-icon" type="image/png" sizes="60x60" href="../apple-touch-icon-60x60.png">
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Summarizing multivariable disease-favorable conditions">
 </head>
@@ -27,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/biological-weather-summaries.html">Deriving biologically meaningful weather summaries</a></li>
     <li><a class="dropdown-item" href="../articles/multivariable-favorability.html">Summarizing multivariable disease-favorable conditions</a></li>
     <li><a class="dropdown-item" href="../articles/window-pane-workflow.html">Window-Pane Workflow</a></li>
+    <li><a class="dropdown-item" href="../articles/user-defined-periods.html">User-Defined Weather Periods</a></li>
     <li><a class="dropdown-item" href="../articles/feature-screening.html">Feature Screening for Disease Modeling</a></li>
     <li><a class="dropdown-item" href="../articles/functional-data-analysis.html">Functional Data Analysis for Weather Series</a></li>
   </ul>
@@ -317,7 +317,7 @@ thresholds justified by the pathosystem.</p>
 <span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Daily mean temperature (deg C)"</span></span>
 <span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a>  <span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="multivariable-favorability_files/figure-html/unnamed-chunk-2-1.png" alt="ggplot2 chart showing multivariable disease-favorable weather conditions." width="672"></p>
+<p><img src="multivariable-favorability_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="ggplot2 chart showing multivariable disease-favorable weather conditions." width="672"></p>
 <p>The same rule can be shown as a calendar-like condition timeline.
 This is often the easiest plot for checking whether the condition
 creates isolated favorable days or longer spells.</p>
@@ -340,7 +340,7 @@ creates isolated favorable days or longer spells.</p>
 <span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>  <span class="fu">theme_half_open</span>() <span class="sc">+</span></span>
 <span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
-<p><img src="multivariable-favorability_files/figure-html/unnamed-chunk-3-1.png" alt="ggplot2 chart showing multivariable disease-favorable weather conditions." width="672"></p>
+<p><img src="multivariable-favorability_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="ggplot2 chart showing multivariable disease-favorable weather conditions." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="define-multivariable-summaries">Define multivariable summaries<a class="anchor" aria-label="anchor" href="#define-multivariable-summaries"></a>
@@ -407,7 +407,7 @@ multivariable process.</p>
 <span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>    <span class="st">"daily_sum_leaf_wetness"</span></span>
 <span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>  ),</span>
 <span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>)</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>)<span class="sc">$</span>features</span>
 <span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a></span>
 <span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>features <span class="sc">%&gt;%</span></span>
 <span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>  <span class="fu">select</span>(site_id, disease_intensity, <span class="fu">contains</span>(<span class="st">"favorable"</span>), <span class="fu">contains</span>(<span class="st">"warm_rain"</span>)) <span class="sc">%&gt;%</span></span>
@@ -768,7 +768,7 @@ biological quantity.</p>
 <span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a>  <span class="fu">theme_half_open</span>() <span class="sc">+</span></span>
 <span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">35</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div>
-<p><img src="multivariable-favorability_files/figure-html/unnamed-chunk-7-1.png" alt="ggplot2 chart showing multivariable disease-favorable weather conditions." width="672"></p>
+<p><img src="multivariable-favorability_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="ggplot2 chart showing multivariable disease-favorable weather conditions." width="672"></p>
 <p>Use <code>.conditions</code> when the biological rule depends on more
 than one weather variable. Use variable-specific summaries when the
 statistic only needs one column, such as mean temperature, total rain,
@@ -785,7 +785,7 @@ or humid observations.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
     </footer>

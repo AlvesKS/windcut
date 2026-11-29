@@ -138,6 +138,10 @@ make_windows <- function(
 
 .format_offset <- function(x) {
   prefix <- ifelse(x < 0, "m", ifelse(x > 0, "p", "z"))
-  sprintf("%s%02d", prefix, abs(x))
+  magnitude <- abs(x)
+  digits <- vapply(magnitude, function(value) {
+    format(value, trim = TRUE, scientific = FALSE, digits = 15, decimal.mark = ".")
+  }, character(1))
+  paste0(prefix, ifelse(magnitude < 10, "0", ""), digits)
 }
 

@@ -21,7 +21,9 @@
 #'   multivariable condition summaries such as
 #'   `count_when(temp >= 18 & rh >= 90)`.
 #'
-#' @return A one-row data frame with summary metrics.
+#' @return A list of two one-row data frames. `features` contains summary
+#'   metrics. `coverage` contains the row count and missing percentages
+#'   relative to supplied rows. Use [scan_windows()] to count missing timestamps.
 #' @export
 summarise_weather_window <- function(
     weather,
@@ -30,22 +32,44 @@ summarise_weather_window <- function(
 ) {
   weather_cols <- .resolve_weather_cols(weather_cols, weather)
   statistics <- .resolve_window_statistics(statistics, names(weather_cols))
+  out <- .summarise_weather_window(weather, weather_cols, statistics, nrow(weather))
+  .window_result(out, character(), .window_metric_names(statistics))
+}
 
+.summarise_weather_window <- function(weather, weather_cols, statistics, n_expected,
+                                      observed = rep(TRUE, nrow(weather))) {
+  metrics <- .window_metric_names(statistics)
+  .validate_summary_names(c("n_obs", metrics, paste0("missing_pct_", metrics)), "Window output names")
   out <- data.frame(
-    n_obs = nrow(weather),
+    n_obs = sum(observed),
     stringsAsFactors = FALSE
   )
+  if (any(!observed)) attr(weather, "windcut_unobserved") <- !observed
 
   for (variable in names(statistics)) {
     for (statistic_name in names(statistics[[variable]])) {
       statistic_fun <- statistics[[variable]][[statistic_name]]
       if (identical(variable, ".conditions")) {
-        out[[statistic_name]] <- .compute_condition_statistic(weather, statistic_fun)
-      } else {
-        out[[paste(variable, statistic_name, sep = "_")]] <- .compute_window_statistic(
-          weather[[weather_cols[[variable]]]],
-          statistic_fun
+        metric <- statistic_name
+        args <- environment(statistic_fun)
+        inputs <- intersect(
+          c(all.vars(args$condition_expr), all.vars(args$variable_expr)),
+          names(weather)
         )
+        valid <- observed
+        if (length(inputs)) valid <- valid & stats::complete.cases(weather[inputs])
+        value <- if (any(valid)) .compute_condition_statistic(weather, statistic_fun) else NA_real_
+      } else {
+        metric <- paste(variable, statistic_name, sep = "_")
+        x <- weather[[weather_cols[[variable]]]]
+        valid <- !is.na(x)
+        value <- if (any(valid)) .compute_window_statistic(x, statistic_fun) else NA_real_
+      }
+      out[[metric]] <- value
+      out[[paste0("missing_pct_", metric)]] <- if (n_expected > 0) {
+        100 * (n_expected - sum(valid)) / n_expected
+      } else {
+        100
       }
     }
   }

@@ -15,7 +15,7 @@ screen_window_features(
 
   \item{response_col}{Name of the response column.}
 
-  \item{feature_cols}{Optional character vector of feature columns to test. If \code{NULL}, all numeric columns except the response are screened.}
+  \item{feature_cols}{Optional character vector of feature columns to test. If \code{NULL}, numeric columns are screened except the response and window coverage diagnostics.}
 
   \item{method}{Correlation method passed to \code{\link[stats:cor.test]{stats::cor.test()}}. One of \code{"spearman"} or \code{"pearson"}.}
 

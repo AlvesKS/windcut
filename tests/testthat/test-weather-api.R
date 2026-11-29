@@ -7,19 +7,20 @@ weather_api_fixture <- function() {
   )
 }
 
-weather_api_calls <- function(weather) {
+weather_api_calls <- function(weather, tables = FALSE) {
   reference <- as.POSIXct("2024-01-01", tz = "UTC")
   windows <- make_windows(min_offset = 0, max_offset = 4, width = 4)
+  select_result <- function(out) if (tables) out else out$features
   list(
-    summarise_weather_window = function(...) summarise_weather_window(weather, ...),
+    summarise_weather_window = function(...) select_result(summarise_weather_window(weather, ...)),
     aggregate_weather_daily = function(...) aggregate_weather_daily(weather, ...),
-    scan_windows = function(...) scan_windows(
+    scan_windows = function(...) select_result(scan_windows(
       weather, reference_time = reference, windows = windows, unit = "hours", ...
-    ),
-    window_pane = function(...) window_pane(
+    )),
+    window_pane = function(...) select_result(window_pane(
       weather, assessments = data.frame(assessment_time = reference),
       windows = windows, unit = "hours", ...
-    )
+    ))
   )
 }
 
@@ -106,7 +107,7 @@ for (api_name in names(weather_api_calls(weather_api_fixture()))) {
     expect_error(api(weather_cols = NULL, statistics = conditions), "weather_cols")
     expect_error(api(weather_cols = "solar_flux", statistics = conditions), "solar_flux|[Mm]issing")
     out <- api(weather_cols = character(), statistics = conditions)
-    metric <- grep("bright", names(out), value = TRUE)
+    metric <- grep("^(daily_)?bright", names(out), value = TRUE)
     expect_length(metric, 1)
     expect_identical(out[[metric]], 2)
     expect_error(api(weather_cols = character(), statistics = character()))
@@ -155,27 +156,28 @@ test_that("shared character summaries and identity aliases produce identical met
   }
 })
 
-test_that("empty windows and all-missing observations preserve summary defaults", {
+test_that("window APIs return NA for empty windows and all-missing measurements", {
   weather <- weather_api_fixture()
   weather$solar_flux <- rep(NA_real_, nrow(weather))
   stats <- c("mean", "min", "max", "sum")
-  for (api in weather_api_calls(weather)) {
+  calls <- weather_api_calls(weather, tables = TRUE)
+  for (api in calls[setdiff(names(calls), "aggregate_weather_daily")]) {
     out <- api(weather_cols = "solar_flux", statistics = stats)
-    expect_true(all(is.na(unlist(out[grep("mean|min|max", names(out))]))))
-    expect_equal(unname(unlist(out[grep("sum", names(out))])), 0)
+    expect_true(all(is.na(unlist(out$features[startsWith(names(out$features), "solar_flux_")]))))
+    expect_true(all(unlist(out$coverage[startsWith(names(out$coverage), "missing_pct_")]) == 100))
   }
   out <- summarise_weather_window(weather[FALSE, ], weather_cols = "solar_flux", statistics = stats)
-  expect_identical(out$n_obs, 0L)
-  expect_true(all(is.na(out[c("solar_flux_mean", "solar_flux_min", "solar_flux_max")])))
-  expect_identical(out$solar_flux_sum, 0)
+  expect_identical(out$coverage$n_obs, 0L)
+  expect_true(all(is.na(out$features[c("solar_flux_mean", "solar_flux_min", "solar_flux_max")])))
+  expect_identical(out$features$solar_flux_sum, NA_real_)
   scanned <- scan_windows(
     weather, reference_time = as.POSIXct("2024-02-01", tz = "UTC"),
     windows = make_windows(min_offset = 0, max_offset = 1, width = 1),
     weather_cols = "solar_flux", statistics = stats
   )
-  expect_identical(scanned$n_obs, 0L)
-  expect_identical(scanned$solar_flux_sum, 0)
-  expect_true(is.na(scanned$solar_flux_mean))
+  expect_identical(scanned$coverage$n_obs, 0L)
+  expect_identical(scanned$features$solar_flux_sum, NA_real_)
+  expect_true(is.na(scanned$features$solar_flux_mean))
 })
 
 test_that("daily aliases match manual site-by-date calculations", {
@@ -207,13 +209,13 @@ test_that("scan and pane aliases match manual half-open window calculations", {
   scanned <- scan_windows(
     weather, reference_time = reference, windows = windows, unit = "hours",
     weather_cols = cols, statistics = stats
-  )
+  )$features
   site_weather <- rbind(transform(weather, site = "A"), transform(weather, site = "B", wind_speed = wind_speed * 3))
   assessments <- data.frame(site = c("A", "B"), assessment_time = reference)
   pane <- window_pane(
     site_weather, assessments = assessments, windows = windows, unit = "hours",
     id_col = "site", weather_cols = cols, statistics = stats
-  )
+  )$features
   for (i in seq_len(nrow(windows))) {
     inside <- weather$time >= reference + windows$relative_start[i] * 3600 &
       weather$time < reference + windows$relative_end[i] * 3600

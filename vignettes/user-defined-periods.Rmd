@@ -1,0 +1,90 @@
+---
+title: "User-Defined Weather Periods"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{User-Defined Weather Periods}
+  %\VignetteEngine{knitr::rmarkdown}
+  \usepackage[UTF-8]{inputenc}
+---
+
+Use `define_windows()` when you already know which periods you want to
+summarise. You supply one pair of offsets per period. The same offsets are
+applied to each assessment date, and periods can share days.
+
+## Start with weather and assessment tables
+
+Here we have daily rain at two sites and an assessment on January 20 at
+each site. We set one rain reading at site A to `NA` to show how the
+coverage table reports it.
+
+```{r}
+library(windcut)
+
+dates <- seq(as.Date("2024-01-05"), as.Date("2024-01-17"), by = "day")
+weather <- rbind(
+  data.frame(site_id = "A", time = dates, rain = c(1:5, NA, 7:13)),
+  data.frame(site_id = "B", time = dates, rain = rep(1, length(dates)))
+)
+assessments <- data.frame(
+  site_id = c("A", "B"),
+  assessment_time = as.Date("2024-01-20")
+)
+
+knitr::kable(weather[weather$site_id == "A", ], caption = "Rain readings at site A")
+knitr::kable(assessments, caption = "Assessment dates")
+```
+
+## Enter the two periods
+
+Negative offsets are days before the assessment when you use `unit = "days"`.
+The start is included and the end is excluded. The first window uses
+January 5 through 9. The second uses January 9 through 16. Both include
+January 9, and its rain reading contributes to both totals.
+
+```{r}
+windows <- define_windows(list(
+  c(-15, -10),
+  c(-11,  -3)
+))
+
+knitr::kable(windows, caption = "The two windows you selected")
+```
+
+```{r custom-window-plot, fig.alt="Two overlapping periods before assessment, from day minus 15 to minus 10 and from day minus 11 to minus 3."}
+plot_window_pane(windows, title = "Two periods before assessment",
+                 xlab = "Days relative to assessment")
+```
+
+## Summarise the weather and check coverage
+
+Pass the windows to `window_pane()` and specify that you expect one
+reading per day. The two tables have the same assessments in the same order.
+
+```{r}
+result <- window_pane(
+  weather = weather,
+  assessments = assessments,
+  windows = windows,
+  id_col = "site_id",
+  weather_cols = "rain",
+  statistics = "sum",
+  unit = "days",
+  sampling_interval = 1
+)
+
+knitr::kable(result$features, caption = "Rain totals by site and window")
+knitr::kable(result$coverage, caption = "Observation counts and missing percentages")
+```
+
+At site A, the first total is 15 mm. The second is 62 mm from seven of the
+eight expected readings, so its missing percentage is 12.5%. No predictor
+is dropped by default. If you rerun the same call with
+`max_allowed_missing_pct = 10`, the second rain-total column is dropped
+for both sites. The coverage table still shows why.
+
+To use names of your own, name the list entries. The names become the
+window labels and are used in the feature column names.
+
+```{r}
+knitr::kable(define_windows(list(early = c(-15, -10), late = c(-11, -3))))
+```

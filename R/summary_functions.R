@@ -977,6 +977,8 @@ max_spell_duration_when <- function(condition, na.rm = TRUE) {
   if (!is.logical(value) || length(value) != nrow(data)) {
     stop("`condition` must evaluate to one logical value per row.", call. = FALSE)
   }
+  unobserved <- attr(data, "windcut_unobserved", exact = TRUE)
+  if (!is.null(unobserved)) value[unobserved] <- NA
   value
 }
 

@@ -87,7 +87,9 @@ knitr::kable(variable_specs)
 
 The FDA functions expect the disease class to be available in the same long
 table as the weather measurements. This is ordinary data preparation: one row is
-one site at one time point.
+one site at one time point. If the same site and time appear twice, resolve the
+duplicate before running FDA. Infinite measurements also raise an error.
+Check their source and use `NA` when a reading is missing.
 
 ```{r}
 subject_data <- weather_daily %>%
@@ -234,23 +236,29 @@ plot_functional_on_scalar(
 
 ## Step 6: Extract features for modeling
 
-The final step converts retained FDA intervals into ordinary site-level
-predictors. The result is a regular data frame: one row per site and one column
-per interval-derived feature. The `statistics` argument controls how each
-retained interval is summarized for each site.
+The final step converts retained FDA intervals into site-level predictors.
+The result contains two tables with one row per site. Use `features` for
+modeling and `coverage` to see how many daily records went into each summary.
+The `statistics` argument controls what to calculate inside each interval.
+
+FDA intervals include both endpoints on the aligned time grid. For example,
+an interval from -2 to 0 includes day 0. The window-pane scan uses an
+exclusive end, so use the endpoint convention of the function you are calling.
 
 When the same summaries make sense for every variable, give `statistics` as a
 character vector.
 
 ```{r}
-fda_features <- extract_fda_features(
+fda_result <- extract_fda_features(
   fda_fit,
   alpha = 0.05,
   prefix = "fda",
   statistics = c("mean", "max")
 )
 
+fda_features <- fda_result$features
 knitr::kable(head(fda_features))
+knitr::kable(head(fda_result$coverage[, 1:4]), caption = "Coverage for the first retained interval")
 ```
 
 Different variables often need different summaries. For example, humidity may
@@ -270,7 +278,7 @@ fda_features_by_variable <- extract_fda_features(
     daily_mean_leaf_wetness = list(mean = "mean", total = "sum"),
     .default = "mean"
   )
-)
+)$features
 
 knitr::kable(head(fda_features_by_variable))
 ```
@@ -288,7 +296,7 @@ fda_features_biological <- extract_fda_features(
     daily_mean_temp = list(mean = "mean", days_18_26 = count_between(18, 26)),
     daily_sum_rain = list(total = "sum", rainy_days = rainy_days(0))
   )
-)
+)$features
 
 knitr::kable(head(fda_features_biological))
 ```
@@ -317,6 +325,70 @@ ggplot(feature_plot_data, aes(wm_class, value, fill = wm_class, color = wm_class
   ) +
   cowplot::theme_half_open()
 ```
+
+### Check for missing readings inside an interval
+
+The interval test and feature extraction are separate steps. You can check
+coverage on the original measurements after the interval is chosen. To
+illustrate this, we take four sites from the demo data and set four rain
+measurements at the first site to `NA`. We use two known intervals so you
+can reproduce the example without running another permutation test.
+
+```{r fda-coverage-input}
+coverage_sites <- head(unique(subject_data$site_id), 4)
+coverage_weather <- subject_data %>%
+  filter(site_id %in% coverage_sites, dap >= 0, dap <= 13) %>%
+  mutate(daily_sum_rain = if_else(site_id == coverage_sites[1] & dap %in% 0:3,
+                                  NA_real_, daily_sum_rain))
+intervals <- data.frame(start = c(0, 7), end = c(6, 13))
+
+knitr::kable(head(coverage_weather[, c("site_id", "dap", "daily_sum_rain")], 8),
+             caption = "First readings in the example data")
+knitr::kable(intervals, caption = "Intervals on the days-after-planting scale")
+```
+
+```{r fda-coverage-tables, message=TRUE}
+rain_result <- extract_interval_features(
+  data = coverage_weather,
+  id_col = "site_id",
+  time_col = "dap",
+  value_col = "daily_sum_rain",
+  intervals = intervals,
+  statistics = "sum",
+  time_grid = 0:13
+)
+knitr::kable(rain_result$features, digits = 1, caption = "Rain totals for modeling")
+knitr::kable(rain_result$coverage[, c(
+  "site_id", "missing_pct_daily_sum_rain_sum_z00_p06",
+  "missing_pct_daily_sum_rain_sum_p07_p13"
+)], digits = 1, caption = "Missing percentages for the same intervals")
+```
+
+In the first interval, the first site is missing four of seven days, or
+57.1%. The default keeps its partial sum. With no valid readings at all, the
+sum would be `NA`. If you want to exclude any predictor with more than 50%
+missing at any site, set `max_allowed_missing_pct = 50`. Both extraction
+functions accept this argument. The removed predictor still appears in
+the coverage table.
+
+```{r fda-coverage-filter, message=TRUE}
+rain_filtered <- extract_interval_features(
+  data = coverage_weather,
+  id_col = "site_id",
+  time_col = "dap",
+  value_col = "daily_sum_rain",
+  intervals = intervals,
+  statistics = "sum",
+  time_grid = 0:13,
+  max_allowed_missing_pct = 50
+)
+knitr::kable(rain_filtered$features, digits = 1, caption = "Rain predictors after filtering")
+```
+
+Set `time_grid` to the expected measurement times when you know them.
+Without it, coverage uses the union of recorded times across sites. A day
+missing at every site can only be counted if it appears in the expected grid.
+The grid used for smoothing and plotting does not determine coverage.
 
 ## What the workflow gives the user
 

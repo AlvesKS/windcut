@@ -435,7 +435,7 @@ features <- window_pane(
     leaf_wetness = "sum"
   ),
   unit = "days"
-)
+)$features
 
 features %>%
   select(1:10) %>%

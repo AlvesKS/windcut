@@ -209,7 +209,7 @@ features <- window_pane(
     "daily_sum_leaf_wetness"
   ),
   statistics = summary_statistics
-)
+)$features
 
 features %>%
   select(site_id, disease_intensity, contains("favorable"), contains("warm_rain")) %>%

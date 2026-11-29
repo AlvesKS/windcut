@@ -9,7 +9,9 @@ extract_fda_features(
   alpha = NULL,
   value_cols = NULL,
   prefix = "fda",
-  statistics = "mean"
+  statistics = "mean",
+  time_grid = NULL,
+  max_allowed_missing_pct = NULL
 )
 }
 \arguments{
@@ -27,12 +29,27 @@ extract_fda_features(
 \code{"mean"}, \code{"sd"}, and \code{"IQR"}, a named list of custom functions, or a named
 list by variable. When using a variable-level list, \code{.default} can supply
 statistics for variables not named explicitly.}
+
+\item{time_grid}{Expected numeric measurement times on the original scale.
+If \code{NULL}, uses the union of observed times across subjects. Supply the
+expected grid to count times missing for every subject. Use measurement
+times, rather than the denser grid used to plot smoothed curves.}
+
+\item{max_allowed_missing_pct}{Maximum missing percentage (0 to 100). Drop
+a predictor if any subject exceeds this limit. \code{NULL} keeps all predictors.
+The \code{coverage} table keeps the diagnostics for dropped predictors.}
 }
 \value{
-A wide data frame with one row per subject and one column per
-extracted FDA feature.
+A list with \code{features} and \code{coverage} data frames, each with
+one row per subject. The subject identifier appears in both tables.
 }
 \description{
 Converts retained FDA intervals into ordinary subject-level predictors for
 downstream modeling.
+}
+\details{
+Feature names encode the interval endpoints using the same offset
+codes as \code{\link[=make_windows]{make_windows()}}: \code{m} for negative, \code{z00} for zero, and \code{p} for
+positive offsets. FDA summaries include observations at both endpoints.
+Subject-time pairs must be unique and infinite measurements are rejected.
 }

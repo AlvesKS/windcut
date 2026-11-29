@@ -97,7 +97,7 @@ features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 feature_cols <- features %>%
   select(contains("_window_")) %>%
@@ -113,6 +113,9 @@ knitr::kable(data.frame(feature = head(feature_cols, 8)))
 ```
 
 ## Screen with Spearman correlation
+
+The feature table contains the weather summaries. Missing percentages are
+available in the separate `coverage` table returned by `window_pane()`.
 
 The first question is: which individual weather-window predictors are most
 associated with disease intensity? `screen_window_features()` answers that with

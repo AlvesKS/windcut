@@ -24,6 +24,7 @@ reference:
       - validate_weather_data
       - aggregate_weather_daily
       - make_windows
+      - define_windows
       - plot_window_pane
       - summarise_weather_window
       - scan_windows
@@ -79,5 +80,6 @@ articles:
       - biological-weather-summaries
       - multivariable-favorability
       - window-pane-workflow
+      - user-defined-periods
       - feature-screening
       - functional-data-analysis

@@ -17,7 +17,8 @@ screen_feature_correlations(
 \item{data}{A data frame containing candidate feature columns.}
 
 \item{feature_cols}{Optional character vector of feature columns to compare.
-If \code{NULL}, all numeric columns are considered except \code{exclude_cols}.}
+If \code{NULL}, numeric columns are considered except \code{exclude_cols} and
+window coverage diagnostics.}
 
 \item{exclude_cols}{Columns to exclude when \code{feature_cols = NULL}, such as
 identifiers, assessment times, or response variables.}
@@ -74,7 +75,7 @@ features <- window_pane(
   weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(temp = c("mean", "min", "max"), rh = "mean",
                     rain = "sum", leaf_wetness = "sum")
-)
+)$features
 
 correlation_screen <- screen_feature_correlations(
   features,

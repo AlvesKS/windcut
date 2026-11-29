@@ -114,7 +114,7 @@ test_that("scan_windows returns one row per candidate window", {
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
-  )
+  )$features
 
   expect_equal(nrow(scanned), nrow(windows))
   expect_true(all(c("temp_mean", "rain_sum", "rh_mean") %in% names(scanned)))
@@ -131,7 +131,7 @@ test_that("scan_windows accepts a general reference time", {
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
-  )
+  )$features
 
   expect_equal(nrow(scanned), nrow(windows))
   expect_true(all(scanned$window_end <= as.POSIXct("2024-01-10 00:00:00", tz = "UTC")))
@@ -147,7 +147,7 @@ test_that("scan_windows accepts user-selected statistics", {
     windows = windows,
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = c("mean", "median", "max")
-  )
+  )$features
 
   expect_true(all(c("temp_median", "rain_max", "leaf_wetness_median") %in% names(scanned)))
   expect_false("rain_sum" %in% names(scanned))
@@ -170,7 +170,7 @@ test_that("scan_windows accepts arbitrary weather columns and custom statistics"
       spread = stats::sd,
       p90 = function(x, na.rm = TRUE) stats::quantile(x, probs = 0.9, na.rm = na.rm)
     )), 3), c("temp2m", "prectot", "sradiation"))
-  )
+  )$features
 
   expect_true(all(c("temp2m_avg", "prectot_spread", "sradiation_p90") %in% names(scanned)))
   expect_false("rh_mean" %in% names(scanned))
@@ -192,7 +192,7 @@ test_that("scan_windows accepts custom weather column names", {
     time_col = "timestamp",
     weather_cols = c(temp = "air_temp", rh = "rel_humidity", rain = "rainfall", leaf_wetness = "wet_hours"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum")
-  )
+  )$features
 
   expect_equal(nrow(scanned), nrow(windows))
   expect_true(all(c("temp_mean", "rain_sum", "rh_mean", "leaf_wetness_sum") %in% names(scanned)))
@@ -213,11 +213,12 @@ test_that("window_pane builds a model-ready wide table", {
     windows = windows,
     reference_col = "assessment_time",
     id_col = "assessment_id",
+    site_col = NULL,
     response_col = "disease_intensity",
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
-  )
+  )$features
 
   expect_equal(nrow(features), 2)
   expect_true("assessment_id" %in% names(features))
@@ -239,9 +240,10 @@ test_that("window_pane uses selected statistics in feature names", {
     windows = windows,
     reference_col = "assessment_time",
     id_col = "assessment_id",
+    site_col = NULL,
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = c("median", "sum")
-  )
+  )$features
 
   expect_true("temp_median_window_p01_p03" %in% names(features))
   expect_true("rain_sum_window_p01_p03" %in% names(features))
@@ -264,12 +266,13 @@ test_that("window_pane supports named arbitrary weather columns", {
     windows = windows,
     reference_col = "assessment_time",
     id_col = "assessment_id",
+    site_col = NULL,
     weather_cols = c(air_temp = "temp2m", solar = "sradiation"),
     statistics = list(
       air_temp = list(mean = mean, sd = stats::sd),
       solar = list(mean = mean, sd = stats::sd)
     )
-  )
+  )$features
 
   expect_true("air_temp_mean_window_p01_p03" %in% names(features))
   expect_true("solar_sd_window_p01_p03" %in% names(features))
@@ -290,7 +293,7 @@ test_that("statistics can be selected by arbitrary weather variable", {
       temp2m = c("mean", "max"),
       sradiation = list(total = "sum")
     )
-  )
+  )$features
 
   expect_true(all(c("temp2m_mean", "temp2m_max", "sradiation_total") %in% names(scanned)))
   expect_false("sradiation_mean" %in% names(scanned))
@@ -308,7 +311,7 @@ test_that("threshold counts are regular statistics", {
     statistics = list(
       rh = list(hours_at_or_above_90 = count_at_or_above(90))
     )
-  )
+  )$features
 
   expect_true("rh_hours_at_or_above_90" %in% names(scanned))
   expect_true(all(scanned$rh_hours_at_or_above_90 >= 0, na.rm = TRUE))
@@ -342,7 +345,7 @@ test_that("window_pane can use site-specific reference dates", {
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
-  )
+  )$features
 
   expect_equal(nrow(features), 3)
   expect_true("planting_time" %in% names(features))
@@ -383,7 +386,7 @@ test_that("window_pane accepts custom weather column names", {
     time_col = "timestamp",
     weather_cols = c(temp = "air_temp", rh = "rel_humidity", rain = "rainfall", leaf_wetness = "wet_hours"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum")
-  )
+  )$features
 
   expect_equal(nrow(features), 3)
   expect_true(any(grepl("^temp_mean_window_p01_p04$", names(features))))
@@ -414,7 +417,7 @@ test_that("window_pane can infer reference_col from windows metadata", {
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     unit = "days"
-  )
+  )$features
 
   expect_true("planting_time" %in% names(features))
   expect_true(any(grepl("^temp_mean_window_p01_p04$", names(features))))
@@ -452,8 +455,9 @@ test_that("window_pane validates id and response columns clearly", {
       reference_col = "assessment_time",
       weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
       statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
-      id_col = "assessment_id"
-    )
+      id_col = "assessment_id",
+      site_col = NULL
+    )$features
   ))
 
   expect_error(
@@ -468,6 +472,108 @@ test_that("window_pane validates id and response columns clearly", {
     ),
     "`response_col` 'missing_response' was not found in `assessments`."
   )
+})
+
+test_that("window_pane isolates sites and rejects invalid site keys", {
+  day <- as.Date("2024-01-01")
+  weather <- data.frame(time = rep(day, 2), site = c("A", "B"), rain = c(1, 100))
+  assessments <- data.frame(
+    assessment_time = rep(day + 1, 3),
+    assessment_id = c("A1", "A2", "B1"),
+    site = c("A", "A", "B")
+  )
+  run <- function(w = weather, a = assessments, ...) {
+    window_pane(
+      w, a, make_windows(min_offset = -1, max_offset = 0, width = 1),
+      weather_cols = "rain", statistics = "sum", ...
+    )
+  }
+  result <- run(id_col = "assessment_id", site_col = "site")
+  out <- result$features
+  expect_identical(result$coverage$site, out$site)
+  expect_identical(result$coverage$assessment_id, out$assessment_id)
+  expect_identical(out$assessment_id, assessments$assessment_id)
+  expect_identical(out$site, assessments$site)
+  expect_equal(out$rain_sum_window_m01_z00, c(1, 1, 100))
+  expect_error(run(id_col = "assessment_id"), "must exist in both tables")
+  expect_error(run(a = transform(assessments, site = "C"), id_col = "site"), "matching site")
+  expect_error(run(w = transform(weather, site = c("A", NA)), id_col = "site"), "missing site IDs")
+  expect_error(run(a = transform(assessments, site = NA_character_), id_col = "site"), "missing site IDs")
+  expect_error(run(w = transform(weather, site = c("A", "")), id_col = "site"), "blank site IDs")
+  expect_error(run(a = transform(assessments, site = factor(" \t")), id_col = "site"), "blank site IDs")
+  shared <- run(w = weather[1, ], id_col = "assessment_id", site_col = NULL)$features
+  expect_equal(shared$rain_sum_window_m01_z00, rep(1, 3))
+})
+
+test_that("window coverage counts absent timestamps and filters whole predictors", {
+  day <- as.Date("2024-01-01")
+  weather <- data.frame(
+    time = day + c(0, 2, 3, 4, 5, 6, 7),
+    rain = c(0, NA, 0, 0, 0, 0, 0),
+    temp = rep(20, 7)
+  )
+  windows <- make_windows(-4, 0, 4)
+  assessments <- data.frame(assessment_time = day + c(4, 8, 12), response = 1:3)
+  run <- function(a = assessments[1:2, ], ...) {
+    window_pane(weather, a, windows, weather_cols = c("rain", "temp"),
+                statistics = "sum", response_col = "response", ...)
+  }
+  expect_message(all <- run(), "max_allowed_missing_pct")
+  expect_named(all, c("features", "coverage"))
+  expect_equal(all$features$rain_sum_window_m04_z00, c(0, 0))
+  expect_false(any(grepl("^(missing_pct_|n_obs_|n_expected_)", names(all$features))))
+  expect_false("response" %in% names(all$coverage))
+  expect_identical(all$features$assessment_time, all$coverage$assessment_time)
+  expect_equal(all$coverage$missing_pct_rain_sum_window_m04_z00, c(50, 0))
+  expect_equal(all$coverage$missing_pct_temp_sum_window_m04_z00, c(25, 0))
+  expect_equal(all$coverage$n_obs_window_m04_z00, c(3, 4))
+  expect_equal(all$coverage$n_expected_window_m04_z00, c(4, 4))
+  expect_message(filtered <- run(max_allowed_missing_pct = 25), "1 predictor")
+  expect_false("rain_sum_window_m04_z00" %in% names(filtered$features))
+  expect_true("temp_sum_window_m04_z00" %in% names(filtered$features))
+  expect_identical(filtered$features$response, all$features$response)
+  expect_identical(filtered$coverage, all$coverage)
+  expect_message(empty <- run(assessments[3, ]), "missing data")
+  expect_identical(empty$features$rain_sum_window_m04_z00, NA_real_)
+  expect_equal(empty$coverage$missing_pct_rain_sum_window_m04_z00, 100)
+  expect_error(run(max_allowed_missing_pct = 101), "between 0 and 100")
+  expect_setequal(screen_window_features(all$features, "response")$feature,
+                  c("rain_sum_window_m04_z00", "temp_sum_window_m04_z00"))
+})
+
+test_that("an empty window grid returns both tables", {
+  weather <- data.frame(time = as.Date("2024-01-01"), rain = 0)
+  windows <- make_windows(0, 0, 1)
+  result <- scan_windows(weather, weather$time, windows, "rain", statistics = "sum")
+  expect_identical(result, list(features = windows, coverage = windows))
+  pane <- window_pane(weather, data.frame(assessment_time = weather$time), windows,
+                     weather_cols = "rain", statistics = "sum")
+  expect_named(pane$features, "assessment_time")
+  expect_identical(pane$features, pane$coverage)
+})
+
+test_that("known sampling intervals reveal gaps and break consecutive runs", {
+  day <- as.Date("2024-01-01")
+  weather <- data.frame(time = day + c(0, 2), rain = c(5, 5))
+  windows <- make_windows(-3, 0, 3)
+  stats <- list(rain = list(spell = max_consecutive_above(0)),
+                .conditions = list(wet = count_when(rain > 0)))
+  expect_message(
+    out <- scan_windows(weather, day + 3, windows, "rain", statistics = stats,
+                        sampling_interval = 1),
+    "missing data"
+  )
+  expect_equal(out$features$rain_spell, 1)
+  expect_equal(out$coverage$missing_pct_rain_spell, 100 / 3)
+  expect_equal(out$features$wet, 2)
+  expect_equal(out$coverage$missing_pct_wet, 100 / 3)
+  expect_message(
+    dropped <- scan_windows(weather, day + 3, windows, "rain", statistics = stats,
+                            sampling_interval = 1, max_allowed_missing_pct = 10),
+    "2 predictor"
+  )
+  expect_false(any(c("rain_spell", "wet") %in% names(dropped$features)))
+  expect_identical(dropped$coverage, out$coverage)
 })
 
 test_that("screen_window_features ranks window features by association", {
@@ -489,7 +595,7 @@ test_that("screen_window_features ranks window features by association", {
     weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(temp = c("mean", "min", "max"), rh = "mean", rain = "sum", leaf_wetness = "sum"),
     response_col = "disease_intensity"
-  )
+  )$features
 
   screened <- screen_window_features(features, response_col = "disease_intensity")
 

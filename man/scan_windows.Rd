@@ -11,7 +11,9 @@ scan_windows(
   weather_cols,
   time_col = "time",
   unit = c("days", "hours"),
-  statistics
+  statistics,
+  sampling_interval = NULL,
+  max_allowed_missing_pct = NULL
 )
 }
 \arguments{
@@ -19,7 +21,7 @@ scan_windows(
 
 \item{reference_time}{Reference time used to place the candidate windows.}
 
-\item{windows}{A data frame created by \code{\link[=make_windows]{make_windows()}}.}
+\item{windows}{A data frame created by \code{\link[=make_windows]{make_windows()}} or \code{\link[=define_windows]{define_windows()}}.}
 
 \item{weather_cols}{Required character vector of existing numeric weather
 columns. Column names must be unique, non-missing, and non-empty. If named,
@@ -43,9 +45,20 @@ must be unique, non-missing, and non-empty. No summaries are inferred.
 The optional \code{.conditions} entry is a named list of
 multivariable condition summaries such as
 \code{count_when(temp >= 18 & rh >= 90)}.}
+
+\item{sampling_interval}{Expected spacing between measurements, in \code{unit}.
+If \code{NULL}, uses the shortest gap between recorded timestamps within the
+series, or one unit if fewer than two timestamps are available. Supply the
+spacing when gaps may hide the actual sampling frequency.}
+
+\item{max_allowed_missing_pct}{Optional maximum missing percentage (0 to 100).
+If any window exceeds it, drop that predictor across windows. The
+\code{missing_pct_} diagnostics are retained. \code{NULL} keeps all predictors.}
 }
 \value{
-A data frame with one row per candidate window and summary metrics.
+A list of two data frames with one row per candidate window.
+\code{features} contains window metadata and summary metrics. \code{coverage}
+contains window metadata, row counts, and missing percentages.
 }
 \description{
 For each candidate window, subsets the weather series relative to a reference

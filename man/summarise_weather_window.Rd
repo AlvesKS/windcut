@@ -28,7 +28,9 @@ multivariable condition summaries such as
 \code{count_when(temp >= 18 & rh >= 90)}.}
 }
 \value{
-A one-row data frame with summary metrics.
+A list of two one-row data frames. \code{features} contains summary metrics.
+\code{coverage} contains the row count and missing percentages relative to supplied
+rows. Use \code{\link[=scan_windows]{scan_windows()}} to count missing timestamps.
 }
 \description{
 Computes a small set of epidemiology-friendly summaries from a subset of a

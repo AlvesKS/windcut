@@ -245,7 +245,7 @@ features <- window_pane(
     "daily_leaf_wetness_est"
   ),
   statistics = summary_statistics
-)
+)$features
 
 features %>%
   select(1:12) %>%

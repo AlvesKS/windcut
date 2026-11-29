@@ -21,6 +21,7 @@ test_that("window summaries accept strings, functions, and conditions", {
     )
   )
 
+  out <- out$features
   expect_true(all(c(
     "temp_mean",
     "temp_hours_18_26",
@@ -35,7 +36,7 @@ test_that("window summaries accept strings, functions, and conditions", {
   expect_equal(out$warm_rain_total, 0.7)
 })
 
-test_that("empty windows let summary functions define sensible defaults", {
+test_that("empty windows return NA for every predictor", {
   empty_weather <- data.frame(
     time = as.POSIXct(character(), tz = "UTC"),
     temp = numeric(),
@@ -56,12 +57,10 @@ test_that("empty windows let summary functions define sensible defaults", {
     )
   )
 
-  expect_equal(out$n_obs, 0)
-  expect_true(is.na(out$temp_mean))
-  expect_equal(out$temp_hot_count, 0)
-  expect_equal(out$rain_total, 0)
-  expect_equal(out$rain_events, 0)
-  expect_equal(out$favorable_hours, 0)
+  expect_equal(out$coverage$n_obs, 0)
+  expect_true(is.na(out$features$temp_mean))
+  expect_true(all(is.na(out$features[c("temp_hot_count", "rain_total", "rain_events", "favorable_hours")])))
+  expect_equal(out$coverage$missing_pct_favorable_hours, 100)
 })
 
 test_that("window_pane keeps old summary_statistics behavior and supports conditions", {
@@ -80,15 +79,17 @@ test_that("window_pane keeps old summary_statistics behavior and supports condit
     assessments = assessments,
     windows = windows,
     id_col = "assessment_id",
+    site_col = NULL,
     weather_cols = c("temp", "rain"),
     statistics = list(temp = c("mean", "max"), rain = "sum")
-  )
+  )$features
 
   new_features <- window_pane(
     weather = weather,
     assessments = assessments,
     windows = windows,
     id_col = "assessment_id",
+    site_col = NULL,
     weather_cols = c("temp", "rh", "rain", "leaf_wetness_est"),
     statistics = list(
       temp = list(mean = "mean", hours_18_26 = count_between(18, 26)),
@@ -100,7 +101,7 @@ test_that("window_pane keeps old summary_statistics behavior and supports condit
         max_favorable_spell = max_consecutive_when(temp >= 18 & temp <= 26 & rh >= 90)
       )
     )
-  )
+  )$features
 
   expect_true(any(grepl("^temp_mean_window_", names(old_features))))
   expect_true(any(grepl("^temp_hours_18_26_window_", names(new_features))))
@@ -134,7 +135,7 @@ test_that("condition-only statistics do not require default weather column names
       )
     ),
     unit = "hours"
-  )
+  )$features
 
   expect_equal(features$favorable_hours_window_m04_z00, 2)
 })

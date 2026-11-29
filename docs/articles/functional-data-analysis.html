@@ -6,16 +6,15 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Functional Data Analysis for Weather Series • windcut</title>
-<!-- favicons --><link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="apple-touch-icon" type="image/png" sizes="120x120" href="../apple-touch-icon-120x120.png">
-<link rel="apple-touch-icon" type="image/png" sizes="76x76" href="../apple-touch-icon-76x76.png">
-<link rel="apple-touch-icon" type="image/png" sizes="60x60" href="../apple-touch-icon-60x60.png">
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Functional Data Analysis for Weather Series">
 </head>
@@ -27,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/biological-weather-summaries.html">Deriving biologically meaningful weather summaries</a></li>
     <li><a class="dropdown-item" href="../articles/multivariable-favorability.html">Summarizing multivariable disease-favorable conditions</a></li>
     <li><a class="dropdown-item" href="../articles/window-pane-workflow.html">Window-Pane Workflow</a></li>
+    <li><a class="dropdown-item" href="../articles/user-defined-periods.html">User-Defined Weather Periods</a></li>
     <li><a class="dropdown-item" href="../articles/feature-screening.html">Feature Screening for Disease Modeling</a></li>
     <li><a class="dropdown-item" href="../articles/functional-data-analysis.html">Functional Data Analysis for Weather Series</a></li>
   </ul>
@@ -331,7 +331,10 @@ binary white mold example.</p>
 </table>
 <p>The FDA functions expect the disease class to be available in the
 same long table as the weather measurements. This is ordinary data
-preparation: one row is one site at one time point.</p>
+preparation: one row is one site at one time point. If the same site and
+time appear twice, resolve the duplicate before running FDA. Infinite
+measurements also raise an error. Check their source and use
+<code>NA</code> when a reading is missing.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>subject_data <span class="ot">&lt;-</span> weather_daily <span class="sc">%&gt;%</span></span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">left_join</span>(assessments <span class="sc">%&gt;%</span> <span class="fu">select</span>(site_id, wm_class), <span class="at">by =</span> <span class="st">"site_id"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
@@ -576,7 +579,7 @@ class.</p>
 <span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="at">legend_title =</span> <span class="st">"White mold class"</span>,</span>
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"wm-"</span> <span class="ot">=</span> <span class="st">"#2b6c4f"</span>, <span class="st">"wm+"</span> <span class="ot">=</span> <span class="st">"#c47f2c"</span>)</span>
 <span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-6-1.png" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
+<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
 <p>The difference plot shows the same comparison as <code>wm+</code>
 minus <code>wm-</code>. Positive values mean the <code>wm+</code> sites
 had higher relative humidity on those days.</p>
@@ -586,7 +589,7 @@ had higher relative humidity on those days.</p>
 <span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Days after planting"</span>,</span>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"wm+ minus wm-"</span></span>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-7-1.png" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
+<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
 <p>The corrected p-value plot shows where the class difference is
 strongest. The dashed lines are the alpha thresholds chosen in
 <code>run_fda_analysis()</code>.</p>
@@ -596,7 +599,7 @@ strongest. The dashed lines are the alpha thresholds chosen in
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.01</span>),</span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Days after planting"</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-8-1.png" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
+<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="step-4-compare-retained-intervals-across-variables">Step 4: Compare retained intervals across variables<a class="anchor" aria-label="anchor" href="#step-4-compare-retained-intervals-across-variables"></a>
@@ -610,7 +613,7 @@ explicitly.</p>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Retained FDA intervals by variable"</span>,</span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Days relative to planting"</span></span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-9-1.png" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
+<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
 <p>Using two alpha values is useful because the user can see how
 conservative thresholds change the candidate periods. In this example,
 <code>alpha = 0.05</code> is the main feature-engineering threshold,
@@ -645,26 +648,31 @@ humidity separates the two disease classes more strongly.</p>
 <span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Coefficient function"</span></span>
 <span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>)</span>
 <span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt; using seWithMean for  s(yind.vec) .</span></span></code></pre></div>
-<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-11-1.png" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
+<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="step-6-extract-features-for-modeling">Step 6: Extract features for modeling<a class="anchor" aria-label="anchor" href="#step-6-extract-features-for-modeling"></a>
 </h3>
-<p>The final step converts retained FDA intervals into ordinary
-site-level predictors. The result is a regular data frame: one row per
-site and one column per interval-derived feature. The
-<code>statistics</code> argument controls how each retained interval is
-summarized for each site.</p>
+<p>The final step converts retained FDA intervals into site-level
+predictors. The result contains two tables with one row per site. Use
+<code>features</code> for modeling and <code>coverage</code> to see how
+many daily records went into each summary. The <code>statistics</code>
+argument controls what to calculate inside each interval.</p>
+<p>FDA intervals include both endpoints on the aligned time grid. For
+example, an interval from -2 to 0 includes day 0. The window-pane scan
+uses an exclusive end, so use the endpoint convention of the function
+you are calling.</p>
 <p>When the same summaries make sense for every variable, give
 <code>statistics</code> as a character vector.</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>fda_features <span class="ot">&lt;-</span> <span class="fu">extract_fda_features</span>(</span>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>fda_result <span class="ot">&lt;-</span> <span class="fu">extract_fda_features</span>(</span>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  fda_fit,</span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="at">prefix =</span> <span class="st">"fda"</span>,</span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"max"</span>)</span>
 <span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>)</span>
 <span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a></span>
-<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fda_features))</span></code></pre></div>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>fda_features <span class="ot">&lt;-</span> fda_result<span class="sc">$</span>features</span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fda_features))</span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="3%">
@@ -677,12 +685,12 @@ summarized for each site.</p>
 </colgroup>
 <thead><tr class="header">
 <th align="left">site_id</th>
-<th align="right">fda_daily_mean_temp_mean_24_34</th>
-<th align="right">fda_daily_mean_temp_max_24_34</th>
-<th align="right">fda_daily_mean_rh_mean_28_45</th>
-<th align="right">fda_daily_mean_rh_max_28_45</th>
-<th align="right">fda_daily_mean_leaf_wetness_mean_20_44</th>
-<th align="right">fda_daily_mean_leaf_wetness_max_20_44</th>
+<th align="right">fda_daily_mean_temp_mean_p24_p34</th>
+<th align="right">fda_daily_mean_temp_max_p24_p34</th>
+<th align="right">fda_daily_mean_rh_mean_p28_p45</th>
+<th align="right">fda_daily_mean_rh_max_p28_p45</th>
+<th align="right">fda_daily_mean_leaf_wetness_mean_p20_p44</th>
+<th align="right">fda_daily_mean_leaf_wetness_max_p20_p44</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -741,25 +749,79 @@ summarized for each site.</p>
 </tr>
 </tbody>
 </table>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fda_result<span class="sc">$</span>coverage[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]), <span class="at">caption =</span> <span class="st">"Coverage for the first retained interval"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Coverage for the first retained interval</caption>
+<colgroup>
+<col width="6%">
+<col width="26%">
+<col width="30%">
+<col width="35%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">n_obs_fda_daily_mean_temp_p24_p34</th>
+<th align="right">n_expected_fda_daily_mean_temp_p24_p34</th>
+<th align="right">missing_pct_fda_daily_mean_temp_mean_p24_p34</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">S05</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">S06</td>
+<td align="right">11</td>
+<td align="right">11</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
 <p>Different variables often need different summaries. For example,
 humidity may be represented by the interval mean and minimum, rainfall
 by the interval sum and maximum, and leaf wetness by the mean and total
 exposure. The <code>.default</code> entry is optional; it is used for
 variables not named explicitly.</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>fda_features_by_variable <span class="ot">&lt;-</span> <span class="fu">extract_fda_features</span>(</span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  fda_fit,</span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">prefix =</span> <span class="st">"fda"</span>,</span>
-<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>    <span class="at">daily_mean_temp =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>),</span>
-<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>    <span class="at">daily_mean_rh =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>),</span>
-<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>    <span class="at">daily_sum_rain =</span> <span class="fu">list</span>(<span class="at">total =</span> <span class="st">"sum"</span>, <span class="at">max =</span> <span class="st">"max"</span>),</span>
-<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>    <span class="at">daily_mean_leaf_wetness =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">total =</span> <span class="st">"sum"</span>),</span>
-<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a>    <span class="at">.default =</span> <span class="st">"mean"</span></span>
-<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a>  )</span>
-<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>)</span>
-<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a></span>
-<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fda_features_by_variable))</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>fda_features_by_variable <span class="ot">&lt;-</span> <span class="fu">extract_fda_features</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  fda_fit,</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>  <span class="at">prefix =</span> <span class="st">"fda"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>    <span class="at">daily_mean_temp =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>    <span class="at">daily_mean_rh =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>),</span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>    <span class="at">daily_sum_rain =</span> <span class="fu">list</span>(<span class="at">total =</span> <span class="st">"sum"</span>, <span class="at">max =</span> <span class="st">"max"</span>),</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>    <span class="at">daily_mean_leaf_wetness =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">total =</span> <span class="st">"sum"</span>),</span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>    <span class="at">.default =</span> <span class="st">"mean"</span></span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a>  )</span>
+<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fda_features_by_variable))</span></code></pre></div>
 <table style="width:100%;" class="table">
 <colgroup>
 <col width="3%">
@@ -767,19 +829,19 @@ variables not named explicitly.</p>
 <col width="12%">
 <col width="12%">
 <col width="12%">
-<col width="11%">
+<col width="12%">
 <col width="16%">
-<col width="17%">
+<col width="16%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">site_id</th>
-<th align="right">fda_daily_mean_temp_mean_24_34</th>
-<th align="right">fda_daily_mean_temp_min_24_34</th>
-<th align="right">fda_daily_mean_temp_max_24_34</th>
-<th align="right">fda_daily_mean_rh_mean_28_45</th>
-<th align="right">fda_daily_mean_rh_min_28_45</th>
-<th align="right">fda_daily_mean_leaf_wetness_mean_20_44</th>
-<th align="right">fda_daily_mean_leaf_wetness_total_20_44</th>
+<th align="right">fda_daily_mean_temp_mean_p24_p34</th>
+<th align="right">fda_daily_mean_temp_min_p24_p34</th>
+<th align="right">fda_daily_mean_temp_max_p24_p34</th>
+<th align="right">fda_daily_mean_rh_mean_p28_p45</th>
+<th align="right">fda_daily_mean_rh_min_p28_p45</th>
+<th align="right">fda_daily_mean_leaf_wetness_mean_p20_p44</th>
+<th align="right">fda_daily_mean_leaf_wetness_total_p20_p44</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -847,18 +909,18 @@ variables not named explicitly.</p>
 <p>Named functions can also be used when the statistic should have a
 biological interpretation beyond the usual mean, minimum, maximum, or
 sum.</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>fda_features_biological <span class="ot">&lt;-</span> <span class="fu">extract_fda_features</span>(</span>
-<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  fda_fit,</span>
-<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
-<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>  <span class="at">prefix =</span> <span class="st">"fda"</span>,</span>
-<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
-<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>    <span class="at">daily_mean_rh =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">humid_days =</span> <span class="fu">humid_hours</span>(<span class="dv">85</span>)),</span>
-<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>    <span class="at">daily_mean_temp =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">days_18_26 =</span> <span class="fu">count_between</span>(<span class="dv">18</span>, <span class="dv">26</span>)),</span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>    <span class="at">daily_sum_rain =</span> <span class="fu">list</span>(<span class="at">total =</span> <span class="st">"sum"</span>, <span class="at">rainy_days =</span> <span class="fu">rainy_days</span>(<span class="dv">0</span>))</span>
-<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>  )</span>
-<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>)</span>
-<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a></span>
-<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fda_features_biological))</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>fda_features_biological <span class="ot">&lt;-</span> <span class="fu">extract_fda_features</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  fda_fit,</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  <span class="at">prefix =</span> <span class="st">"fda"</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>    <span class="at">daily_mean_rh =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">humid_days =</span> <span class="fu">humid_hours</span>(<span class="dv">85</span>)),</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>    <span class="at">daily_mean_temp =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">days_18_26 =</span> <span class="fu">count_between</span>(<span class="dv">18</span>, <span class="dv">26</span>)),</span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>    <span class="at">daily_sum_rain =</span> <span class="fu">list</span>(<span class="at">total =</span> <span class="st">"sum"</span>, <span class="at">rainy_days =</span> <span class="fu">rainy_days</span>(<span class="dv">0</span>))</span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>  )</span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fda_features_biological))</span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="5%">
@@ -869,10 +931,10 @@ sum.</p>
 </colgroup>
 <thead><tr class="header">
 <th align="left">site_id</th>
-<th align="right">fda_daily_mean_temp_mean_24_34</th>
-<th align="right">fda_daily_mean_temp_days_18_26_24_34</th>
-<th align="right">fda_daily_mean_rh_mean_28_45</th>
-<th align="right">fda_daily_mean_rh_humid_days_28_45</th>
+<th align="right">fda_daily_mean_temp_mean_p24_p34</th>
+<th align="right">fda_daily_mean_temp_days_18_26_p24_p34</th>
+<th align="right">fda_daily_mean_rh_mean_p28_p45</th>
+<th align="right">fda_daily_mean_rh_humid_days_p28_p45</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -923,25 +985,241 @@ sum.</p>
 covariates for downstream modeling. The plot below uses ggplot2 directly
 because this is a general modeling diagnostic, not part of the FDA
 algorithm itself.</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>feature_name <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(<span class="fu">names</span>(fda_features), <span class="st">"site_id"</span>)[<span class="dv">1</span>]</span>
-<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>feature_plot_data <span class="ot">&lt;-</span> fda_features <span class="sc">%&gt;%</span></span>
-<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  <span class="fu">left_join</span>(assessments <span class="sc">%&gt;%</span> <span class="fu">select</span>(site_id, wm_class), <span class="at">by =</span> <span class="st">"site_id"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  <span class="fu">transmute</span>(site_id, wm_class, <span class="at">value =</span> .data[[feature_name]])</span>
-<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a></span>
-<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a><span class="fu">ggplot</span>(feature_plot_data, <span class="fu">aes</span>(wm_class, value, <span class="at">fill =</span> wm_class, <span class="at">color =</span> wm_class)) <span class="sc">+</span></span>
-<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>  <span class="fu">geom_violin</span>(<span class="at">width =</span> <span class="fl">0.85</span>, <span class="at">alpha =</span> <span class="fl">0.22</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.18</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.08</span>, <span class="at">alpha =</span> <span class="fl">0.55</span>, <span class="at">size =</span> <span class="fl">1.7</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"wm-"</span> <span class="ot">=</span> <span class="st">"#2b6c4f"</span>, <span class="st">"wm+"</span> <span class="ot">=</span> <span class="st">"#c47f2c"</span>)) <span class="sc">+</span></span>
-<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"wm-"</span> <span class="ot">=</span> <span class="st">"#2b6c4f"</span>, <span class="st">"wm+"</span> <span class="ot">=</span> <span class="st">"#c47f2c"</span>)) <span class="sc">+</span></span>
-<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Interval-derived FDA feature by binary disease class"</span>,</span>
-<span id="cb18-15"><a href="#cb18-15" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"White mold class"</span>,</span>
-<span id="cb18-16"><a href="#cb18-16" tabindex="-1"></a>    <span class="at">y =</span> feature_name</span>
-<span id="cb18-17"><a href="#cb18-17" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-18"><a href="#cb18-18" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-15-1.png" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>feature_name <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(<span class="fu">names</span>(fda_features), <span class="st">"site_id"</span>)[<span class="dv">1</span>]</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>feature_plot_data <span class="ot">&lt;-</span> fda_features <span class="sc">%&gt;%</span></span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="fu">left_join</span>(assessments <span class="sc">%&gt;%</span> <span class="fu">select</span>(site_id, wm_class), <span class="at">by =</span> <span class="st">"site_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>  <span class="fu">transmute</span>(site_id, wm_class, <span class="at">value =</span> .data[[feature_name]])</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="fu">ggplot</span>(feature_plot_data, <span class="fu">aes</span>(wm_class, value, <span class="at">fill =</span> wm_class, <span class="at">color =</span> wm_class)) <span class="sc">+</span></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>  <span class="fu">geom_violin</span>(<span class="at">width =</span> <span class="fl">0.85</span>, <span class="at">alpha =</span> <span class="fl">0.22</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.18</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.08</span>, <span class="at">alpha =</span> <span class="fl">0.55</span>, <span class="at">size =</span> <span class="fl">1.7</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"wm-"</span> <span class="ot">=</span> <span class="st">"#2b6c4f"</span>, <span class="st">"wm+"</span> <span class="ot">=</span> <span class="st">"#c47f2c"</span>)) <span class="sc">+</span></span>
+<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"wm-"</span> <span class="ot">=</span> <span class="st">"#2b6c4f"</span>, <span class="st">"wm+"</span> <span class="ot">=</span> <span class="st">"#c47f2c"</span>)) <span class="sc">+</span></span>
+<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Interval-derived FDA feature by binary disease class"</span>,</span>
+<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"White mold class"</span>,</span>
+<span id="cb19-16"><a href="#cb19-16" tabindex="-1"></a>    <span class="at">y =</span> feature_name</span>
+<span id="cb19-17"><a href="#cb19-17" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-18"><a href="#cb19-18" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>()</span></code></pre></div>
+<p><img src="functional-data-analysis_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="ggplot2 chart from the functional data analysis workflow." width="672"></p>
+<div class="section level4">
+<h4 id="check-for-missing-readings-inside-an-interval">Check for missing readings inside an interval<a class="anchor" aria-label="anchor" href="#check-for-missing-readings-inside-an-interval"></a>
+</h4>
+<p>The interval test and feature extraction are separate steps. You can
+check coverage on the original measurements after the interval is
+chosen. To illustrate this, we take four sites from the demo data and
+set four rain measurements at the first site to <code>NA</code>. We use
+two known intervals so you can reproduce the example without running
+another permutation test.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>coverage_sites <span class="ot">&lt;-</span> <span class="fu">head</span>(<span class="fu">unique</span>(subject_data<span class="sc">$</span>site_id), <span class="dv">4</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>coverage_weather <span class="ot">&lt;-</span> subject_data <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="fu">filter</span>(site_id <span class="sc">%in%</span> coverage_sites, dap <span class="sc">&gt;=</span> <span class="dv">0</span>, dap <span class="sc">&lt;=</span> <span class="dv">13</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">daily_sum_rain =</span> <span class="fu">if_else</span>(site_id <span class="sc">==</span> coverage_sites[<span class="dv">1</span>] <span class="sc">&amp;</span> dap <span class="sc">%in%</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>                                  <span class="cn">NA_real_</span>, daily_sum_rain))</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>intervals <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">start =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">7</span>), <span class="at">end =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">13</span>))</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(coverage_weather[, <span class="fu">c</span>(<span class="st">"site_id"</span>, <span class="st">"dap"</span>, <span class="st">"daily_sum_rain"</span>)], <span class="dv">8</span>),</span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"First readings in the example data"</span>)</span></code></pre></div>
+<table class="table">
+<caption>First readings in the example data</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">dap</th>
+<th align="right">daily_sum_rain</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">0</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="right">1</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">2</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="right">3</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">4</td>
+<td align="right">6.28</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="right">5</td>
+<td align="right">4.25</td>
+</tr>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">6</td>
+<td align="right">5.88</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="right">7</td>
+<td align="right">0.52</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(intervals, <span class="at">caption =</span> <span class="st">"Intervals on the days-after-planting scale"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Intervals on the days-after-planting scale</caption>
+<thead><tr class="header">
+<th align="right">start</th>
+<th align="right">end</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">0</td>
+<td align="right">6</td>
+</tr>
+<tr class="even">
+<td align="right">7</td>
+<td align="right">13</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>rain_result <span class="ot">&lt;-</span> <span class="fu">extract_interval_features</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  <span class="at">data =</span> coverage_weather,</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  <span class="at">time_col =</span> <span class="st">"dap"</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="at">value_col =</span> <span class="st">"daily_sum_rain"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>  <span class="at">intervals =</span> intervals,</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="st">"sum"</span>,</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>  <span class="at">time_grid =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">13</span></span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a>)</span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a><span class="co">#&gt; 1 weather predictor(s) have missing data. Set `max_allowed_missing_pct` to drop predictors above a limit.</span></span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(rain_result<span class="sc">$</span>features, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Rain totals for modeling"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Rain totals for modeling</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">daily_sum_rain_sum_z00_p06</th>
+<th align="right">daily_sum_rain_sum_p07_p13</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">16.4</td>
+<td align="right">9.6</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="right">15.9</td>
+<td align="right">24.7</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="right">17.6</td>
+<td align="right">11.3</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="right">34.4</td>
+<td align="right">12.5</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(rain_result<span class="sc">$</span>coverage[, <span class="fu">c</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  <span class="st">"site_id"</span>, <span class="st">"missing_pct_daily_sum_rain_sum_z00_p06"</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>  <span class="st">"missing_pct_daily_sum_rain_sum_p07_p13"</span></span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>)], <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Missing percentages for the same intervals"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Missing percentages for the same intervals</caption>
+<colgroup>
+<col width="9%">
+<col width="45%">
+<col width="45%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">missing_pct_daily_sum_rain_sum_z00_p06</th>
+<th align="right">missing_pct_daily_sum_rain_sum_p07_p13</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">57.1</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="right">0.0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="right">0.0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="right">0.0</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>In the first interval, the first site is missing four of seven days,
+or 57.1%. The default keeps its partial sum. With no valid readings at
+all, the sum would be <code>NA</code>. If you want to exclude any
+predictor with more than 50% missing at any site, set
+<code>max_allowed_missing_pct = 50</code>. Both extraction functions
+accept this argument. The removed predictor still appears in the
+coverage table.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>rain_filtered <span class="ot">&lt;-</span> <span class="fu">extract_interval_features</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>  <span class="at">data =</span> coverage_weather,</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>  <span class="at">time_col =</span> <span class="st">"dap"</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>  <span class="at">value_col =</span> <span class="st">"daily_sum_rain"</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>  <span class="at">intervals =</span> intervals,</span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="st">"sum"</span>,</span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>  <span class="at">time_grid =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">13</span>,</span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a>  <span class="at">max_allowed_missing_pct =</span> <span class="dv">50</span></span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a>)</span>
+<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a><span class="co">#&gt; 1 weather predictor(s) have missing data. 1 predictor(s) dropped above the requested limit.</span></span>
+<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(rain_filtered<span class="sc">$</span>features, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Rain predictors after filtering"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Rain predictors after filtering</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">daily_sum_rain_sum_p07_p13</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">9.6</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="right">24.7</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="right">11.3</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="right">12.5</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>time_grid</code> to the expected measurement times when you
+know them. Without it, coverage uses the union of recorded times across
+sites. A day missing at every site can only be counted if it appears in
+the expected grid. The grid used for smoothing and plotting does not
+determine coverage.</p>
+</div>
 </div>
 <div class="section level3">
 <h3 id="what-the-workflow-gives-the-user">What the workflow gives the user<a class="anchor" aria-label="anchor" href="#what-the-workflow-gives-the-user"></a>
@@ -982,7 +1260,7 @@ environmental data for plant disease risk prediction.
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
     </footer>

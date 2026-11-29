@@ -28,7 +28,8 @@ labels, `m` means before the reference date, `z` means the reference date, and
 ## Core workflow
 
 1. Validate and standardise a weather time series.
-2. Generate candidate windows with `make_windows()`.
+2. Generate candidate windows with `make_windows()` or enter your own periods
+   with `define_windows(list(c(-15, -10), c(-11, -3)))`.
 3. Compute weather summaries per window with `scan_windows()`.
 4. Expand those summaries across site-specific reference dates with `window_pane()`.
 5. Screen candidate predictors with `screen_window_features()`.
@@ -45,6 +46,9 @@ pak::pak("AlvesKS/windcut")
 
 ## Example
 
+`window_pane()` returns two tables. Use `result$features` for modeling and
+`result$coverage` to inspect missing percentages and observation counts.
+
 ```r
 library(windcut)
 
@@ -58,7 +62,7 @@ windows <- make_windows(
   reference_col = "assessment_time"
 )
 
-features <- window_pane(
+result <- window_pane(
   weather = weather,
   assessments = assessments,
   id_col = "site_id",
@@ -78,6 +82,8 @@ features <- window_pane(
     daily_sum_leaf_wetness = list(wet_days = count_above(0))
   )
 )
+features <- result$features
+coverage <- result$coverage
 
 ranked <- screen_window_features(
   data = features,
@@ -153,7 +159,7 @@ features <- window_pane(
   reference_col = "assessment_time",
   weather_cols = c("temp", "rh", "rain", "leaf_wetness_est"),
   statistics = summary_statistics
-)
+)$features
 ```
 
 For richer simulated data with daily seasonality, rain events, and one

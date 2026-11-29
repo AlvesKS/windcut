@@ -284,9 +284,9 @@ test_that("extract_interval_features creates interval summaries", {
     time_col = "dap",
     value_col = "rh",
     intervals = intervals
-  )
+  )$features
 
-  expect_true(all(c("subject", "rh_mean_0_3", "rh_mean_5_8") %in% names(features)))
+  expect_true(all(c("subject", "rh_mean_z00_p03", "rh_mean_p05_p08") %in% names(features)))
   expect_equal(nrow(features), 4)
 
   multi_stat <- extract_interval_features(
@@ -296,10 +296,18 @@ test_that("extract_interval_features creates interval summaries", {
     value_col = "rh",
     intervals = intervals[1, , drop = FALSE],
     statistics = list(avg = "mean", p90 = function(x, na.rm = TRUE) stats::quantile(x, 0.9, na.rm = na.rm))
-  )
+  )$features
 
-  expect_true(all(c("rh_avg_0_3", "rh_p90_0_3") %in% names(multi_stat)))
+  expect_true(all(c("rh_avg_z00_p03", "rh_p90_z00_p03") %in% names(multi_stat)))
 })
 
+test_that("FDA feature names encode fractional endpoints and retain both bounds", {
+  weather <- data.frame(site = "A", time = c(-1, -0.5, 0, 0.5), rh = c(99, 20, 40, 99))
+  features <- extract_interval_features(
+    weather, "site", "time", "rh", data.frame(start = -0.5, end = 0)
+  )$features
+  expect_named(features, c("site", "rh_mean_m00.5_z00"))
+  expect_equal(features[[2]], 30)
+})
 
 

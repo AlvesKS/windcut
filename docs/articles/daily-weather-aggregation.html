@@ -6,16 +6,15 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Daily Weather Aggregation • windcut</title>
-<!-- favicons --><link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="apple-touch-icon" type="image/png" sizes="120x120" href="../apple-touch-icon-120x120.png">
-<link rel="apple-touch-icon" type="image/png" sizes="76x76" href="../apple-touch-icon-76x76.png">
-<link rel="apple-touch-icon" type="image/png" sizes="60x60" href="../apple-touch-icon-60x60.png">
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Daily Weather Aggregation">
 </head>
@@ -27,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/biological-weather-summaries.html">Deriving biologically meaningful weather summaries</a></li>
     <li><a class="dropdown-item" href="../articles/multivariable-favorability.html">Summarizing multivariable disease-favorable conditions</a></li>
     <li><a class="dropdown-item" href="../articles/window-pane-workflow.html">Window-Pane Workflow</a></li>
+    <li><a class="dropdown-item" href="../articles/user-defined-periods.html">User-Defined Weather Periods</a></li>
     <li><a class="dropdown-item" href="../articles/feature-screening.html">Feature Screening for Disease Modeling</a></li>
     <li><a class="dropdown-item" href="../articles/functional-data-analysis.html">Functional Data Analysis for Weather Series</a></li>
   </ul>
@@ -973,7 +973,7 @@ table is used in window-pane feature generation.</p>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Favorable hours per day"</span></span>
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="daily-weather-aggregation_files/figure-html/unnamed-chunk-11-1.png" alt="ggplot2 chart showing daily weather aggregation." width="672"></p>
+<p><img src="daily-weather-aggregation_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="ggplot2 chart showing daily weather aggregation." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="use-non-standard-weather-column-names">Use non-standard weather-column names<a class="anchor" aria-label="anchor" href="#use-non-standard-weather-column-names"></a>
@@ -1232,7 +1232,7 @@ the disease.</p>
 <span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
 <span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb15-18"><a href="#cb15-18" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="daily-weather-aggregation_files/figure-html/unnamed-chunk-14-1.png" alt="ggplot2 chart showing daily weather aggregation." width="672"></p>
+<p><img src="daily-weather-aggregation_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="ggplot2 chart showing daily weather aggregation." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="use-the-daily-data-in-the-window-pane-workflow">Use the daily data in the window-pane workflow<a class="anchor" aria-label="anchor" href="#use-the-daily-data-in-the-window-pane-workflow"></a>
@@ -1267,7 +1267,7 @@ create windows around the reference date.</p>
 <span id="cb16-24"><a href="#cb16-24" tabindex="-1"></a>    <span class="at">leaf_wetness =</span> <span class="st">"sum"</span></span>
 <span id="cb16-25"><a href="#cb16-25" tabindex="-1"></a>  ),</span>
 <span id="cb16-26"><a href="#cb16-26" tabindex="-1"></a>  <span class="at">unit =</span> <span class="st">"days"</span></span>
-<span id="cb16-27"><a href="#cb16-27" tabindex="-1"></a>)</span>
+<span id="cb16-27"><a href="#cb16-27" tabindex="-1"></a>)<span class="sc">$</span>features</span>
 <span id="cb16-28"><a href="#cb16-28" tabindex="-1"></a></span>
 <span id="cb16-29"><a href="#cb16-29" tabindex="-1"></a>features <span class="sc">%&gt;%</span></span>
 <span id="cb16-30"><a href="#cb16-30" tabindex="-1"></a>  <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
@@ -1278,98 +1278,98 @@ create windows around the reference date.</p>
 <col width="3%">
 <col width="7%">
 <col width="8%">
-<col width="9%">
-<col width="11%">
-<col width="11%">
 <col width="11%">
 <col width="10%">
-<col width="11%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
 <col width="14%">
+<col width="11%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">site_id</th>
 <th align="left">assessment_time</th>
 <th align="right">disease_intensity</th>
-<th align="right">n_obs_window_m21_m16</th>
 <th align="right">temp_mean_window_m21_m16</th>
 <th align="right">temp_min_window_m21_m16</th>
 <th align="right">temp_max_window_m21_m16</th>
 <th align="right">rh_mean_window_m21_m16</th>
 <th align="right">rain_sum_window_m21_m16</th>
 <th align="right">leaf_wetness_sum_window_m21_m16</th>
+<th align="right">temp_mean_window_m20_m15</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td align="left">S01</td>
 <td align="left">2024-05-18</td>
 <td align="right">75.2</td>
-<td align="right">5</td>
 <td align="right">20.69825</td>
 <td align="right">20.52250</td>
 <td align="right">21.05250</td>
 <td align="right">80.33983</td>
 <td align="right">14.94</td>
 <td align="right">37</td>
+<td align="right">20.86758</td>
 </tr>
 <tr class="even">
 <td align="left">S02</td>
 <td align="left">2024-05-07</td>
 <td align="right">59.2</td>
-<td align="right">5</td>
 <td align="right">21.67725</td>
 <td align="right">20.61042</td>
 <td align="right">22.44708</td>
 <td align="right">80.63125</td>
 <td align="right">14.29</td>
 <td align="right">31</td>
+<td align="right">22.22542</td>
 </tr>
 <tr class="odd">
 <td align="left">S03</td>
 <td align="left">2024-05-20</td>
 <td align="right">53.9</td>
-<td align="right">5</td>
 <td align="right">21.23808</td>
 <td align="right">20.29917</td>
 <td align="right">22.29500</td>
 <td align="right">80.50125</td>
 <td align="right">28.07</td>
 <td align="right">39</td>
+<td align="right">21.71775</td>
 </tr>
 <tr class="even">
 <td align="left">S04</td>
 <td align="left">2024-04-12</td>
 <td align="right">71.7</td>
-<td align="right">5</td>
 <td align="right">22.91025</td>
 <td align="right">22.33125</td>
 <td align="right">23.15583</td>
 <td align="right">79.52167</td>
 <td align="right">2.95</td>
 <td align="right">26</td>
+<td align="right">23.05192</td>
 </tr>
 <tr class="odd">
 <td align="left">S05</td>
 <td align="left">2024-04-29</td>
 <td align="right">80.9</td>
-<td align="right">5</td>
 <td align="right">22.81483</td>
 <td align="right">21.84917</td>
 <td align="right">23.47375</td>
 <td align="right">79.82450</td>
 <td align="right">9.89</td>
 <td align="right">21</td>
+<td align="right">22.34542</td>
 </tr>
 <tr class="even">
 <td align="left">S06</td>
 <td align="left">2024-04-15</td>
 <td align="right">87.2</td>
-<td align="right">5</td>
 <td align="right">22.69733</td>
 <td align="right">21.65542</td>
 <td align="right">23.59667</td>
 <td align="right">80.00858</td>
 <td align="right">16.77</td>
 <td align="right">36</td>
+<td align="right">22.24917</td>
 </tr>
 </tbody>
 </table>
@@ -1389,7 +1389,7 @@ biological reference date.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
     </footer>

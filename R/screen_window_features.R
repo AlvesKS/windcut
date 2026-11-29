@@ -9,7 +9,8 @@
 #' @param data A data frame that includes the response column and feature columns.
 #' @param response_col Name of the response column.
 #' @param feature_cols Optional character vector of feature columns to test. If
-#'   `NULL`, all numeric columns except the response are screened.
+#'   `NULL`, numeric columns are screened except the response and window
+#'   coverage diagnostics.
 #' @param method Correlation method passed to [stats::cor.test()]. One of
 #'   `"spearman"` or `"pearson"`.
 #' @param adjust_method Method used by [stats::p.adjust()] to correct p-values.
@@ -41,6 +42,7 @@ screen_window_features <- function(
 
   if (is.null(feature_cols)) {
     numeric_cols <- names(data)[vapply(data, is.numeric, logical(1))]
+    numeric_cols <- numeric_cols[!.is_window_diagnostic(numeric_cols)]
     feature_cols <- setdiff(numeric_cols, response_col)
   }
 

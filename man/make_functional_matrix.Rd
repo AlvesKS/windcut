@@ -32,6 +32,10 @@ Converts long-format repeated measurements into a common-grid matrix suitable
 for functional analyses. Each row corresponds to one subject and each column to
 one time value, such as days after planting.
 }
+\details{
+Each subject-time pair must be unique. Use \code{NA} for missing
+measurements. Infinite measurements are rejected.
+}
 
 
 

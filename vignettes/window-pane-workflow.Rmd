@@ -256,8 +256,200 @@ are broader and may be better for discovery, especially early in a study.
 
 `window_pane()` applies a window grid to every site. For each assessment row, it
 finds the matching weather series, places each candidate window relative to the
-chosen `reference_col`, and returns one wide feature table. In this first call,
+chosen `reference_col`, and returns feature and coverage tables. In this first call,
 the windows are relative to `assessment_time`.
+
+Use `id_col = "site_id"` when the same column identifies sites in both tables.
+If several assessments at a site have their own identifier, use
+`id_col = "assessment_id", site_col = "site_id"` to keep both identifiers.
+For a single weather series shared by all assessments, use `site_col = NULL`
+and pass `id_col` only if you want to keep an assessment identifier. In site
+mode, missing or blank keys and assessment sites without a weather series
+raise errors. A key containing only whitespace is blank.
+
+Each window includes its start and excludes its end. With daily observations
+and an assessment on January 20, offsets from -7 to 0 use January 13 through
+January 19.
+
+### Check weather coverage
+
+Before using a weather summary, check how many measurements went into it.
+A station might record temperature but miss a rain reading. On another day
+there might be no record at all. In either case, a rain total based on the
+available days can understate the total for the window.
+
+#### Six weeks of weather with simulated gaps
+
+For this example, we took four assessments from the bundled data and kept
+the 42 days before each site's assessment. We introduced two kinds of gaps
+on purpose. At the first site, we set five recent rain measurements to
+`NA`. At the second, we removed two daily records. All changes are made in
+the example table below.
+
+If you already have your own weather and assessment tables, skip this
+data-preparation example and go straight to defining your windows.
+
+```{r coverage-inputs}
+coverage_assessments <- head(assessments, 4)
+
+coverage_weather <- weather %>%
+  inner_join(
+    coverage_assessments %>% select(site_id, assessment_time),
+    by = "site_id"
+  ) %>%
+  mutate(day_before = as.integer(difftime(assessment_time, time, units = "days"))) %>%
+  filter(between(day_before, 1, 42)) %>%
+  filter(!(site_id == coverage_assessments$site_id[2] & day_before %in% c(18, 19))) %>%
+  mutate(daily_sum_rain = if_else(
+    site_id == coverage_assessments$site_id[1] & between(day_before, 3, 7),
+    NA_real_,
+    daily_sum_rain
+  ))
+
+knitr::kable(coverage_assessments[, c("site_id", "assessment_time", "disease_intensity")],
+             caption = "Four assessments and their reference dates")
+knitr::kable(count(coverage_weather, site_id, name = "days_recorded"),
+             caption = "Number of daily rows at each site")
+```
+
+The excerpt below shows the days we changed. Notice that the first site
+still has rows where rain is `NA`. At the second site the day count jumps
+from 20 to 17 because days 19 and 18 have no rows.
+
+```{r coverage-weather-preview}
+coverage_weather %>%
+  filter(
+    (site_id == coverage_assessments$site_id[1] & between(day_before, 2, 8)) |
+      (site_id == coverage_assessments$site_id[2] & between(day_before, 16, 21))
+  ) %>%
+  select(site_id, time, day_before, daily_sum_rain, daily_mean_temp) %>%
+  knitr::kable(digits = 1, caption = "Recorded weather near the two gaps")
+```
+
+#### Define seven- and fourteen-day windows
+
+`make_windows()` specifies the intervals to search. Here the start moves by
+seven days across the four weeks before assessment. The table reports the
+offsets and labels that will appear in the output. Offset zero is the
+assessment date and is excluded from a window that ends there.
+
+```{r coverage-window-grid}
+coverage_windows <- make_windows(
+  min_offset = -28, max_offset = 0, width = c(7, 14), slide_by = 7
+)
+knitr::kable(coverage_windows, caption = "Candidate windows")
+```
+
+#### Calculate and inspect both output tables
+
+Pass the three tables to `window_pane()` and specify one expected observation
+per day. The result is a list with two data frames. Use `result$features` for
+the summaries and `result$coverage` to inspect the quality of those summaries.
+The site and assessment date appear in both tables, in the same row order.
+The disease response appears only in `features`.
+
+```{r coverage-default, message=TRUE}
+result <- window_pane(
+  weather = coverage_weather,
+  assessments = coverage_assessments,
+  windows = coverage_windows,
+  id_col = "site_id",
+  response_col = "disease_intensity",
+  weather_cols = c("daily_sum_rain", "daily_mean_temp"),
+  statistics = list(daily_sum_rain = "sum", daily_mean_temp = "mean"),
+  unit = "days",
+  sampling_interval = 1
+)
+```
+
+If you see the missing-data message, open `result$coverage` and find the
+column that starts with `missing_pct_` followed by the predictor name.
+The two tables below let you compare each summary with its missing
+percentage for the same site and assessment date.
+
+```{r coverage-default-tables}
+knitr::kable(result$features[, c(
+  "site_id", "assessment_time", "disease_intensity",
+  "daily_sum_rain_sum_window_m07_z00", "daily_sum_rain_sum_window_m14_z00",
+  "daily_mean_temp_mean_window_m07_z00"
+)], digits = 1, caption = "Feature table for modeling (selected columns)")
+
+knitr::kable(result$coverage[, c(
+  "site_id", "assessment_time", "n_obs_window_m07_z00", "n_expected_window_m07_z00",
+  "missing_pct_daily_sum_rain_sum_window_m07_z00",
+  "missing_pct_daily_sum_rain_sum_window_m14_z00",
+  "missing_pct_daily_mean_temp_mean_window_m07_z00"
+)], digits = 1, caption = "Coverage table (matching columns)")
+```
+
+At the first site, five rain values are missing in both windows. That is
+71.4% of the seven-day window and 35.7% of the fourteen-day window. All seven
+temperature readings are available. A rain total with incomplete coverage is
+a sum over the available readings. When no reading is available, the result
+is `NA` and the missing percentage is 100%.
+
+An absent weather row also counts as missing. In the second site's window
+from -21 to -14, two of the seven days have no rows.
+
+```{r coverage-absent-rows}
+knitr::kable(result$coverage[, c(
+  "site_id", "n_obs_window_m21_m14", "n_expected_window_m21_m14",
+  "missing_pct_daily_sum_rain_sum_window_m21_m14",
+  "missing_pct_daily_mean_temp_mean_window_m21_m14"
+)], digits = 1, caption = "Coverage for an earlier seven-day window")
+```
+
+#### Decide whether to keep a predictor with missing data
+
+You can leave the limit unset and inspect all the summaries yourself. If
+you decide that more than 30% missing is too much for this example, rerun
+the call with `max_allowed_missing_pct = 30`. The first site exceeds that
+limit for both recent rain totals, so the two columns are removed for all
+four assessments. The temperature predictor stays. You can still check
+why the rain predictors were dropped in `filtered$coverage`.
+
+```{r coverage-filtered, message=TRUE}
+filtered <- window_pane(
+  weather = coverage_weather,
+  assessments = coverage_assessments,
+  windows = coverage_windows,
+  id_col = "site_id",
+  response_col = "disease_intensity",
+  weather_cols = c("daily_sum_rain", "daily_mean_temp"),
+  statistics = list(daily_sum_rain = "sum", daily_mean_temp = "mean"),
+  unit = "days",
+  sampling_interval = 1,
+  max_allowed_missing_pct = 30
+)
+```
+
+```{r coverage-filtered-table}
+knitr::kable(
+  data.frame(removed_predictor = setdiff(names(result$features), names(filtered$features))),
+  caption = "Predictor columns removed by the coverage limit"
+)
+knitr::kable(filtered$features[, c(
+  "site_id", "assessment_time", "daily_mean_temp_mean_window_m07_z00"
+)], digits = 1, caption = "Filtered feature table (selected columns)")
+```
+
+Set `sampling_interval` in the chosen window unit when the recording
+schedule is known. Use `1/24` for hourly records with `unit = "days"`.
+By default, the shortest timestamp gap within a series is used, or one unit
+if fewer than two timestamps are available.
+
+### Apply the same steps to the study data
+
+The study example uses the same three inputs. These previews show the
+shared `site_id`, each site's assessment date, and the candidate windows.
+
+```{r}
+knitr::kable(head(weather[, c("site_id", "time", "daily_mean_temp", "daily_sum_rain")], 3),
+             caption = "Weather measurements for the study")
+knitr::kable(head(assessments[, c("site_id", "assessment_time", "disease_intensity")], 3),
+             caption = "Assessments and disease intensity")
+knitr::kable(head(fixed_windows, 3), caption = "First three candidate windows")
+```
 
 The `statistics` argument controls how weather is summarized inside each
 candidate window. A named list is useful when different variables need different
@@ -290,7 +482,7 @@ assessment_features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 assessment_feature_overview <- data.frame(
   rows = nrow(assessment_features),
@@ -305,14 +497,13 @@ knitr::kable(assessment_feature_names)
 ```
 
 The first columns identify the site, the reference date, and the response. The
-remaining columns are weather summaries. For example,
+remaining columns contain weather summaries. For example,
 `daily_mean_temp_mean_window_m07_z00` is the mean of `daily_mean_temp` over the
 7-day interval ending at the assessment date.
 
 The table below shows the first rows and first feature columns of
 `assessment_features`. The full object has more weather-summary columns than
-shown here, but this view is enough to see the shape of the output: one row per
-site and one column per candidate weather predictor.
+shown here. Each row corresponds to one assessment.
 
 ```{r}
 assessment_features %>%
@@ -375,7 +566,7 @@ planting_features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 knitr::kable(
   planting_features %>%
@@ -415,7 +606,7 @@ comparison_dense_features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 comparison_coarser_features <- window_pane(
   weather = weather,
@@ -426,7 +617,7 @@ comparison_coarser_features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 comparison_variable_features <- window_pane(
   weather = weather,
@@ -437,7 +628,7 @@ comparison_variable_features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
 
 comparison_sparse_features <- window_pane(
   weather = weather,
@@ -448,7 +639,12 @@ comparison_sparse_features <- window_pane(
   response_col = "disease_intensity",
   weather_cols = daily_weather_cols,
   statistics = summary_statistics
-)
+)$features
+
+count_predictors <- function(data) {
+  cols <- names(data)
+  sum(grepl("_window_", cols))
+}
 
 feature_table_sizes <- data.frame(
   window_strategy = c(
@@ -466,10 +662,10 @@ feature_table_sizes <- data.frame(
     nrow(comparison_sparse_windows)
   ),
   generated_features = c(
-    sum(grepl("_window_", names(comparison_dense_features))),
-    sum(grepl("_window_", names(comparison_coarser_features))),
-    sum(grepl("_window_", names(comparison_variable_features))),
-    sum(grepl("_window_", names(comparison_sparse_features)))
+    count_predictors(comparison_dense_features),
+    count_predictors(comparison_coarser_features),
+    count_predictors(comparison_variable_features),
+    count_predictors(comparison_sparse_features)
   )
 )
 

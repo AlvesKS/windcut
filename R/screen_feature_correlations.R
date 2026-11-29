@@ -13,7 +13,8 @@
 #'
 #' @param data A data frame containing candidate feature columns.
 #' @param feature_cols Optional character vector of feature columns to compare.
-#'   If `NULL`, all numeric columns are considered except `exclude_cols`.
+#'   If `NULL`, numeric columns are considered except `exclude_cols` and
+#'   window coverage diagnostics.
 #' @param exclude_cols Columns to exclude when `feature_cols = NULL`, such as
 #'   identifiers, assessment times, or response variables.
 #' @param method Correlation method passed to [stats::cor()]. One of
@@ -52,7 +53,7 @@
 #'   weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
 #'   statistics = list(temp = c("mean", "min", "max"), rh = "mean",
 #'                     rain = "sum", leaf_wetness = "sum")
-#' )
+#' )$features
 #'
 #' correlation_screen <- screen_feature_correlations(
 #'   features,
@@ -83,6 +84,7 @@ screen_feature_correlations <- function(
 
   if (is.null(feature_cols)) {
     numeric_cols <- names(data)[vapply(data, is.numeric, logical(1))]
+    numeric_cols <- numeric_cols[!.is_window_diagnostic(numeric_cols)]
     feature_cols <- setdiff(numeric_cols, exclude_cols)
   }
 

@@ -6,16 +6,15 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Window-Pane Workflow • windcut</title>
-<!-- favicons --><link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="apple-touch-icon" type="image/png" sizes="120x120" href="../apple-touch-icon-120x120.png">
-<link rel="apple-touch-icon" type="image/png" sizes="76x76" href="../apple-touch-icon-76x76.png">
-<link rel="apple-touch-icon" type="image/png" sizes="60x60" href="../apple-touch-icon-60x60.png">
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
-<link href="../deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Window-Pane Workflow">
 </head>
@@ -27,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +45,7 @@
     <li><a class="dropdown-item" href="../articles/biological-weather-summaries.html">Deriving biologically meaningful weather summaries</a></li>
     <li><a class="dropdown-item" href="../articles/multivariable-favorability.html">Summarizing multivariable disease-favorable conditions</a></li>
     <li><a class="dropdown-item" href="../articles/window-pane-workflow.html">Window-Pane Workflow</a></li>
+    <li><a class="dropdown-item" href="../articles/user-defined-periods.html">User-Defined Weather Periods</a></li>
     <li><a class="dropdown-item" href="../articles/feature-screening.html">Feature Screening for Disease Modeling</a></li>
     <li><a class="dropdown-item" href="../articles/functional-data-analysis.html">Functional Data Analysis for Weather Series</a></li>
   </ul>
@@ -280,7 +280,7 @@ columns by changing <code>reference_col</code>.</p>
 <span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Reference column"</span></span>
 <span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="window-pane-workflow_files/figure-html/unnamed-chunk-2-1.png" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
+<p><img src="window-pane-workflow_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
 <p>In <code>make_windows()</code>, offsets are measured relative to the
 selected reference date. Negative offsets are before the reference date,
 <code>0</code> is the reference date, and positive offsets are after the
@@ -502,7 +502,7 @@ are before the reference event.</p>
 <span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"slide_by = 1 moves the 7-day window one relative-time unit at a time"</span>,</span>
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Time relative to reference date (days)"</span></span>
 <span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="window-pane-workflow_files/figure-html/dense-fixed-window-plot-1.png" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
+<p><img src="window-pane-workflow_files/figure-html/dense-fixed-window-plot-1.png" class="r-plt" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
 <p>The next plot shows the same 7-day duration with a larger sliding
 step. The grid is smaller because the starting relative-time position
 jumps by two units instead of one.</p>
@@ -514,7 +514,7 @@ jumps by two units instead of one.</p>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"slide_by = 2 moves the 7-day window two relative-time units at a time"</span>,</span>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Time relative to reference date (days)"</span></span>
 <span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="window-pane-workflow_files/figure-html/coarser-fixed-window-plot-1.png" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
+<p><img src="window-pane-workflow_files/figure-html/coarser-fixed-window-plot-1.png" class="r-plt" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
 <p>Use fixed-width windows when the exposure duration is already
 biologically defendable. For example, a 7-day period may be meaningful
 if infection requires several consecutive days of favorable moisture and
@@ -621,7 +621,7 @@ effect of <code>slide_by</code>.</p>
 <span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"The dashed line at relative-time 0 marks the reference date"</span>,</span>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Time relative to reference date (days)"</span></span>
 <span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="window-pane-workflow_files/figure-html/variable-window-plot-1.png" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
+<p><img src="window-pane-workflow_files/figure-html/variable-window-plot-1.png" class="r-plt" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
 <p>The choice between fixed and variable windows should come from the
 disease biology. Fixed windows are simpler and easier to interpret.
 Variable windows are broader and may be better for discovery, especially
@@ -633,8 +633,666 @@ early in a study.</p>
 <p><code>window_pane()</code> applies a window grid to every site. For
 each assessment row, it finds the matching weather series, places each
 candidate window relative to the chosen <code>reference_col</code>, and
-returns one wide feature table. In this first call, the windows are
+returns feature and coverage tables. In this first call, the windows are
 relative to <code>assessment_time</code>.</p>
+<p>Use <code>id_col = "site_id"</code> when the same column identifies
+sites in both tables. If several assessments at a site have their own
+identifier, use
+<code>id_col = "assessment_id", site_col = "site_id"</code> to keep both
+identifiers. For a single weather series shared by all assessments, use
+<code>site_col = NULL</code> and pass <code>id_col</code> only if you
+want to keep an assessment identifier. In site mode, missing or blank
+keys and assessment sites without a weather series raise errors. A key
+containing only whitespace is blank.</p>
+<p>Each window includes its start and excludes its end. With daily
+observations and an assessment on January 20, offsets from -7 to 0 use
+January 13 through January 19.</p>
+<div class="section level4">
+<h4 id="check-weather-coverage">Check weather coverage<a class="anchor" aria-label="anchor" href="#check-weather-coverage"></a>
+</h4>
+<p>Before using a weather summary, check how many measurements went into
+it. A station might record temperature but miss a rain reading. On
+another day there might be no record at all. In either case, a rain
+total based on the available days can understate the total for the
+window.</p>
+<div class="section level5">
+<h5 id="six-weeks-of-weather-with-simulated-gaps">Six weeks of weather with simulated gaps<a class="anchor" aria-label="anchor" href="#six-weeks-of-weather-with-simulated-gaps"></a>
+</h5>
+<p>For this example, we took four assessments from the bundled data and
+kept the 42 days before each site’s assessment. We introduced two kinds
+of gaps on purpose. At the first site, we set five recent rain
+measurements to <code>NA</code>. At the second, we removed two daily
+records. All changes are made in the example table below.</p>
+<p>If you already have your own weather and assessment tables, skip this
+data-preparation example and go straight to defining your windows.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>coverage_assessments <span class="ot">&lt;-</span> <span class="fu">head</span>(assessments, <span class="dv">4</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>coverage_weather <span class="ot">&lt;-</span> weather <span class="sc">%&gt;%</span></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="fu">inner_join</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>    coverage_assessments <span class="sc">%&gt;%</span> <span class="fu">select</span>(site_id, assessment_time),</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"site_id"</span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">day_before =</span> <span class="fu">as.integer</span>(<span class="fu">difftime</span>(assessment_time, time, <span class="at">units =</span> <span class="st">"days"</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(day_before, <span class="dv">1</span>, <span class="dv">42</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>(site_id <span class="sc">==</span> coverage_assessments<span class="sc">$</span>site_id[<span class="dv">2</span>] <span class="sc">&amp;</span> day_before <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">19</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">daily_sum_rain =</span> <span class="fu">if_else</span>(</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>    site_id <span class="sc">==</span> coverage_assessments<span class="sc">$</span>site_id[<span class="dv">1</span>] <span class="sc">&amp;</span> <span class="fu">between</span>(day_before, <span class="dv">3</span>, <span class="dv">7</span>),</span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a>    <span class="cn">NA_real_</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a>    daily_sum_rain</span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a>  ))</span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(coverage_assessments[, <span class="fu">c</span>(<span class="st">"site_id"</span>, <span class="st">"assessment_time"</span>, <span class="st">"disease_intensity"</span>)],</span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Four assessments and their reference dates"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Four assessments and their reference dates</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">assessment_time</th>
+<th align="right">disease_intensity</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-18</td>
+<td align="right">75.2</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="left">2024-05-07</td>
+<td align="right">59.2</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="left">2024-05-20</td>
+<td align="right">53.9</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="left">2024-04-12</td>
+<td align="right">71.7</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">count</span>(coverage_weather, site_id, <span class="at">name =</span> <span class="st">"days_recorded"</span>),</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Number of daily rows at each site"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Number of daily rows at each site</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">days_recorded</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">42</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="right">40</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="right">42</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="right">42</td>
+</tr>
+</tbody>
+</table>
+<p>The excerpt below shows the days we changed. Notice that the first
+site still has rows where rain is <code>NA</code>. At the second site
+the day count jumps from 20 to 17 because days 19 and 18 have no
+rows.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>coverage_weather <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>    (site_id <span class="sc">==</span> coverage_assessments<span class="sc">$</span>site_id[<span class="dv">1</span>] <span class="sc">&amp;</span> <span class="fu">between</span>(day_before, <span class="dv">2</span>, <span class="dv">8</span>)) <span class="sc">|</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>      (site_id <span class="sc">==</span> coverage_assessments<span class="sc">$</span>site_id[<span class="dv">2</span>] <span class="sc">&amp;</span> <span class="fu">between</span>(day_before, <span class="dv">16</span>, <span class="dv">21</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  <span class="fu">select</span>(site_id, time, day_before, daily_sum_rain, daily_mean_temp) <span class="sc">%&gt;%</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Recorded weather near the two gaps"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Recorded weather near the two gaps</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">time</th>
+<th align="right">day_before</th>
+<th align="right">daily_sum_rain</th>
+<th align="right">daily_mean_temp</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-10</td>
+<td align="right">8</td>
+<td align="right">1.4</td>
+<td align="right">21.8</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="left">2024-05-11</td>
+<td align="right">7</td>
+<td align="right">NA</td>
+<td align="right">21.3</td>
+</tr>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-12</td>
+<td align="right">6</td>
+<td align="right">NA</td>
+<td align="right">20.7</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="left">2024-05-13</td>
+<td align="right">5</td>
+<td align="right">NA</td>
+<td align="right">20.4</td>
+</tr>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-14</td>
+<td align="right">4</td>
+<td align="right">NA</td>
+<td align="right">20.6</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="left">2024-05-15</td>
+<td align="right">3</td>
+<td align="right">NA</td>
+<td align="right">21.1</td>
+</tr>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-16</td>
+<td align="right">2</td>
+<td align="right">0.7</td>
+<td align="right">21.6</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="left">2024-04-16</td>
+<td align="right">21</td>
+<td align="right">0.9</td>
+<td align="right">20.6</td>
+</tr>
+<tr class="odd">
+<td align="left">S02</td>
+<td align="left">2024-04-17</td>
+<td align="right">20</td>
+<td align="right">7.0</td>
+<td align="right">21.3</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="left">2024-04-20</td>
+<td align="right">17</td>
+<td align="right">0.0</td>
+<td align="right">22.4</td>
+</tr>
+<tr class="odd">
+<td align="left">S02</td>
+<td align="left">2024-04-21</td>
+<td align="right">16</td>
+<td align="right">5.0</td>
+<td align="right">23.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level5">
+<h5 id="define-seven--and-fourteen-day-windows">Define seven- and fourteen-day windows<a class="anchor" aria-label="anchor" href="#define-seven--and-fourteen-day-windows"></a>
+</h5>
+<p><code>make_windows()</code> specifies the intervals to search. Here
+the start moves by seven days across the four weeks before assessment.
+The table reports the offsets and labels that will appear in the output.
+Offset zero is the assessment date and is excluded from a window that
+ends there.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>coverage_windows <span class="ot">&lt;-</span> <span class="fu">make_windows</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  <span class="at">min_offset =</span> <span class="sc">-</span><span class="dv">28</span>, <span class="at">max_offset =</span> <span class="dv">0</span>, <span class="at">width =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">14</span>), <span class="at">slide_by =</span> <span class="dv">7</span></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>)</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(coverage_windows, <span class="at">caption =</span> <span class="st">"Candidate windows"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Candidate windows</caption>
+<thead><tr class="header">
+<th align="right">relative_start</th>
+<th align="right">relative_end</th>
+<th align="right">width</th>
+<th align="left">label</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">-28</td>
+<td align="right">-21</td>
+<td align="right">7</td>
+<td align="left">window_m28_m21</td>
+</tr>
+<tr class="even">
+<td align="right">-28</td>
+<td align="right">-14</td>
+<td align="right">14</td>
+<td align="left">window_m28_m14</td>
+</tr>
+<tr class="odd">
+<td align="right">-21</td>
+<td align="right">-14</td>
+<td align="right">7</td>
+<td align="left">window_m21_m14</td>
+</tr>
+<tr class="even">
+<td align="right">-21</td>
+<td align="right">-7</td>
+<td align="right">14</td>
+<td align="left">window_m21_m07</td>
+</tr>
+<tr class="odd">
+<td align="right">-14</td>
+<td align="right">-7</td>
+<td align="right">7</td>
+<td align="left">window_m14_m07</td>
+</tr>
+<tr class="even">
+<td align="right">-14</td>
+<td align="right">0</td>
+<td align="right">14</td>
+<td align="left">window_m14_z00</td>
+</tr>
+<tr class="odd">
+<td align="right">-7</td>
+<td align="right">0</td>
+<td align="right">7</td>
+<td align="left">window_m07_z00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level5">
+<h5 id="calculate-and-inspect-both-output-tables">Calculate and inspect both output tables<a class="anchor" aria-label="anchor" href="#calculate-and-inspect-both-output-tables"></a>
+</h5>
+<p>Pass the three tables to <code>window_pane()</code> and specify one
+expected observation per day. The result is a list with two data frames.
+Use <code>result$features</code> for the summaries and
+<code>result$coverage</code> to inspect the quality of those summaries.
+The site and assessment date appear in both tables, in the same row
+order. The disease response appears only in <code>features</code>.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  <span class="at">weather =</span> coverage_weather,</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="at">assessments =</span> coverage_assessments,</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  <span class="at">windows =</span> coverage_windows,</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"daily_sum_rain"</span>, <span class="st">"daily_mean_temp"</span>),</span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(<span class="at">daily_sum_rain =</span> <span class="st">"sum"</span>, <span class="at">daily_mean_temp =</span> <span class="st">"mean"</span>),</span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>  <span class="at">unit =</span> <span class="st">"days"</span>,</span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>  <span class="at">sampling_interval =</span> <span class="dv">1</span></span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>)</span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a><span class="co">#&gt; 8 weather predictor(s) have missing data. Set `max_allowed_missing_pct` to drop predictors above a limit.</span></span></code></pre></div>
+<p>If you see the missing-data message, open
+<code>result$coverage</code> and find the column that starts with
+<code>missing_pct_</code> followed by the predictor name. The two tables
+below let you compare each summary with its missing percentage for the
+same site and assessment date.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(result<span class="sc">$</span>features[, <span class="fu">c</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>  <span class="st">"site_id"</span>, <span class="st">"assessment_time"</span>, <span class="st">"disease_intensity"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  <span class="st">"daily_sum_rain_sum_window_m07_z00"</span>, <span class="st">"daily_sum_rain_sum_window_m14_z00"</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="st">"daily_mean_temp_mean_window_m07_z00"</span></span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>)], <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Feature table for modeling (selected columns)"</span>)</span></code></pre></div>
+<table style="width:100%;" class="table">
+<caption>Feature table for modeling (selected columns)</caption>
+<colgroup>
+<col width="5%">
+<col width="10%">
+<col width="12%">
+<col width="23%">
+<col width="23%">
+<col width="24%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">assessment_time</th>
+<th align="right">disease_intensity</th>
+<th align="right">daily_sum_rain_sum_window_m07_z00</th>
+<th align="right">daily_sum_rain_sum_window_m14_z00</th>
+<th align="right">daily_mean_temp_mean_window_m07_z00</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-18</td>
+<td align="right">75.2</td>
+<td align="right">0.8</td>
+<td align="right">3.8</td>
+<td align="right">21.1</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="left">2024-05-07</td>
+<td align="right">59.2</td>
+<td align="right">45.5</td>
+<td align="right">70.4</td>
+<td align="right">22.4</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="left">2024-05-20</td>
+<td align="right">53.9</td>
+<td align="right">17.9</td>
+<td align="right">37.3</td>
+<td align="right">21.8</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="left">2024-04-12</td>
+<td align="right">71.7</td>
+<td align="right">20.5</td>
+<td align="right">29.5</td>
+<td align="right">22.9</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(result<span class="sc">$</span>coverage[, <span class="fu">c</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="st">"site_id"</span>, <span class="st">"assessment_time"</span>, <span class="st">"n_obs_window_m07_z00"</span>, <span class="st">"n_expected_window_m07_z00"</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="st">"missing_pct_daily_sum_rain_sum_window_m07_z00"</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>  <span class="st">"missing_pct_daily_sum_rain_sum_window_m14_z00"</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>  <span class="st">"missing_pct_daily_mean_temp_mean_window_m07_z00"</span></span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a>)], <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Coverage table (matching columns)"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Coverage table (matching columns)</caption>
+<colgroup>
+<col width="3%">
+<col width="7%">
+<col width="9%">
+<col width="12%">
+<col width="21%">
+<col width="21%">
+<col width="22%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">assessment_time</th>
+<th align="right">n_obs_window_m07_z00</th>
+<th align="right">n_expected_window_m07_z00</th>
+<th align="right">missing_pct_daily_sum_rain_sum_window_m07_z00</th>
+<th align="right">missing_pct_daily_sum_rain_sum_window_m14_z00</th>
+<th align="right">missing_pct_daily_mean_temp_mean_window_m07_z00</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-18</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">71.4</td>
+<td align="right">35.7</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="left">2024-05-07</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0.0</td>
+<td align="right">0.0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="left">2024-05-20</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0.0</td>
+<td align="right">0.0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="left">2024-04-12</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0.0</td>
+<td align="right">0.0</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>At the first site, five rain values are missing in both windows. That
+is 71.4% of the seven-day window and 35.7% of the fourteen-day window.
+All seven temperature readings are available. A rain total with
+incomplete coverage is a sum over the available readings. When no
+reading is available, the result is <code>NA</code> and the missing
+percentage is 100%.</p>
+<p>An absent weather row also counts as missing. In the second site’s
+window from -21 to -14, two of the seven days have no rows.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(result<span class="sc">$</span>coverage[, <span class="fu">c</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>  <span class="st">"site_id"</span>, <span class="st">"n_obs_window_m21_m14"</span>, <span class="st">"n_expected_window_m21_m14"</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>  <span class="st">"missing_pct_daily_sum_rain_sum_window_m21_m14"</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>  <span class="st">"missing_pct_daily_mean_temp_mean_window_m21_m14"</span></span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a>)], <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Coverage for an earlier seven-day window"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Coverage for an earlier seven-day window</caption>
+<colgroup>
+<col width="5%">
+<col width="14%">
+<col width="17%">
+<col width="30%">
+<col width="32%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">n_obs_window_m21_m14</th>
+<th align="right">n_expected_window_m21_m14</th>
+<th align="right">missing_pct_daily_sum_rain_sum_window_m21_m14</th>
+<th align="right">missing_pct_daily_mean_temp_mean_window_m21_m14</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0.0</td>
+<td align="right">0.0</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="right">5</td>
+<td align="right">7</td>
+<td align="right">28.6</td>
+<td align="right">28.6</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0.0</td>
+<td align="right">0.0</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0.0</td>
+<td align="right">0.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level5">
+<h5 id="decide-whether-to-keep-a-predictor-with-missing-data">Decide whether to keep a predictor with missing data<a class="anchor" aria-label="anchor" href="#decide-whether-to-keep-a-predictor-with-missing-data"></a>
+</h5>
+<p>You can leave the limit unset and inspect all the summaries yourself.
+If you decide that more than 30% missing is too much for this example,
+rerun the call with <code>max_allowed_missing_pct = 30</code>. The first
+site exceeds that limit for both recent rain totals, so the two columns
+are removed for all four assessments. The temperature predictor stays.
+You can still check why the rain predictors were dropped in
+<code>filtered$coverage</code>.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>filtered <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  <span class="at">weather =</span> coverage_weather,</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="at">assessments =</span> coverage_assessments,</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  <span class="at">windows =</span> coverage_windows,</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"daily_sum_rain"</span>, <span class="st">"daily_mean_temp"</span>),</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(<span class="at">daily_sum_rain =</span> <span class="st">"sum"</span>, <span class="at">daily_mean_temp =</span> <span class="st">"mean"</span>),</span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a>  <span class="at">unit =</span> <span class="st">"days"</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a>  <span class="at">sampling_interval =</span> <span class="dv">1</span>,</span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>  <span class="at">max_allowed_missing_pct =</span> <span class="dv">30</span></span>
+<span id="cb22-12"><a href="#cb22-12" tabindex="-1"></a>)</span>
+<span id="cb22-13"><a href="#cb22-13" tabindex="-1"></a><span class="co">#&gt; 8 weather predictor(s) have missing data. 2 predictor(s) dropped above the requested limit.</span></span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">removed_predictor =</span> <span class="fu">setdiff</span>(<span class="fu">names</span>(result<span class="sc">$</span>features), <span class="fu">names</span>(filtered<span class="sc">$</span>features))),</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Predictor columns removed by the coverage limit"</span></span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>)</span></code></pre></div>
+<table class="table">
+<caption>Predictor columns removed by the coverage limit</caption>
+<thead><tr class="header">
+<th align="left">removed_predictor</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">daily_sum_rain_sum_window_m14_z00</td>
+</tr>
+<tr class="even">
+<td align="left">daily_sum_rain_sum_window_m07_z00</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(filtered<span class="sc">$</span>features[, <span class="fu">c</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>  <span class="st">"site_id"</span>, <span class="st">"assessment_time"</span>, <span class="st">"daily_mean_temp_mean_window_m07_z00"</span></span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>)], <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Filtered feature table (selected columns)"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Filtered feature table (selected columns)</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">assessment_time</th>
+<th align="right">daily_mean_temp_mean_window_m07_z00</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-18</td>
+<td align="right">21.1</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="left">2024-05-07</td>
+<td align="right">22.4</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="left">2024-05-20</td>
+<td align="right">21.8</td>
+</tr>
+<tr class="even">
+<td align="left">S04</td>
+<td align="left">2024-04-12</td>
+<td align="right">22.9</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>sampling_interval</code> in the chosen window unit when the
+recording schedule is known. Use <code>1/24</code> for hourly records
+with <code>unit = "days"</code>. By default, the shortest timestamp gap
+within a series is used, or one unit if fewer than two timestamps are
+available.</p>
+</div>
+</div>
+<div class="section level4">
+<h4 id="apply-the-same-steps-to-the-study-data">Apply the same steps to the study data<a class="anchor" aria-label="anchor" href="#apply-the-same-steps-to-the-study-data"></a>
+</h4>
+<p>The study example uses the same three inputs. These previews show the
+shared <code>site_id</code>, each site’s assessment date, and the
+candidate windows.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(weather[, <span class="fu">c</span>(<span class="st">"site_id"</span>, <span class="st">"time"</span>, <span class="st">"daily_mean_temp"</span>, <span class="st">"daily_sum_rain"</span>)], <span class="dv">3</span>),</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Weather measurements for the study"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Weather measurements for the study</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">time</th>
+<th align="right">daily_mean_temp</th>
+<th align="right">daily_sum_rain</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2023-12-01</td>
+<td align="right">22.33292</td>
+<td align="right">7.15</td>
+</tr>
+<tr class="even">
+<td align="left">S01</td>
+<td align="left">2023-12-02</td>
+<td align="right">22.67500</td>
+<td align="right">0.85</td>
+</tr>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2023-12-03</td>
+<td align="right">23.35333</td>
+<td align="right">3.61</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(assessments[, <span class="fu">c</span>(<span class="st">"site_id"</span>, <span class="st">"assessment_time"</span>, <span class="st">"disease_intensity"</span>)], <span class="dv">3</span>),</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Assessments and disease intensity"</span>)</span></code></pre></div>
+<table class="table">
+<caption>Assessments and disease intensity</caption>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">assessment_time</th>
+<th align="right">disease_intensity</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">S01</td>
+<td align="left">2024-05-18</td>
+<td align="right">75.2</td>
+</tr>
+<tr class="even">
+<td align="left">S02</td>
+<td align="left">2024-05-07</td>
+<td align="right">59.2</td>
+</tr>
+<tr class="odd">
+<td align="left">S03</td>
+<td align="left">2024-05-20</td>
+<td align="right">53.9</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(fixed_windows, <span class="dv">3</span>), <span class="at">caption =</span> <span class="st">"First three candidate windows"</span>)</span></code></pre></div>
+<table class="table">
+<caption>First three candidate windows</caption>
+<thead><tr class="header">
+<th align="right">relative_start</th>
+<th align="right">relative_end</th>
+<th align="right">width</th>
+<th align="left">label</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">-49</td>
+<td align="right">-42</td>
+<td align="right">7</td>
+<td align="left">window_m49_m42</td>
+</tr>
+<tr class="even">
+<td align="right">-48</td>
+<td align="right">-41</td>
+<td align="right">7</td>
+<td align="left">window_m48_m41</td>
+</tr>
+<tr class="odd">
+<td align="right">-47</td>
+<td align="right">-40</td>
+<td align="right">7</td>
+<td align="left">window_m47_m40</td>
+</tr>
+</tbody>
+</table>
 <p>The <code>statistics</code> argument controls how weather is
 summarized inside each candidate window. A named list is useful when
 different variables need different summaries. In this example, the
@@ -643,40 +1301,40 @@ as <code>daily_mean_temp</code>, <code>daily_mean_rh</code>, and
 <code>daily_sum_rain</code>. The same names are used in
 <code>statistics</code>, so the output feature names make the full
 calculation explicit.</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>daily_weather_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="st">"daily_mean_temp"</span>,</span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="st">"daily_mean_rh"</span>,</span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="st">"daily_sum_rain"</span>,</span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="st">"daily_sum_leaf_wetness"</span></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>)</span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a></span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>summary_statistics <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="at">daily_mean_temp =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>),</span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>  <span class="at">daily_mean_rh =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">median =</span> <span class="st">"median"</span>, <span class="at">days_at_or_above_90 =</span> <span class="fu">count_at_or_above</span>(<span class="dv">90</span>)),</span>
-<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>  <span class="at">daily_sum_rain =</span> <span class="fu">c</span>(<span class="st">"sum"</span>, <span class="st">"max"</span>),</span>
-<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>  <span class="at">daily_sum_leaf_wetness =</span> <span class="st">"sum"</span></span>
-<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a>)</span>
-<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a></span>
-<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a>assessment_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
-<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
-<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
-<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a>  <span class="at">windows =</span> fixed_windows,</span>
-<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
-<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
-<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb14-24"><a href="#cb14-24" tabindex="-1"></a>)</span>
-<span id="cb14-25"><a href="#cb14-25" tabindex="-1"></a></span>
-<span id="cb14-26"><a href="#cb14-26" tabindex="-1"></a>assessment_feature_overview <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb14-27"><a href="#cb14-27" tabindex="-1"></a>  <span class="at">rows =</span> <span class="fu">nrow</span>(assessment_features),</span>
-<span id="cb14-28"><a href="#cb14-28" tabindex="-1"></a>  <span class="at">columns =</span> <span class="fu">ncol</span>(assessment_features)</span>
-<span id="cb14-29"><a href="#cb14-29" tabindex="-1"></a>)</span>
-<span id="cb14-30"><a href="#cb14-30" tabindex="-1"></a>assessment_feature_names <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb14-31"><a href="#cb14-31" tabindex="-1"></a>  <span class="at">feature =</span> <span class="fu">names</span>(assessment_features <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>))</span>
-<span id="cb14-32"><a href="#cb14-32" tabindex="-1"></a>)</span>
-<span id="cb14-33"><a href="#cb14-33" tabindex="-1"></a></span>
-<span id="cb14-34"><a href="#cb14-34" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(assessment_feature_overview)</span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>daily_weather_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>  <span class="st">"daily_mean_temp"</span>,</span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>  <span class="st">"daily_mean_rh"</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>  <span class="st">"daily_sum_rain"</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" tabindex="-1"></a>  <span class="st">"daily_sum_leaf_wetness"</span></span>
+<span id="cb28-6"><a href="#cb28-6" tabindex="-1"></a>)</span>
+<span id="cb28-7"><a href="#cb28-7" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" tabindex="-1"></a>summary_statistics <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb28-9"><a href="#cb28-9" tabindex="-1"></a>  <span class="at">daily_mean_temp =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>),</span>
+<span id="cb28-10"><a href="#cb28-10" tabindex="-1"></a>  <span class="at">daily_mean_rh =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="st">"mean"</span>, <span class="at">median =</span> <span class="st">"median"</span>, <span class="at">days_at_or_above_90 =</span> <span class="fu">count_at_or_above</span>(<span class="dv">90</span>)),</span>
+<span id="cb28-11"><a href="#cb28-11" tabindex="-1"></a>  <span class="at">daily_sum_rain =</span> <span class="fu">c</span>(<span class="st">"sum"</span>, <span class="st">"max"</span>),</span>
+<span id="cb28-12"><a href="#cb28-12" tabindex="-1"></a>  <span class="at">daily_sum_leaf_wetness =</span> <span class="st">"sum"</span></span>
+<span id="cb28-13"><a href="#cb28-13" tabindex="-1"></a>)</span>
+<span id="cb28-14"><a href="#cb28-14" tabindex="-1"></a></span>
+<span id="cb28-15"><a href="#cb28-15" tabindex="-1"></a>assessment_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb28-16"><a href="#cb28-16" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
+<span id="cb28-17"><a href="#cb28-17" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
+<span id="cb28-18"><a href="#cb28-18" tabindex="-1"></a>  <span class="at">windows =</span> fixed_windows,</span>
+<span id="cb28-19"><a href="#cb28-19" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
+<span id="cb28-20"><a href="#cb28-20" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb28-21"><a href="#cb28-21" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb28-22"><a href="#cb28-22" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
+<span id="cb28-23"><a href="#cb28-23" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
+<span id="cb28-24"><a href="#cb28-24" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb28-25"><a href="#cb28-25" tabindex="-1"></a></span>
+<span id="cb28-26"><a href="#cb28-26" tabindex="-1"></a>assessment_feature_overview <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb28-27"><a href="#cb28-27" tabindex="-1"></a>  <span class="at">rows =</span> <span class="fu">nrow</span>(assessment_features),</span>
+<span id="cb28-28"><a href="#cb28-28" tabindex="-1"></a>  <span class="at">columns =</span> <span class="fu">ncol</span>(assessment_features)</span>
+<span id="cb28-29"><a href="#cb28-29" tabindex="-1"></a>)</span>
+<span id="cb28-30"><a href="#cb28-30" tabindex="-1"></a>assessment_feature_names <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb28-31"><a href="#cb28-31" tabindex="-1"></a>  <span class="at">feature =</span> <span class="fu">names</span>(assessment_features <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>))</span>
+<span id="cb28-32"><a href="#cb28-32" tabindex="-1"></a>)</span>
+<span id="cb28-33"><a href="#cb28-33" tabindex="-1"></a></span>
+<span id="cb28-34"><a href="#cb28-34" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(assessment_feature_overview)</span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="right">rows</th>
@@ -684,10 +1342,10 @@ calculation explicit.</p>
 </tr></thead>
 <tbody><tr class="odd">
 <td align="right">10</td>
-<td align="right">433</td>
+<td align="right">390</td>
 </tr></tbody>
 </table>
-<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(assessment_feature_names)</span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(assessment_feature_names)</span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="left">feature</th>
@@ -703,68 +1361,66 @@ calculation explicit.</p>
 <td align="left">disease_intensity</td>
 </tr>
 <tr class="even">
-<td align="left">n_obs_window_m49_m42</td>
-</tr>
-<tr class="odd">
 <td align="left">daily_mean_temp_mean_window_m49_m42</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">daily_mean_temp_min_window_m49_m42</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">daily_mean_temp_max_window_m49_m42</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">daily_mean_rh_mean_window_m49_m42</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">daily_mean_rh_median_window_m49_m42</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">daily_mean_rh_days_at_or_above_90_window_m49_m42</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">daily_sum_rain_sum_window_m49_m42</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">daily_sum_rain_max_window_m49_m42</td>
+</tr>
+<tr class="even">
+<td align="left">daily_sum_leaf_wetness_sum_window_m49_m42</td>
 </tr>
 </tbody>
 </table>
 <p>The first columns identify the site, the reference date, and the
-response. The remaining columns are weather summaries. For example,
+response. The remaining columns contain weather summaries. For example,
 <code>daily_mean_temp_mean_window_m07_z00</code> is the mean of
 <code>daily_mean_temp</code> over the 7-day interval ending at the
 assessment date.</p>
 <p>The table below shows the first rows and first feature columns of
 <code>assessment_features</code>. The full object has more
-weather-summary columns than shown here, but this view is enough to see
-the shape of the output: one row per site and one column per candidate
-weather predictor.</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>assessment_features <span class="sc">%&gt;%</span></span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
-<table class="table">
+weather-summary columns than shown here. Each row corresponds to one
+assessment.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a>assessment_features <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table style="width:100%;" class="table">
 <colgroup>
 <col width="2%">
 <col width="4%">
-<col width="5%">
-<col width="5%">
-<col width="10%">
+<col width="4%">
 <col width="9%">
 <col width="9%">
 <col width="9%">
-<col width="10%">
-<col width="13%">
 <col width="9%">
 <col width="9%">
+<col width="12%">
+<col width="9%">
+<col width="9%">
+<col width="11%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">site_id</th>
 <th align="left">assessment_time</th>
 <th align="right">disease_intensity</th>
-<th align="right">n_obs_window_m49_m42</th>
 <th align="right">daily_mean_temp_mean_window_m49_m42</th>
 <th align="right">daily_mean_temp_min_window_m49_m42</th>
 <th align="right">daily_mean_temp_max_window_m49_m42</th>
@@ -773,13 +1429,13 @@ weather predictor.</p>
 <th align="right">daily_mean_rh_days_at_or_above_90_window_m49_m42</th>
 <th align="right">daily_sum_rain_sum_window_m49_m42</th>
 <th align="right">daily_sum_rain_max_window_m49_m42</th>
+<th align="right">daily_sum_leaf_wetness_sum_window_m49_m42</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td align="left">S01</td>
 <td align="left">2024-05-18</td>
 <td align="right">75.2</td>
-<td align="right">7</td>
 <td align="right">21.00065</td>
 <td align="right">20.29792</td>
 <td align="right">22.37833</td>
@@ -788,12 +1444,12 @@ weather predictor.</p>
 <td align="right">0</td>
 <td align="right">19.59</td>
 <td align="right">10.33</td>
+<td align="right">40</td>
 </tr>
 <tr class="even">
 <td align="left">S02</td>
 <td align="left">2024-05-07</td>
 <td align="right">59.2</td>
-<td align="right">7</td>
 <td align="right">22.23077</td>
 <td align="right">20.87000</td>
 <td align="right">23.49083</td>
@@ -802,12 +1458,12 @@ weather predictor.</p>
 <td align="right">0</td>
 <td align="right">16.86</td>
 <td align="right">6.96</td>
+<td align="right">35</td>
 </tr>
 <tr class="odd">
 <td align="left">S03</td>
 <td align="left">2024-05-20</td>
 <td align="right">53.9</td>
-<td align="right">7</td>
 <td align="right">21.89202</td>
 <td align="right">20.77125</td>
 <td align="right">23.45917</td>
@@ -816,12 +1472,12 @@ weather predictor.</p>
 <td align="right">0</td>
 <td align="right">10.62</td>
 <td align="right">8.22</td>
+<td align="right">44</td>
 </tr>
 <tr class="even">
 <td align="left">S04</td>
 <td align="left">2024-04-12</td>
 <td align="right">71.7</td>
-<td align="right">7</td>
 <td align="right">22.92827</td>
 <td align="right">22.51333</td>
 <td align="right">23.30167</td>
@@ -830,12 +1486,12 @@ weather predictor.</p>
 <td align="right">0</td>
 <td align="right">8.90</td>
 <td align="right">4.77</td>
+<td align="right">32</td>
 </tr>
 <tr class="odd">
 <td align="left">S05</td>
 <td align="left">2024-04-29</td>
 <td align="right">80.9</td>
-<td align="right">7</td>
 <td align="right">22.26113</td>
 <td align="right">20.56792</td>
 <td align="right">23.83250</td>
@@ -844,12 +1500,12 @@ weather predictor.</p>
 <td align="right">0</td>
 <td align="right">5.99</td>
 <td align="right">1.63</td>
+<td align="right">38</td>
 </tr>
 <tr class="even">
 <td align="left">S06</td>
 <td align="left">2024-04-15</td>
 <td align="right">87.2</td>
-<td align="right">7</td>
 <td align="right">22.29268</td>
 <td align="right">21.09167</td>
 <td align="right">23.70542</td>
@@ -858,9 +1514,11 @@ weather predictor.</p>
 <td align="right">0</td>
 <td align="right">13.36</td>
 <td align="right">7.83</td>
+<td align="right">35</td>
 </tr>
 </tbody>
 </table>
+</div>
 </div>
 <div class="section level3">
 <h3 id="step-6-generate-features-using-planting-dates">Step 6: Generate features using planting dates<a class="anchor" aria-label="anchor" href="#step-6-generate-features-using-planting-dates"></a>
@@ -874,15 +1532,15 @@ weather after planting, because both can be biologically meaningful.</p>
 Negative windows summarize weather before planting, the window that
 starts at <code>0</code> includes the planting date, and positive
 windows summarize early-season weather after planting.</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>planting_windows <span class="ot">&lt;-</span> <span class="fu">make_windows</span>(</span>
-<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  <span class="at">min_offset =</span> <span class="sc">-</span><span class="dv">14</span>,</span>
-<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="at">max_offset =</span> <span class="dv">35</span>,</span>
-<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">7</span>,</span>
-<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>  <span class="at">slide_by =</span> <span class="dv">7</span>,</span>
-<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"planting_time"</span></span>
-<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>)</span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a></span>
-<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(planting_windows)</span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>planting_windows <span class="ot">&lt;-</span> <span class="fu">make_windows</span>(</span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a>  <span class="at">min_offset =</span> <span class="sc">-</span><span class="dv">14</span>,</span>
+<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a>  <span class="at">max_offset =</span> <span class="dv">35</span>,</span>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">7</span>,</span>
+<span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a>  <span class="at">slide_by =</span> <span class="dv">7</span>,</span>
+<span id="cb31-6"><a href="#cb31-6" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"planting_time"</span></span>
+<span id="cb31-7"><a href="#cb31-7" tabindex="-1"></a>)</span>
+<span id="cb31-8"><a href="#cb31-8" tabindex="-1"></a></span>
+<span id="cb31-9"><a href="#cb31-9" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(planting_windows)</span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="right">relative_start</th>
@@ -938,35 +1596,35 @@ windows summarize early-season weather after planting.</p>
 <p>The plot below makes the reference-date logic visible. The dashed
 line is planting. Segments to the left are pre-planting windows;
 segments to the right are post-planting windows.</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">plot_window_pane</span>(</span>
-<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  planting_windows,</span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="at">max_windows =</span> <span class="cn">Inf</span>,</span>
-<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  <span class="at">color_by =</span> <span class="st">"timing"</span>,</span>
-<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Planting-centered windows can cross both sides of the reference date"</span>,</span>
-<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Negative offsets are before planting; positive offsets are after planting"</span>,</span>
-<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Time relative to planting date (days)"</span></span>
-<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="window-pane-workflow_files/figure-html/unnamed-chunk-10-1.png" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a><span class="fu">plot_window_pane</span>(</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a>  planting_windows,</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>  <span class="at">max_windows =</span> <span class="cn">Inf</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a>  <span class="at">color_by =</span> <span class="st">"timing"</span>,</span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Planting-centered windows can cross both sides of the reference date"</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Negative offsets are before planting; positive offsets are after planting"</span>,</span>
+<span id="cb32-7"><a href="#cb32-7" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Time relative to planting date (days)"</span></span>
+<span id="cb32-8"><a href="#cb32-8" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="window-pane-workflow_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
 <p>Now <code>window_pane()</code> uses <code>planting_windows</code>
 with <code>reference_col = "planting_time"</code>. The weather table and
 summary statistics stay the same; only the biological clock and the
 candidate windows change.</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>planting_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
-<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
-<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
-<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="at">windows =</span> planting_windows,</span>
-<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"planting_time"</span>,</span>
-<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
-<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a>)</span>
-<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a></span>
-<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a>  planting_features <span class="sc">%&gt;%</span></span>
-<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a>    <span class="fu">select</span>(site_id, planting_time, disease_intensity) <span class="sc">%&gt;%</span></span>
-<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a>    <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
-<span id="cb19-16"><a href="#cb19-16" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a>planting_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
+<span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
+<span id="cb33-4"><a href="#cb33-4" tabindex="-1"></a>  <span class="at">windows =</span> planting_windows,</span>
+<span id="cb33-5"><a href="#cb33-5" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"planting_time"</span>,</span>
+<span id="cb33-6"><a href="#cb33-6" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb33-7"><a href="#cb33-7" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb33-8"><a href="#cb33-8" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
+<span id="cb33-9"><a href="#cb33-9" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
+<span id="cb33-10"><a href="#cb33-10" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb33-11"><a href="#cb33-11" tabindex="-1"></a></span>
+<span id="cb33-12"><a href="#cb33-12" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb33-13"><a href="#cb33-13" tabindex="-1"></a>  planting_features <span class="sc">%&gt;%</span></span>
+<span id="cb33-14"><a href="#cb33-14" tabindex="-1"></a>    <span class="fu">select</span>(site_id, planting_time, disease_intensity) <span class="sc">%&gt;%</span></span>
+<span id="cb33-15"><a href="#cb33-15" tabindex="-1"></a>    <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
+<span id="cb33-16"><a href="#cb33-16" tabindex="-1"></a>)</span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="left">site_id</th>
@@ -1018,81 +1676,86 @@ only differences are the window durations and the sliding step. This
 lets the user see how a short sliding step creates a dense feature
 table, while a longer sliding step creates a smaller, more widely spaced
 one.</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>comparison_sparse_windows <span class="ot">&lt;-</span> <span class="fu">make_windows</span>(</span>
-<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  <span class="at">min_offset =</span> <span class="sc">-</span><span class="dv">49</span>,</span>
-<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="at">max_offset =</span> <span class="dv">0</span>,</span>
-<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">7</span>,</span>
-<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>  <span class="at">slide_by =</span> <span class="dv">7</span></span>
-<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>)</span>
-<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a></span>
-<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a>comparison_dense_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
-<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
-<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
-<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a>  <span class="at">windows =</span> fixed_windows,</span>
-<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
-<span id="cb20-13"><a href="#cb20-13" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb20-14"><a href="#cb20-14" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb20-15"><a href="#cb20-15" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
-<span id="cb20-16"><a href="#cb20-16" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb20-17"><a href="#cb20-17" tabindex="-1"></a>)</span>
-<span id="cb20-18"><a href="#cb20-18" tabindex="-1"></a></span>
-<span id="cb20-19"><a href="#cb20-19" tabindex="-1"></a>comparison_coarser_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
-<span id="cb20-20"><a href="#cb20-20" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
-<span id="cb20-21"><a href="#cb20-21" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
-<span id="cb20-22"><a href="#cb20-22" tabindex="-1"></a>  <span class="at">windows =</span> coarser_windows,</span>
-<span id="cb20-23"><a href="#cb20-23" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
-<span id="cb20-24"><a href="#cb20-24" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb20-25"><a href="#cb20-25" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb20-26"><a href="#cb20-26" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
-<span id="cb20-27"><a href="#cb20-27" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb20-28"><a href="#cb20-28" tabindex="-1"></a>)</span>
-<span id="cb20-29"><a href="#cb20-29" tabindex="-1"></a></span>
-<span id="cb20-30"><a href="#cb20-30" tabindex="-1"></a>comparison_variable_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
-<span id="cb20-31"><a href="#cb20-31" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
-<span id="cb20-32"><a href="#cb20-32" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
-<span id="cb20-33"><a href="#cb20-33" tabindex="-1"></a>  <span class="at">windows =</span> variable_windows,</span>
-<span id="cb20-34"><a href="#cb20-34" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
-<span id="cb20-35"><a href="#cb20-35" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb20-36"><a href="#cb20-36" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb20-37"><a href="#cb20-37" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
-<span id="cb20-38"><a href="#cb20-38" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb20-39"><a href="#cb20-39" tabindex="-1"></a>)</span>
-<span id="cb20-40"><a href="#cb20-40" tabindex="-1"></a></span>
-<span id="cb20-41"><a href="#cb20-41" tabindex="-1"></a>comparison_sparse_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
-<span id="cb20-42"><a href="#cb20-42" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
-<span id="cb20-43"><a href="#cb20-43" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
-<span id="cb20-44"><a href="#cb20-44" tabindex="-1"></a>  <span class="at">windows =</span> comparison_sparse_windows,</span>
-<span id="cb20-45"><a href="#cb20-45" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
-<span id="cb20-46"><a href="#cb20-46" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb20-47"><a href="#cb20-47" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
-<span id="cb20-48"><a href="#cb20-48" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
-<span id="cb20-49"><a href="#cb20-49" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
-<span id="cb20-50"><a href="#cb20-50" tabindex="-1"></a>)</span>
-<span id="cb20-51"><a href="#cb20-51" tabindex="-1"></a></span>
-<span id="cb20-52"><a href="#cb20-52" tabindex="-1"></a>feature_table_sizes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-53"><a href="#cb20-53" tabindex="-1"></a>  <span class="at">window_strategy =</span> <span class="fu">c</span>(</span>
-<span id="cb20-54"><a href="#cb20-54" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 1"</span>,</span>
-<span id="cb20-55"><a href="#cb20-55" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 2"</span>,</span>
-<span id="cb20-56"><a href="#cb20-56" tabindex="-1"></a>    <span class="st">"3-, 5-, and 7-day windows, slide_by = 2"</span>,</span>
-<span id="cb20-57"><a href="#cb20-57" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 7"</span></span>
-<span id="cb20-58"><a href="#cb20-58" tabindex="-1"></a>  ),</span>
-<span id="cb20-59"><a href="#cb20-59" tabindex="-1"></a>  <span class="at">relative_range =</span> <span class="fu">rep</span>(<span class="st">"-49 to 0 days"</span>, <span class="dv">4</span>),</span>
-<span id="cb20-60"><a href="#cb20-60" tabindex="-1"></a>  <span class="at">total_length_days =</span> <span class="fu">rep</span>(<span class="dv">49</span>, <span class="dv">4</span>),</span>
-<span id="cb20-61"><a href="#cb20-61" tabindex="-1"></a>  <span class="at">candidate_windows =</span> <span class="fu">c</span>(</span>
-<span id="cb20-62"><a href="#cb20-62" tabindex="-1"></a>    <span class="fu">nrow</span>(fixed_windows),</span>
-<span id="cb20-63"><a href="#cb20-63" tabindex="-1"></a>    <span class="fu">nrow</span>(coarser_windows),</span>
-<span id="cb20-64"><a href="#cb20-64" tabindex="-1"></a>    <span class="fu">nrow</span>(variable_windows),</span>
-<span id="cb20-65"><a href="#cb20-65" tabindex="-1"></a>    <span class="fu">nrow</span>(comparison_sparse_windows)</span>
-<span id="cb20-66"><a href="#cb20-66" tabindex="-1"></a>  ),</span>
-<span id="cb20-67"><a href="#cb20-67" tabindex="-1"></a>  <span class="at">generated_features =</span> <span class="fu">c</span>(</span>
-<span id="cb20-68"><a href="#cb20-68" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"_window_"</span>, <span class="fu">names</span>(comparison_dense_features))),</span>
-<span id="cb20-69"><a href="#cb20-69" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"_window_"</span>, <span class="fu">names</span>(comparison_coarser_features))),</span>
-<span id="cb20-70"><a href="#cb20-70" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"_window_"</span>, <span class="fu">names</span>(comparison_variable_features))),</span>
-<span id="cb20-71"><a href="#cb20-71" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"_window_"</span>, <span class="fu">names</span>(comparison_sparse_features)))</span>
-<span id="cb20-72"><a href="#cb20-72" tabindex="-1"></a>  )</span>
-<span id="cb20-73"><a href="#cb20-73" tabindex="-1"></a>)</span>
-<span id="cb20-74"><a href="#cb20-74" tabindex="-1"></a></span>
-<span id="cb20-75"><a href="#cb20-75" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(feature_table_sizes)</span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a>comparison_sparse_windows <span class="ot">&lt;-</span> <span class="fu">make_windows</span>(</span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a>  <span class="at">min_offset =</span> <span class="sc">-</span><span class="dv">49</span>,</span>
+<span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a>  <span class="at">max_offset =</span> <span class="dv">0</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">7</span>,</span>
+<span id="cb34-5"><a href="#cb34-5" tabindex="-1"></a>  <span class="at">slide_by =</span> <span class="dv">7</span></span>
+<span id="cb34-6"><a href="#cb34-6" tabindex="-1"></a>)</span>
+<span id="cb34-7"><a href="#cb34-7" tabindex="-1"></a></span>
+<span id="cb34-8"><a href="#cb34-8" tabindex="-1"></a>comparison_dense_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb34-9"><a href="#cb34-9" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
+<span id="cb34-10"><a href="#cb34-10" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
+<span id="cb34-11"><a href="#cb34-11" tabindex="-1"></a>  <span class="at">windows =</span> fixed_windows,</span>
+<span id="cb34-12"><a href="#cb34-12" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
+<span id="cb34-13"><a href="#cb34-13" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb34-14"><a href="#cb34-14" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb34-15"><a href="#cb34-15" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
+<span id="cb34-16"><a href="#cb34-16" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
+<span id="cb34-17"><a href="#cb34-17" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb34-18"><a href="#cb34-18" tabindex="-1"></a></span>
+<span id="cb34-19"><a href="#cb34-19" tabindex="-1"></a>comparison_coarser_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb34-20"><a href="#cb34-20" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
+<span id="cb34-21"><a href="#cb34-21" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
+<span id="cb34-22"><a href="#cb34-22" tabindex="-1"></a>  <span class="at">windows =</span> coarser_windows,</span>
+<span id="cb34-23"><a href="#cb34-23" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
+<span id="cb34-24"><a href="#cb34-24" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb34-25"><a href="#cb34-25" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb34-26"><a href="#cb34-26" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
+<span id="cb34-27"><a href="#cb34-27" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
+<span id="cb34-28"><a href="#cb34-28" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb34-29"><a href="#cb34-29" tabindex="-1"></a></span>
+<span id="cb34-30"><a href="#cb34-30" tabindex="-1"></a>comparison_variable_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb34-31"><a href="#cb34-31" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
+<span id="cb34-32"><a href="#cb34-32" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
+<span id="cb34-33"><a href="#cb34-33" tabindex="-1"></a>  <span class="at">windows =</span> variable_windows,</span>
+<span id="cb34-34"><a href="#cb34-34" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
+<span id="cb34-35"><a href="#cb34-35" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb34-36"><a href="#cb34-36" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb34-37"><a href="#cb34-37" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
+<span id="cb34-38"><a href="#cb34-38" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
+<span id="cb34-39"><a href="#cb34-39" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb34-40"><a href="#cb34-40" tabindex="-1"></a></span>
+<span id="cb34-41"><a href="#cb34-41" tabindex="-1"></a>comparison_sparse_features <span class="ot">&lt;-</span> <span class="fu">window_pane</span>(</span>
+<span id="cb34-42"><a href="#cb34-42" tabindex="-1"></a>  <span class="at">weather =</span> weather,</span>
+<span id="cb34-43"><a href="#cb34-43" tabindex="-1"></a>  <span class="at">assessments =</span> assessments,</span>
+<span id="cb34-44"><a href="#cb34-44" tabindex="-1"></a>  <span class="at">windows =</span> comparison_sparse_windows,</span>
+<span id="cb34-45"><a href="#cb34-45" tabindex="-1"></a>  <span class="at">reference_col =</span> <span class="st">"assessment_time"</span>,</span>
+<span id="cb34-46"><a href="#cb34-46" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
+<span id="cb34-47"><a href="#cb34-47" tabindex="-1"></a>  <span class="at">response_col =</span> <span class="st">"disease_intensity"</span>,</span>
+<span id="cb34-48"><a href="#cb34-48" tabindex="-1"></a>  <span class="at">weather_cols =</span> daily_weather_cols,</span>
+<span id="cb34-49"><a href="#cb34-49" tabindex="-1"></a>  <span class="at">statistics =</span> summary_statistics</span>
+<span id="cb34-50"><a href="#cb34-50" tabindex="-1"></a>)<span class="sc">$</span>features</span>
+<span id="cb34-51"><a href="#cb34-51" tabindex="-1"></a></span>
+<span id="cb34-52"><a href="#cb34-52" tabindex="-1"></a>count_predictors <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
+<span id="cb34-53"><a href="#cb34-53" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">names</span>(data)</span>
+<span id="cb34-54"><a href="#cb34-54" tabindex="-1"></a>  <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"_window_"</span>, cols))</span>
+<span id="cb34-55"><a href="#cb34-55" tabindex="-1"></a>}</span>
+<span id="cb34-56"><a href="#cb34-56" tabindex="-1"></a></span>
+<span id="cb34-57"><a href="#cb34-57" tabindex="-1"></a>feature_table_sizes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb34-58"><a href="#cb34-58" tabindex="-1"></a>  <span class="at">window_strategy =</span> <span class="fu">c</span>(</span>
+<span id="cb34-59"><a href="#cb34-59" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 1"</span>,</span>
+<span id="cb34-60"><a href="#cb34-60" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 2"</span>,</span>
+<span id="cb34-61"><a href="#cb34-61" tabindex="-1"></a>    <span class="st">"3-, 5-, and 7-day windows, slide_by = 2"</span>,</span>
+<span id="cb34-62"><a href="#cb34-62" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 7"</span></span>
+<span id="cb34-63"><a href="#cb34-63" tabindex="-1"></a>  ),</span>
+<span id="cb34-64"><a href="#cb34-64" tabindex="-1"></a>  <span class="at">relative_range =</span> <span class="fu">rep</span>(<span class="st">"-49 to 0 days"</span>, <span class="dv">4</span>),</span>
+<span id="cb34-65"><a href="#cb34-65" tabindex="-1"></a>  <span class="at">total_length_days =</span> <span class="fu">rep</span>(<span class="dv">49</span>, <span class="dv">4</span>),</span>
+<span id="cb34-66"><a href="#cb34-66" tabindex="-1"></a>  <span class="at">candidate_windows =</span> <span class="fu">c</span>(</span>
+<span id="cb34-67"><a href="#cb34-67" tabindex="-1"></a>    <span class="fu">nrow</span>(fixed_windows),</span>
+<span id="cb34-68"><a href="#cb34-68" tabindex="-1"></a>    <span class="fu">nrow</span>(coarser_windows),</span>
+<span id="cb34-69"><a href="#cb34-69" tabindex="-1"></a>    <span class="fu">nrow</span>(variable_windows),</span>
+<span id="cb34-70"><a href="#cb34-70" tabindex="-1"></a>    <span class="fu">nrow</span>(comparison_sparse_windows)</span>
+<span id="cb34-71"><a href="#cb34-71" tabindex="-1"></a>  ),</span>
+<span id="cb34-72"><a href="#cb34-72" tabindex="-1"></a>  <span class="at">generated_features =</span> <span class="fu">c</span>(</span>
+<span id="cb34-73"><a href="#cb34-73" tabindex="-1"></a>    <span class="fu">count_predictors</span>(comparison_dense_features),</span>
+<span id="cb34-74"><a href="#cb34-74" tabindex="-1"></a>    <span class="fu">count_predictors</span>(comparison_coarser_features),</span>
+<span id="cb34-75"><a href="#cb34-75" tabindex="-1"></a>    <span class="fu">count_predictors</span>(comparison_variable_features),</span>
+<span id="cb34-76"><a href="#cb34-76" tabindex="-1"></a>    <span class="fu">count_predictors</span>(comparison_sparse_features)</span>
+<span id="cb34-77"><a href="#cb34-77" tabindex="-1"></a>  )</span>
+<span id="cb34-78"><a href="#cb34-78" tabindex="-1"></a>)</span>
+<span id="cb34-79"><a href="#cb34-79" tabindex="-1"></a></span>
+<span id="cb34-80"><a href="#cb34-80" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(feature_table_sizes)</span></code></pre></div>
 <table style="width:100%;" class="table">
 <colgroup>
 <col width="36%">
@@ -1114,28 +1777,28 @@ one.</p>
 <td align="left">-49 to 0 days</td>
 <td align="right">49</td>
 <td align="right">43</td>
-<td align="right">430</td>
+<td align="right">387</td>
 </tr>
 <tr class="even">
 <td align="left">7-day windows, slide_by = 2</td>
 <td align="left">-49 to 0 days</td>
 <td align="right">49</td>
 <td align="right">22</td>
-<td align="right">220</td>
+<td align="right">198</td>
 </tr>
 <tr class="odd">
 <td align="left">3-, 5-, and 7-day windows, slide_by = 2</td>
 <td align="left">-49 to 0 days</td>
 <td align="right">49</td>
 <td align="right">69</td>
-<td align="right">690</td>
+<td align="right">621</td>
 </tr>
 <tr class="even">
 <td align="left">7-day windows, slide_by = 7</td>
 <td align="left">-49 to 0 days</td>
 <td align="right">49</td>
 <td align="right">7</td>
-<td align="right">70</td>
+<td align="right">63</td>
 </tr>
 </tbody>
 </table>
@@ -1145,27 +1808,27 @@ variable-width windows search a larger feature space. A longer sliding
 step keeps the same total relative-time range but creates fewer
 candidate predictors, which can be useful when the goal is a smaller,
 more interpretable modeling table.</p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>feature_table_sizes <span class="ot">&lt;-</span> feature_table_sizes <span class="sc">%&gt;%</span></span>
-<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">window_strategy =</span> <span class="fu">factor</span>(window_strategy, <span class="at">levels =</span> window_strategy))</span>
-<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="fu">ggplot</span>(feature_table_sizes, <span class="fu">aes</span>(generated_features, window_strategy, <span class="at">fill =</span> window_strategy)) <span class="sc">+</span></span>
-<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
-<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> generated_features), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.25</span>, <span class="at">size =</span> <span class="fl">3.8</span>) <span class="sc">+</span></span>
-<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 1"</span> <span class="ot">=</span> <span class="st">"#3f7d58"</span>,</span>
-<span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 2"</span> <span class="ot">=</span> <span class="st">"#6ea87d"</span>,</span>
-<span id="cb21-10"><a href="#cb21-10" tabindex="-1"></a>    <span class="st">"3-, 5-, and 7-day windows, slide_by = 2"</span> <span class="ot">=</span> <span class="st">"#c47f2c"</span>,</span>
-<span id="cb21-11"><a href="#cb21-11" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 7"</span> <span class="ot">=</span> <span class="st">"#7f5539"</span></span>
-<span id="cb21-12"><a href="#cb21-12" tabindex="-1"></a>  )) <span class="sc">+</span></span>
-<span id="cb21-13"><a href="#cb21-13" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.12</span>))) <span class="sc">+</span></span>
-<span id="cb21-14"><a href="#cb21-14" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb21-15"><a href="#cb21-15" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Feature-table size by window strategy"</span>,</span>
-<span id="cb21-16"><a href="#cb21-16" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Same 49-day range; different duration and slide_by"</span>,</span>
-<span id="cb21-17"><a href="#cb21-17" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Generated feature columns"</span>,</span>
-<span id="cb21-18"><a href="#cb21-18" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
-<span id="cb21-19"><a href="#cb21-19" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb21-20"><a href="#cb21-20" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>()</span></code></pre></div>
-<p><img src="window-pane-workflow_files/figure-html/feature-table-size-plot-1.png" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="768"></p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a>feature_table_sizes <span class="ot">&lt;-</span> feature_table_sizes <span class="sc">%&gt;%</span></span>
+<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">window_strategy =</span> <span class="fu">factor</span>(window_strategy, <span class="at">levels =</span> window_strategy))</span>
+<span id="cb35-3"><a href="#cb35-3" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" tabindex="-1"></a><span class="fu">ggplot</span>(feature_table_sizes, <span class="fu">aes</span>(generated_features, window_strategy, <span class="at">fill =</span> window_strategy)) <span class="sc">+</span></span>
+<span id="cb35-5"><a href="#cb35-5" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb35-6"><a href="#cb35-6" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> generated_features), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.25</span>, <span class="at">size =</span> <span class="fl">3.8</span>) <span class="sc">+</span></span>
+<span id="cb35-7"><a href="#cb35-7" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb35-8"><a href="#cb35-8" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 1"</span> <span class="ot">=</span> <span class="st">"#3f7d58"</span>,</span>
+<span id="cb35-9"><a href="#cb35-9" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 2"</span> <span class="ot">=</span> <span class="st">"#6ea87d"</span>,</span>
+<span id="cb35-10"><a href="#cb35-10" tabindex="-1"></a>    <span class="st">"3-, 5-, and 7-day windows, slide_by = 2"</span> <span class="ot">=</span> <span class="st">"#c47f2c"</span>,</span>
+<span id="cb35-11"><a href="#cb35-11" tabindex="-1"></a>    <span class="st">"7-day windows, slide_by = 7"</span> <span class="ot">=</span> <span class="st">"#7f5539"</span></span>
+<span id="cb35-12"><a href="#cb35-12" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb35-13"><a href="#cb35-13" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.12</span>))) <span class="sc">+</span></span>
+<span id="cb35-14"><a href="#cb35-14" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb35-15"><a href="#cb35-15" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Feature-table size by window strategy"</span>,</span>
+<span id="cb35-16"><a href="#cb35-16" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Same 49-day range; different duration and slide_by"</span>,</span>
+<span id="cb35-17"><a href="#cb35-17" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Generated feature columns"</span>,</span>
+<span id="cb35-18"><a href="#cb35-18" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb35-19"><a href="#cb35-19" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb35-20"><a href="#cb35-20" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>()</span></code></pre></div>
+<p><img src="window-pane-workflow_files/figure-html/feature-table-size-plot-1.png" class="r-plt" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="768"></p>
 </div>
 <div class="section level3">
 <h3 id="step-8-inspect-one-metric-family">Step 8: Inspect one metric family<a class="anchor" aria-label="anchor" href="#step-8-inspect-one-metric-family"></a>
@@ -1175,11 +1838,11 @@ modeling. Here we focus on temperature means from the fixed-width,
 assessment-referenced table. The object <code>temp_cols</code> contains
 only feature names that start with
 <code>daily_mean_temp_mean_</code>.</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>features <span class="ot">&lt;-</span> assessment_features</span>
-<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>temp_cols <span class="ot">&lt;-</span> features <span class="sc">%&gt;%</span></span>
-<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">"daily_mean_temp_mean_"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  <span class="fu">names</span>()</span>
-<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">feature =</span> <span class="fu">head</span>(temp_cols)))</span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>features <span class="ot">&lt;-</span> assessment_features</span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>temp_cols <span class="ot">&lt;-</span> features <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">"daily_mean_temp_mean_"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>  <span class="fu">names</span>()</span>
+<span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">feature =</span> <span class="fu">head</span>(temp_cols)))</span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="left">feature</th>
@@ -1210,37 +1873,37 @@ to long format using <code>tidyr::pivot_longer()</code>. Each line is a
 site, and each point is a candidate temperature window. This helps
 reveal whether sites differ consistently across windows or only in
 specific timing periods.</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>plot_ids <span class="ot">&lt;-</span> features <span class="sc">%&gt;%</span></span>
-<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="fu">min</span>(<span class="dv">4</span>, <span class="fu">nrow</span>(features))) <span class="sc">%&gt;%</span></span>
-<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>  <span class="fu">pull</span>(site_id)</span>
-<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>plot_cols <span class="ot">&lt;-</span> temp_cols[<span class="dv">1</span><span class="sc">:</span><span class="fu">min</span>(<span class="dv">8</span>, <span class="fu">length</span>(temp_cols))]</span>
-<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a>temp_long <span class="ot">&lt;-</span> features <span class="sc">%&gt;%</span></span>
-<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a>  <span class="fu">filter</span>(site_id <span class="sc">%in%</span> plot_ids) <span class="sc">%&gt;%</span></span>
-<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a>  <span class="fu">select</span>(site_id, <span class="fu">all_of</span>(plot_cols)) <span class="sc">%&gt;%</span></span>
-<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a>    <span class="at">cols =</span> <span class="sc">-</span>site_id,</span>
-<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"feature"</span>,</span>
-<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"value"</span></span>
-<span id="cb23-12"><a href="#cb23-12" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb23-13"><a href="#cb23-13" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">feature_index =</span> <span class="fu">match</span>(feature, plot_cols))</span>
-<span id="cb23-14"><a href="#cb23-14" tabindex="-1"></a></span>
-<span id="cb23-15"><a href="#cb23-15" tabindex="-1"></a><span class="fu">ggplot</span>(temp_long, <span class="fu">aes</span>(feature_index, value, <span class="at">color =</span> site_id, <span class="at">group =</span> site_id)) <span class="sc">+</span></span>
-<span id="cb23-16"><a href="#cb23-16" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb23-17"><a href="#cb23-17" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.8</span>) <span class="sc">+</span></span>
-<span id="cb23-18"><a href="#cb23-18" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2b6c4f"</span>, <span class="st">"#8aa05a"</span>, <span class="st">"#c47f2c"</span>, <span class="st">"#7f5539"</span>)) <span class="sc">+</span></span>
-<span id="cb23-19"><a href="#cb23-19" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb23-20"><a href="#cb23-20" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">seq_along</span>(plot_cols),</span>
-<span id="cb23-21"><a href="#cb23-21" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">sub</span>(<span class="st">"daily_mean_temp_mean_"</span>, <span class="st">""</span>, plot_cols)</span>
-<span id="cb23-22"><a href="#cb23-22" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb23-23"><a href="#cb23-23" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb23-24"><a href="#cb23-24" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Temperature summaries across candidate windows"</span>,</span>
-<span id="cb23-25"><a href="#cb23-25" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Relative-time window"</span>,</span>
-<span id="cb23-26"><a href="#cb23-26" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Feature value"</span>,</span>
-<span id="cb23-27"><a href="#cb23-27" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Site"</span></span>
-<span id="cb23-28"><a href="#cb23-28" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb23-29"><a href="#cb23-29" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>() <span class="sc">+</span></span>
-<span id="cb23-30"><a href="#cb23-30" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div>
-<p><img src="window-pane-workflow_files/figure-html/unnamed-chunk-14-1.png" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a>plot_ids <span class="ot">&lt;-</span> features <span class="sc">%&gt;%</span></span>
+<span id="cb37-2"><a href="#cb37-2" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="fu">min</span>(<span class="dv">4</span>, <span class="fu">nrow</span>(features))) <span class="sc">%&gt;%</span></span>
+<span id="cb37-3"><a href="#cb37-3" tabindex="-1"></a>  <span class="fu">pull</span>(site_id)</span>
+<span id="cb37-4"><a href="#cb37-4" tabindex="-1"></a>plot_cols <span class="ot">&lt;-</span> temp_cols[<span class="dv">1</span><span class="sc">:</span><span class="fu">min</span>(<span class="dv">8</span>, <span class="fu">length</span>(temp_cols))]</span>
+<span id="cb37-5"><a href="#cb37-5" tabindex="-1"></a>temp_long <span class="ot">&lt;-</span> features <span class="sc">%&gt;%</span></span>
+<span id="cb37-6"><a href="#cb37-6" tabindex="-1"></a>  <span class="fu">filter</span>(site_id <span class="sc">%in%</span> plot_ids) <span class="sc">%&gt;%</span></span>
+<span id="cb37-7"><a href="#cb37-7" tabindex="-1"></a>  <span class="fu">select</span>(site_id, <span class="fu">all_of</span>(plot_cols)) <span class="sc">%&gt;%</span></span>
+<span id="cb37-8"><a href="#cb37-8" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb37-9"><a href="#cb37-9" tabindex="-1"></a>    <span class="at">cols =</span> <span class="sc">-</span>site_id,</span>
+<span id="cb37-10"><a href="#cb37-10" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"feature"</span>,</span>
+<span id="cb37-11"><a href="#cb37-11" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"value"</span></span>
+<span id="cb37-12"><a href="#cb37-12" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb37-13"><a href="#cb37-13" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">feature_index =</span> <span class="fu">match</span>(feature, plot_cols))</span>
+<span id="cb37-14"><a href="#cb37-14" tabindex="-1"></a></span>
+<span id="cb37-15"><a href="#cb37-15" tabindex="-1"></a><span class="fu">ggplot</span>(temp_long, <span class="fu">aes</span>(feature_index, value, <span class="at">color =</span> site_id, <span class="at">group =</span> site_id)) <span class="sc">+</span></span>
+<span id="cb37-16"><a href="#cb37-16" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb37-17"><a href="#cb37-17" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.8</span>) <span class="sc">+</span></span>
+<span id="cb37-18"><a href="#cb37-18" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2b6c4f"</span>, <span class="st">"#8aa05a"</span>, <span class="st">"#c47f2c"</span>, <span class="st">"#7f5539"</span>)) <span class="sc">+</span></span>
+<span id="cb37-19"><a href="#cb37-19" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb37-20"><a href="#cb37-20" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">seq_along</span>(plot_cols),</span>
+<span id="cb37-21"><a href="#cb37-21" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">sub</span>(<span class="st">"daily_mean_temp_mean_"</span>, <span class="st">""</span>, plot_cols)</span>
+<span id="cb37-22"><a href="#cb37-22" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb37-23"><a href="#cb37-23" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb37-24"><a href="#cb37-24" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Temperature summaries across candidate windows"</span>,</span>
+<span id="cb37-25"><a href="#cb37-25" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Relative-time window"</span>,</span>
+<span id="cb37-26"><a href="#cb37-26" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Feature value"</span>,</span>
+<span id="cb37-27"><a href="#cb37-27" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Site"</span></span>
+<span id="cb37-28"><a href="#cb37-28" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb37-29"><a href="#cb37-29" tabindex="-1"></a>  cowplot<span class="sc">::</span><span class="fu">theme_half_open</span>() <span class="sc">+</span></span>
+<span id="cb37-30"><a href="#cb37-30" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div>
+<p><img src="window-pane-workflow_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="ggplot2 chart showing reference dates, candidate windows, or generated weather features." width="672"></p>
 <p>The metric family often matters as much as the window timing:</p>
 <ul>
 <li>temperature may relate to infection efficiency</li>
@@ -1273,7 +1936,7 @@ predictors before modeling.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
     </footer>
