@@ -7,6 +7,13 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+The examples use the feature and coverage tables returned in 0.2.1.
+The 0.1.0 vignette shows the corresponding extraction workflow without
+those coverage diagnostics.
+With 0.1.0 installed, run `vignette("functional-data-analysis", package = "windcut")`
+for the matching tutorial.
+
 Run this setup first. It loads `windcut`, the small tidyverse pieces used for
 displaying tables, and `cowplot` for the plot theme. It also keeps chunk
 messages out of the rendered tutorial.

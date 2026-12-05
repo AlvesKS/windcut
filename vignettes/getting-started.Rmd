@@ -7,6 +7,13 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+It uses `aggregate_to_daily()` and reads the feature table from
+`window_pane(...)$features`. In 0.1.0, use `aggregate_weather_daily()`;
+`window_pane()` returns the feature table directly.
+With 0.1.0 installed, run `vignette("getting-started", package = "windcut")`
+for the matching tutorial.
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
@@ -122,11 +129,11 @@ weather columns, and the statistics used to create daily variables.
 ```{r}
 hourly_weather <- window_pane_demo_data$weather_hourly
 
-daily_from_hourly <- aggregate_weather_daily(
+daily_from_hourly <- aggregate_to_daily(
   weather = hourly_weather,
   id_col = "site_id",
   time_col = "time",
-  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  value_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(
     temp = c("mean", "min", "max"),
     rh = "mean",

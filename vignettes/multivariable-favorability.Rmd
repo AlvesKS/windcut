@@ -7,6 +7,12 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+The examples read `window_pane(...)$features`. In 0.1.0,
+`window_pane()` returns the feature table directly.
+With 0.1.0 installed, run `vignette("multivariable-favorability", package = "windcut")`
+for the matching tutorial.
+
 Many plant disease processes depend on combinations of weather variables.
 Temperature alone may not be enough, and humidity alone may not be enough, but
 warm and humid periods together can represent biologically favorable exposure.

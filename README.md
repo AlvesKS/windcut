@@ -1,10 +1,30 @@
 # windcut
 
 `windcut` is an R package for plant disease epidemiologists who need to turn
-raw weather time series into model-ready predictors. The first version focuses
-on relative-time weather windows: generate candidate windows before, after, or
-around a biological reference date, summarise the weather inside each window,
-and return a wide feature table ready for modeling.
+raw weather time series into model-ready predictors. Define windows before,
+after, or around a biological reference date, then summarise the weather
+within each window for downstream modeling.
+
+## Installation and tutorials
+
+**CRAN release (0.1.0).** Install the package from CRAN and open its bundled
+tutorials. They use the API available in the installed version.
+
+```r
+install.packages("windcut")
+browseVignettes(package = "windcut")
+```
+
+**Development version (0.2.1).** The website tutorials and the examples below
+use 0.2.1. To install the exact build used in the manuscript, follow the
+[reproduction instructions](https://github.com/AlvesKS/windcut-manuscript#run-it-yourself).
+Run `packageVersion("windcut")` to check your installed version.
+
+| Workflow | CRAN 0.1.0 | Development 0.2.1 |
+|---|---|---|
+| Daily aggregation | `aggregate_weather_daily(weather_cols = ...)` | `aggregate_to_daily(value_cols = ...)` |
+| Define windows | `make_windows()` for a regular grid | `make_windows()` or `define_windows()` for explicit intervals |
+| Read window-pane results | `window_pane()` returns the feature table | Read `result$features` and `result$coverage` |
 
 The package website can be built locally with:
 
@@ -36,15 +56,7 @@ labels, `m` means before the reference date, `z` means the reference date, and
 6. Reduce redundant predictors with `screen_feature_correlations()`.
 7. Build FDA-based summaries with interval-driven feature extraction.
 
-## Installation
-
-Install the development version from GitHub:
-
-```r
-pak::pak("AlvesKS/windcut")
-```
-
-## Example
+## Example (0.2.1)
 
 `window_pane()` returns two tables. Use `result$features` for modeling and
 `result$coverage` to inspect missing percentages and observation counts.

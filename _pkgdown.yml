@@ -22,7 +22,7 @@ reference:
   - title: Core window workflow
     contents:
       - validate_weather_data
-      - aggregate_weather_daily
+      - aggregate_to_daily
       - make_windows
       - define_windows
       - plot_window_pane
@@ -31,6 +31,9 @@ reference:
       - window_pane
       - screen_window_features
       - screen_feature_correlations
+  - title: Legacy interface
+    contents:
+      - aggregate_weather_daily
   - title: Summary functions
     contents:
       - threshold_summary_functions

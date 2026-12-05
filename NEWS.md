@@ -1,3 +1,10 @@
+# windcut 0.2.1
+
+- Use `aggregate_to_daily()` with `value_cols` to summarise sub-daily
+  measurements. The aggregation and output are unchanged.
+  `aggregate_weather_daily()` remains available for existing scripts with
+  its original arguments, including `weather_cols`.
+
 # windcut 0.2.0
 
 - Added `define_windows()` for custom relative-time windows, including

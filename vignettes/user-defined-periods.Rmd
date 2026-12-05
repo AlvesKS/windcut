@@ -7,6 +7,12 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+The examples require `define_windows()`, which is not available in 0.1.0.
+Use `make_windows()` to build a regular grid in 0.1.0.
+For the examples shipped with 0.1.0, run `browseVignettes(package = "windcut")`
+with that version installed.
+
 Use `define_windows()` when you already know which periods you want to
 summarise. You supply one pair of offsets per period. The same offsets are
 applied to each assessment date, and periods can share days.

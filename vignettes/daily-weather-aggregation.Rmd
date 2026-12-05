@@ -7,6 +7,13 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+It uses `aggregate_to_daily(value_cols = ...)`. In 0.1.0, use
+`aggregate_weather_daily(weather_cols = ...)` with the same explicit
+`statistics` specification.
+With 0.1.0 installed, run `vignette("daily-weather-aggregation", package = "windcut")`
+for the matching tutorial.
+
 Run this setup first. It loads the package, `dplyr`, `ggplot2`, `tidyr`, and
 `cowplot`.
 
@@ -38,8 +45,8 @@ temperature can be represented by daily mean, minimum, or maximum; rainfall by
 daily total; and leaf wetness by daily wet hours or daily proportion.
 
 The important point is that the aggregation is an analysis decision. Supply
-both `weather_cols` and `statistics` explicitly: column names do not select
-variables or imply which summaries to compute. Use `aggregate_weather_daily()`
+both `value_cols` and `statistics` explicitly: column names do not select
+variables or imply which summaries to compute. Use `aggregate_to_daily()`
 when your source data are hourly or sub-daily and you want to define the daily
 values before creating candidate windows.
 
@@ -74,10 +81,10 @@ The output names combine the prefix, statistic, and selected variable,
 such as `daily_mean_temp` and `daily_sum_rain`.
 
 ```{r}
-daily_weather <- aggregate_weather_daily(
+daily_weather <- aggregate_to_daily(
   weather = hourly_weather,
   id_col = "site_id",
-  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  value_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(
     temp = "mean",
     rh = "mean",
@@ -106,19 +113,19 @@ daily_weather %>%
 
 Many datasets have a timestamp column such as `time`, `datetime`, or
 `timestamp`. If the data do not already have a date column,
-`aggregate_weather_daily()` derives the day from `time_col` and writes it to
+`aggregate_to_daily()` derives the day from `time_col` and writes it to
 `date_col`.
 
 ```{r}
 timestamp_weather <- hourly_weather %>%
   rename(timestamp = time)
 
-daily_from_timestamp <- aggregate_weather_daily(
+daily_from_timestamp <- aggregate_to_daily(
   weather = timestamp_weather,
   id_col = "site_id",
   time_col = "timestamp",
   date_col = "weather_date",
-  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  value_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(
     temp = "mean",
     rh = "mean",
@@ -143,12 +150,12 @@ column for grouping and still create a daily timestamp column if
 weather_with_day <- hourly_weather %>%
   mutate(weather_day = as.Date(time))
 
-daily_from_existing_day <- aggregate_weather_daily(
+daily_from_existing_day <- aggregate_to_daily(
   weather = weather_with_day,
   id_col = "site_id",
   time_col = "time",
   date_col = "weather_day",
-  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  value_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(
     temp = "mean",
     rh = "mean",
@@ -174,12 +181,12 @@ already_dated <- hourly_weather %>%
   mutate(weather_day = as.Date(time)) %>%
   select(site_id, weather_day, temp, rain)
 
-daily_from_date_only <- aggregate_weather_daily(
+daily_from_date_only <- aggregate_to_daily(
   weather = already_dated,
   id_col = "site_id",
   time_col = NULL,
   date_col = "weather_day",
-  weather_cols = c("temp", "rain"),
+  value_cols = c("temp", "rain"),
   statistics = list(temp = "mean", rain = "sum"),
   keep_time = FALSE
 )
@@ -197,10 +204,10 @@ character vector applies the same statistics to every selected weather
 variable. This is compact when the same summaries make sense for all variables.
 
 ```{r}
-daily_many_stats <- aggregate_weather_daily(
+daily_many_stats <- aggregate_to_daily(
   weather = hourly_weather,
   id_col = "site_id",
-  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  value_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = c("mean", "min", "max")
 )
 
@@ -213,16 +220,16 @@ daily_many_stats %>%
 
 A named list is useful when each weather variable needs its own daily
 definition. Its variable entries must match exactly the selected names in
-`weather_cols` (or their aliases), apart from the optional `.conditions` entry.
+`value_cols` (or their aliases), apart from the optional `.conditions` entry.
 It does not select additional columns. In this example, temperature gets mean,
 minimum, and maximum; relative humidity gets mean and median; rainfall gets
 total and maximum hourly rainfall; and leaf wetness gets sampled wet hours.
 
 ```{r}
-daily_selected_stats <- aggregate_weather_daily(
+daily_selected_stats <- aggregate_to_daily(
   weather = hourly_weather,
   id_col = "site_id",
-  weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+  value_cols = c("temp", "rh", "rain", "leaf_wetness"),
   statistics = list(
     temp = c("mean", "min", "max"),
     rh = c("mean", "median"),
@@ -251,10 +258,10 @@ how many hours per day were favorable. The example below counts warm and humid
 hours using `.conditions`.
 
 ```{r}
-daily_condition_stats <- aggregate_weather_daily(
+daily_condition_stats <- aggregate_to_daily(
   weather = hourly_weather,
   id_col = "site_id",
-  weather_cols = c("temp", "rh"),
+  value_cols = c("temp", "rh"),
   statistics = list(
     temp = "mean",
     rh = "mean",
@@ -273,13 +280,13 @@ daily_condition_stats %>%
 
 For conditions alone, select no individual weather columns. Condition
 expressions still use the original columns in the full daily group, not any
-aliases from `weather_cols`.
+aliases from `value_cols`.
 
 ```{r}
-daily_conditions_only <- aggregate_weather_daily(
+daily_conditions_only <- aggregate_to_daily(
   weather = hourly_weather,
   id_col = "site_id",
-  weather_cols = character(),
+  value_cols = character(),
   statistics = list(
     .conditions = list(
       favorable_hours = count_when(temp >= 18 & temp <= 26 & rh >= 90)
@@ -313,7 +320,7 @@ daily_condition_stats %>%
 ## Use non-standard weather-column names
 
 Field datasets often use names such as `temp2m`, `prectot`, or `sradiation`.
-Use `weather_cols` to tell `windcut` which columns should be aggregated. The
+Use `value_cols` to tell `windcut` which columns should be aggregated. The
 simplest approach is to pass the real column names and use those same names in
 `statistics`. There is no special meaning attached to names such as `temp2m`
 or `prectot`: only the specified statistics are computed.
@@ -327,10 +334,10 @@ custom_hourly <- hourly_weather %>%
   ) %>%
   mutate(sradiation = pmax(0, 600 * sin(as.numeric(format(time, "%H")) / 24 * pi)))
 
-custom_daily <- aggregate_weather_daily(
+custom_daily <- aggregate_to_daily(
   weather = custom_hourly,
   id_col = "site_id",
-  weather_cols = c("temp2m", "relhum", "prectot", "sradiation"),
+  value_cols = c("temp2m", "relhum", "prectot", "sradiation"),
   statistics = list(
     temp2m = c("mean", "max"),
     relhum = "mean",
@@ -345,17 +352,17 @@ custom_daily %>%
   knitr::kable()
 ```
 
-If shorter output names are useful later, use a named `weather_cols` vector.
+If shorter output names are useful later, use a named `value_cols` vector.
 The names on the left become the names used in `statistics` and in the output
 columns; the values on the right are the columns in the original dataset. For
 example, `air_temp = "temp2m"` with `air_temp = c("mean", "max")` produces
 `daily_mean_air_temp` and `daily_max_air_temp` without renaming the input.
 
 ```{r}
-custom_daily_short_names <- aggregate_weather_daily(
+custom_daily_short_names <- aggregate_to_daily(
   weather = custom_hourly,
   id_col = "site_id",
-  weather_cols = c(
+  value_cols = c(
     air_temp = "temp2m",
     humidity = "relhum",
     rain = "prectot",

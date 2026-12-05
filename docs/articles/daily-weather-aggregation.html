@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,6 +87,13 @@
 
     
     
+<p><strong>Version:</strong> This tutorial uses windcut 0.2.1. It uses
+<code>aggregate_to_daily(value_cols = ...)</code>. In 0.1.0, use
+<code>aggregate_weather_daily(weather_cols = ...)</code> with the same
+explicit <code>statistics</code> specification. With 0.1.0 installed,
+run
+<code>vignette("daily-weather-aggregation", package = "windcut")</code>
+for the matching tutorial.</p>
 <p>Run this setup first. It loads the package, <code>dplyr</code>,
 <code>ggplot2</code>, <code>tidyr</code>, and <code>cowplot</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(windcut)</span>
@@ -103,11 +110,11 @@ explain: temperature can be represented by daily mean, minimum, or
 maximum; rainfall by daily total; and leaf wetness by daily wet hours or
 daily proportion.</p>
 <p>The important point is that the aggregation is an analysis decision.
-Supply both <code>weather_cols</code> and <code>statistics</code>
+Supply both <code>value_cols</code> and <code>statistics</code>
 explicitly: column names do not select variables or imply which
-summaries to compute. Use <code>aggregate_weather_daily()</code> when
-your source data are hourly or sub-daily and you want to define the
-daily values before creating candidate windows.</p>
+summaries to compute. Use <code>aggregate_to_daily()</code> when your
+source data are hourly or sub-daily and you want to define the daily
+values before creating candidate windows.</p>
 <div class="section level3">
 <h3 id="start-from-hourly-weather">Start from hourly weather<a class="anchor" aria-label="anchor" href="#start-from-hourly-weather"></a>
 </h3>
@@ -214,10 +221,10 @@ interpreting a sum as a total or duration.</p>
 <p>The output names combine the prefix, statistic, and selected
 variable, such as <code>daily_mean_temp</code> and
 <code>daily_sum_rain</code>.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>daily_weather <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>daily_weather <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">weather =</span> hourly_weather,</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>    <span class="at">temp =</span> <span class="st">"mean"</span>,</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>    <span class="at">rh =</span> <span class="st">"mean"</span>,</span>
@@ -385,18 +392,18 @@ is placed at midnight so the daily table can be used directly with
 </h3>
 <p>Many datasets have a timestamp column such as <code>time</code>,
 <code>datetime</code>, or <code>timestamp</code>. If the data do not
-already have a date column, <code>aggregate_weather_daily()</code>
-derives the day from <code>time_col</code> and writes it to
+already have a date column, <code>aggregate_to_daily()</code> derives
+the day from <code>time_col</code> and writes it to
 <code>date_col</code>.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>timestamp_weather <span class="ot">&lt;-</span> hourly_weather <span class="sc">%&gt;%</span></span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">timestamp =</span> time)</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>daily_from_timestamp <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>daily_from_timestamp <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">weather =</span> timestamp_weather,</span>
 <span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="at">time_col =</span> <span class="st">"timestamp"</span>,</span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">date_col =</span> <span class="st">"weather_date"</span>,</span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>    <span class="at">temp =</span> <span class="st">"mean"</span>,</span>
 <span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>    <span class="at">rh =</span> <span class="st">"mean"</span>,</span>
@@ -485,12 +492,12 @@ a daily timestamp column if <code>keep_time = TRUE</code>.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>weather_with_day <span class="ot">&lt;-</span> hourly_weather <span class="sc">%&gt;%</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">weather_day =</span> <span class="fu">as.Date</span>(time))</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>daily_from_existing_day <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>daily_from_existing_day <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">weather =</span> weather_with_day,</span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="at">time_col =</span> <span class="st">"time"</span>,</span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="at">date_col =</span> <span class="st">"weather_day"</span>,</span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>    <span class="at">temp =</span> <span class="st">"mean"</span>,</span>
 <span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>    <span class="at">rh =</span> <span class="st">"mean"</span>,</span>
@@ -581,12 +588,12 @@ column.</p>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">weather_day =</span> <span class="fu">as.Date</span>(time)) <span class="sc">%&gt;%</span></span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="fu">select</span>(site_id, weather_day, temp, rain)</span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>daily_from_date_only <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>daily_from_date_only <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="at">weather =</span> already_dated,</span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>  <span class="at">time_col =</span> <span class="cn">NULL</span>,</span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>  <span class="at">date_col =</span> <span class="st">"weather_day"</span>,</span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rain"</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rain"</span>),</span>
 <span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(<span class="at">temp =</span> <span class="st">"mean"</span>, <span class="at">rain =</span> <span class="st">"sum"</span>),</span>
 <span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>  <span class="at">keep_time =</span> <span class="cn">FALSE</span></span>
 <span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>)</span>
@@ -649,10 +656,10 @@ column.</p>
 functions. A character vector applies the same statistics to every
 selected weather variable. This is compact when the same summaries make
 sense for all variables.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>daily_many_stats <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>daily_many_stats <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">weather =</span> hourly_weather,</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>)</span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>)</span>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a></span>
@@ -755,15 +762,15 @@ sense for all variables.</p>
 </table>
 <p>A named list is useful when each weather variable needs its own daily
 definition. Its variable entries must match exactly the selected names
-in <code>weather_cols</code> (or their aliases), apart from the optional
+in <code>value_cols</code> (or their aliases), apart from the optional
 <code>.conditions</code> entry. It does not select additional columns.
 In this example, temperature gets mean, minimum, and maximum; relative
 humidity gets mean and median; rainfall gets total and maximum hourly
 rainfall; and leaf wetness gets sampled wet hours.</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>daily_selected_stats <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>daily_selected_stats <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="at">weather =</span> hourly_weather,</span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
 <span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>    <span class="at">temp =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>),</span>
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>    <span class="at">rh =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"median"</span>),</span>
@@ -850,10 +857,10 @@ the same nesting, such as
 day. This is useful when hourly records are available and the biological
 question is about how many hours per day were favorable. The example
 below counts warm and humid hours using <code>.conditions</code>.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>daily_condition_stats <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>daily_condition_stats <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="at">weather =</span> hourly_weather,</span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>),</span>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>    <span class="at">temp =</span> <span class="st">"mean"</span>,</span>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>    <span class="at">rh =</span> <span class="st">"mean"</span>,</span>
@@ -944,11 +951,11 @@ below counts warm and humid hours using <code>.conditions</code>.</p>
 </table>
 <p>For conditions alone, select no individual weather columns. Condition
 expressions still use the original columns in the full daily group, not
-any aliases from <code>weather_cols</code>.</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>daily_conditions_only <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+any aliases from <code>value_cols</code>.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>daily_conditions_only <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="at">weather =</span> hourly_weather,</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">character</span>(),</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">character</span>(),</span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>    <span class="at">.conditions =</span> <span class="fu">list</span>(</span>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>      <span class="at">favorable_hours =</span> <span class="fu">count_when</span>(temp <span class="sc">&gt;=</span> <span class="dv">18</span> <span class="sc">&amp;</span> temp <span class="sc">&lt;=</span> <span class="dv">26</span> <span class="sc">&amp;</span> rh <span class="sc">&gt;=</span> <span class="dv">90</span>)</span>
@@ -980,7 +987,7 @@ table is used in window-pane feature generation.</p>
 </h3>
 <p>Field datasets often use names such as <code>temp2m</code>,
 <code>prectot</code>, or <code>sradiation</code>. Use
-<code>weather_cols</code> to tell <code>windcut</code> which columns
+<code>value_cols</code> to tell <code>windcut</code> which columns
 should be aggregated. The simplest approach is to pass the real column
 names and use those same names in <code>statistics</code>. There is no
 special meaning attached to names such as <code>temp2m</code> or
@@ -993,10 +1000,10 @@ special meaning attached to names such as <code>temp2m</code> or
 <span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sradiation =</span> <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">600</span> <span class="sc">*</span> <span class="fu">sin</span>(<span class="fu">as.numeric</span>(<span class="fu">format</span>(time, <span class="st">"%H"</span>)) <span class="sc">/</span> <span class="dv">24</span> <span class="sc">*</span> pi)))</span>
 <span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>custom_daily <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>custom_daily <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>  <span class="at">weather =</span> custom_hourly,</span>
 <span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp2m"</span>, <span class="st">"relhum"</span>, <span class="st">"prectot"</span>, <span class="st">"sradiation"</span>),</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp2m"</span>, <span class="st">"relhum"</span>, <span class="st">"prectot"</span>, <span class="st">"sradiation"</span>),</span>
 <span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>    <span class="at">temp2m =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"max"</span>),</span>
 <span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a>    <span class="at">relhum =</span> <span class="st">"mean"</span>,</span>
@@ -1094,17 +1101,17 @@ special meaning attached to names such as <code>temp2m</code> or
 </tbody>
 </table>
 <p>If shorter output names are useful later, use a named
-<code>weather_cols</code> vector. The names on the left become the names
+<code>value_cols</code> vector. The names on the left become the names
 used in <code>statistics</code> and in the output columns; the values on
 the right are the columns in the original dataset. For example,
 <code>air_temp = "temp2m"</code> with
 <code>air_temp = c("mean", "max")</code> produces
 <code>daily_mean_air_temp</code> and <code>daily_max_air_temp</code>
 without renaming the input.</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>custom_daily_short_names <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>custom_daily_short_names <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="at">weather =</span> custom_hourly,</span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(</span>
 <span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>    <span class="at">air_temp =</span> <span class="st">"temp2m"</span>,</span>
 <span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>    <span class="at">humidity =</span> <span class="st">"relhum"</span>,</span>
 <span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>    <span class="at">rain =</span> <span class="st">"prectot"</span>,</span>
@@ -1389,7 +1396,7 @@ biological reference date.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

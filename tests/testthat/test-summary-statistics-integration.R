@@ -140,7 +140,7 @@ test_that("condition-only statistics do not require default weather column names
   expect_equal(features$favorable_hours_window_m04_z00, 2)
 })
 
-test_that("aggregate_weather_daily supports condition summaries", {
+test_that("aggregate_to_daily supports condition summaries", {
   weather <- data.frame(
     site_id = "S01",
     time = as.POSIXct("2024-01-01 00:00:00", tz = "UTC") + seq(0, by = 3600, length.out = 4),
@@ -148,10 +148,10 @@ test_that("aggregate_weather_daily supports condition summaries", {
     relhum = c(88, 92, 95, 80)
   )
 
-  daily <- aggregate_weather_daily(
+  daily <- aggregate_to_daily(
     weather,
     id_col = "site_id",
-    weather_cols = character(),
+    value_cols = character(),
     statistics = list(
       .conditions = list(
         favorable_hours = count_when(temp2m >= 18 & temp2m <= 26 & relhum >= 90)

@@ -1,28 +1,37 @@
-#' Aggregate Weather Observations to Daily Data
+#' Aggregate Measurements to Daily Data
 #'
-#' Converts sub-daily weather observations to one row per day, optionally within
+#' Converts sub-daily observations to one row per day, optionally within
 #' each site or location. The same `statistics` style used by the window
 #' workflow is supported here: use a character vector to apply the same
 #' statistics to every variable, or use a named list to choose different
 #' statistics for different variables. The special `.conditions` entry can be
 #' used for multivariable summaries within each daily group.
 #'
-#' @param weather A weather data frame.
+#' @param weather A data frame of environmental or other numeric measurements.
 #' @param id_col Optional site, location, or series identifier column. If
 #'   supplied, aggregation is done separately within each ID.
 #' @param time_col Name of the timestamp column. Use `NULL` when the input data
 #'   already have a day/date column and no separate timestamp column is needed.
 #' @param date_col Name of the day/date column. If this column already exists in
 #'   `weather`, it is used for daily grouping. If it does not exist,
-#'   `aggregate_weather_daily()` derives it from `time_col` and creates it in
+#'   `aggregate_to_daily()` derives it from `time_col` and creates it in
 #'   the output.
-#' @inheritParams summarise_weather_window
+#' @param value_cols Character vector naming the numeric columns to summarise.
+#'   A named vector maps output variable aliases to input column names. Use
+#'   `character()` to request only multivariable `.conditions` summaries.
+#' @param statistics Required summary specification. A non-empty character
+#'   vector applies the same statistics to every selected column. A named list
+#'   assigns statistics by column name or alias. Each entry is a character
+#'   vector of statistic names or a named list of functions or function names.
+#'   The optional `.conditions` entry is a named list of multivariable
+#'   condition summaries, such as `count_when(temp >= 18 & rh >= 90)`.
+#'   Condition expressions use the original input column names.
 #' @details The configured ID, time, and date columns cannot be selected in
-#'   `weather_cols`. Summary output names must be unique and must not overwrite
+#'   `value_cols`. Summary output names must be unique and must not overwrite
 #'   retained metadata. An input with no rows is rejected.
 #' @param keep_time If `TRUE`, include a daily `POSIXct` time column at midnight.
-#'   This requires either `time_col` or an existing `date_col`.
-#' @param name_prefix Prefix used in aggregated weather columns. The default
+#'   Set to `FALSE` when `time_col = NULL`.
+#' @param name_prefix Prefix used in aggregated columns. The default
 #'   creates names such as `daily_mean_temp` and `daily_sum_rain`.
 #'
 #' @return A daily data frame sorted by ID and date.
@@ -30,23 +39,33 @@
 #' @examples
 #' hourly <- simulate_weather_series(days = 5, n_series = 2, id_col = "site_id", seed = 1)
 #'
-#' aggregate_weather_daily(
+#' aggregate_to_daily(
 #'   hourly,
 #'   id_col = "site_id",
-#'   weather_cols = c("temp", "rh", "rain"),
+#'   value_cols = c("temp", "rh", "rain"),
 #'   statistics = list(temp = c("mean", "max"), rh = "mean", rain = "sum")
 #' )
 #'
 #' @export
-aggregate_weather_daily <- function(
+aggregate_to_daily <- function(
     weather,
     id_col = NULL,
     time_col = "time",
     date_col = "date",
-    weather_cols,
+    value_cols,
     statistics,
     keep_time = TRUE,
     name_prefix = "daily"
+) {
+  .aggregate_daily(
+    weather, id_col, time_col, date_col, value_cols, statistics,
+    keep_time, name_prefix, cols_arg = "value_cols"
+  )
+}
+
+.aggregate_daily <- function(
+    weather, id_col, time_col, date_col, value_cols, statistics,
+    keep_time, name_prefix, cols_arg
 ) {
   if (!is.null(id_col) && (!is.character(id_col) || length(id_col) != 1 || !nzchar(id_col))) {
     stop("`id_col` must be `NULL` or a single non-empty string.", call. = FALSE)
@@ -64,10 +83,11 @@ aggregate_weather_daily <- function(
     stop("`name_prefix` must be a single character string.", call. = FALSE)
   }
 
-  weather_cols <- .resolve_weather_cols(
-    weather_cols, weather, metadata_cols = c(id_col, time_col, date_col)
+  value_cols <- .resolve_weather_cols(
+    value_cols, weather, metadata_cols = c(id_col, time_col, date_col),
+    cols_arg = cols_arg
   )
-  statistics <- .resolve_window_statistics(statistics, names(weather_cols))
+  statistics <- .resolve_window_statistics(statistics, names(value_cols), cols_arg = cols_arg)
   daily_names <- unlist(lapply(names(statistics), function(variable) {
     vapply(names(statistics[[variable]]), function(statistic) {
       .daily_output_name(if (variable == ".conditions") "" else variable, statistic, name_prefix)
@@ -85,7 +105,7 @@ aggregate_weather_daily <- function(
     stop("`date_col` must exist in `weather` when `time_col = NULL`.", call. = FALSE)
   }
 
-  required_cols <- unname(weather_cols)
+  required_cols <- unname(value_cols)
   if (!is.null(time_col)) {
     required_cols <- c(time_col, required_cols)
   }
@@ -156,7 +176,7 @@ aggregate_weather_daily <- function(
             name_prefix = name_prefix
           )
           out[[output_name]] <- .compute_window_statistic(
-            group_data[[weather_cols[[variable]]]],
+            group_data[[value_cols[[variable]]]],
             variable_stats[[statistic_name]]
           )
         }
@@ -173,6 +193,32 @@ aggregate_weather_daily <- function(
   out <- out[do.call(order, out[order_cols]), , drop = FALSE]
   rownames(out) <- NULL
   out
+}
+
+#' Aggregate Weather Observations to Daily Data (Legacy)
+#'
+#' This name is retained for compatibility. Use [aggregate_to_daily()] in new
+#' code, replacing `weather_cols` with `value_cols`.
+#'
+#' @inheritParams aggregate_to_daily
+#' @param weather_cols Column selection passed to `value_cols` in
+#'   [aggregate_to_daily()].
+#' @return A daily data frame sorted by ID and date.
+#' @export
+aggregate_weather_daily <- function(
+    weather,
+    id_col = NULL,
+    time_col = "time",
+    date_col = "date",
+    weather_cols,
+    statistics,
+    keep_time = TRUE,
+    name_prefix = "daily"
+) {
+  .aggregate_daily(
+    weather, id_col, time_col, date_col, weather_cols, statistics,
+    keep_time, name_prefix, cols_arg = "weather_cols"
+  )
 }
 
 .daily_output_name <- function(variable, statistic, name_prefix) {

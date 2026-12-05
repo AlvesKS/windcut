@@ -1,6 +1,6 @@
 Package: windcut
 Title: Weather Time Series Feature Engineering for Plant Disease Epidemiology
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: 
     person(given = "Kaique S.",
            family = "Alves",

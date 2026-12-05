@@ -7,6 +7,12 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+It uses the new coverage output and `sampling_interval` argument. In
+0.1.0, `window_pane()` returns the feature table directly.
+With 0.1.0 installed, run `vignette("window-pane-workflow", package = "windcut")`
+for the matching tutorial.
+
 Run this setup first. It loads the packages used in the article and sets figure
 options.
 
@@ -68,7 +74,7 @@ knitr::kable(assessments)
 ```
 
 The `weather` object is already daily. If your own data are hourly, use
-`aggregate_weather_daily()` before this step and choose the daily statistics
+`aggregate_to_daily()` before this step and choose the daily statistics
 that match each weather variable. Daily column names keep the statistic in the
 name, such as `daily_mean_temp` and `daily_sum_rain`.
 

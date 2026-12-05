@@ -2,7 +2,7 @@
 % Please edit documentation in R/aggregate_weather_daily.R
 \name{aggregate_weather_daily}
 \alias{aggregate_weather_daily}
-\title{Aggregate Weather Observations to Daily Data}
+\title{Aggregate Weather Observations to Daily Data (Legacy)}
 \usage{
 aggregate_weather_daily(
   weather,
@@ -16,7 +16,7 @@ aggregate_weather_daily(
 )
 }
 \arguments{
-\item{weather}{A weather data frame.}
+\item{weather}{A data frame of environmental or other numeric measurements.}
 
 \item{id_col}{Optional site, location, or series identifier column. If
 supplied, aggregation is done separately within each ID.}
@@ -26,57 +26,30 @@ already have a day/date column and no separate timestamp column is needed.}
 
 \item{date_col}{Name of the day/date column. If this column already exists in
 \code{weather}, it is used for daily grouping. If it does not exist,
-\code{aggregate_weather_daily()} derives it from \code{time_col} and creates it in
+\code{aggregate_to_daily()} derives it from \code{time_col} and creates it in
 the output.}
 
-\item{weather_cols}{Required character vector of existing numeric weather
-columns. Column names must be unique, non-missing, and non-empty. If named,
-every entry must have a unique, non-missing, non-empty output alias;
-\code{.conditions} is reserved. No columns are inferred. Use \code{character()}
-explicitly for condition-only summaries.}
+\item{weather_cols}{Column selection passed to \code{value_cols} in
+\code{\link[=aggregate_to_daily]{aggregate_to_daily()}}.}
 
-\item{statistics}{Required summary specification. Use a non-empty character vector to
-apply the same statistics to all \code{weather_cols}, such as
-\code{c("mean", "sd", "IQR")}. Alternatively, use a named list keyed by every
-selected column's output alias (or column name when unnamed), with no
-unknown keys. Each entry must be a non-empty character vector or a nested
-named list of functions or single function names, for example
-\code{list(temp = list(avg = "mean", spread = stats::sd))}. Statistic names
-must be unique, non-missing, and non-empty. No summaries are inferred.
-The optional \code{.conditions} entry is a named list of
-multivariable condition summaries such as
-\code{count_when(temp >= 18 & rh >= 90)}.}
+\item{statistics}{Required summary specification. A non-empty character
+vector applies the same statistics to every selected column. A named list
+assigns statistics by column name or alias. Each entry is a character
+vector of statistic names or a named list of functions or function names.
+The optional \code{.conditions} entry is a named list of multivariable
+condition summaries, such as \code{count_when(temp >= 18 & rh >= 90)}.
+Condition expressions use the original input column names.}
 
 \item{keep_time}{If \code{TRUE}, include a daily \code{POSIXct} time column at midnight.
-This requires either \code{time_col} or an existing \code{date_col}.}
+Set to \code{FALSE} when \code{time_col = NULL}.}
 
-\item{name_prefix}{Prefix used in aggregated weather columns. The default
+\item{name_prefix}{Prefix used in aggregated columns. The default
 creates names such as \code{daily_mean_temp} and \code{daily_sum_rain}.}
 }
 \value{
 A daily data frame sorted by ID and date.
 }
 \description{
-Converts sub-daily weather observations to one row per day, optionally within
-each site or location. The same \code{statistics} style used by the window
-workflow is supported here: use a character vector to apply the same
-statistics to every variable, or use a named list to choose different
-statistics for different variables. The special \code{.conditions} entry can be
-used for multivariable summaries within each daily group.
-}
-\details{
-The configured ID, time, and date columns cannot be selected in
-\code{weather_cols}. Summary output names must be unique and must not overwrite
-retained metadata. An input with no rows is rejected.
-}
-\examples{
-hourly <- simulate_weather_series(days = 5, n_series = 2, id_col = "site_id", seed = 1)
-
-aggregate_weather_daily(
-  hourly,
-  id_col = "site_id",
-  weather_cols = c("temp", "rh", "rain"),
-  statistics = list(temp = c("mean", "max"), rh = "mean", rain = "sum")
-)
-
+This name is retained for compatibility. Use \code{\link[=aggregate_to_daily]{aggregate_to_daily()}} in new
+code, replacing \code{weather_cols} with \code{value_cols}.
 }

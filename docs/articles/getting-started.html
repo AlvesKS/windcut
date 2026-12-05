@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,6 +87,13 @@
 
     
     
+<p><strong>Version:</strong> This tutorial uses windcut 0.2.1. It uses
+<code>aggregate_to_daily()</code> and reads the feature table from
+<code>window_pane(...)$features</code>. In 0.1.0, use
+<code>aggregate_weather_daily()</code>; <code>window_pane()</code>
+returns the feature table directly. With 0.1.0 installed, run
+<code>vignette("getting-started", package = "windcut")</code> for the
+matching tutorial.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(windcut)</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
@@ -390,11 +397,11 @@ site column, the weather columns, and the statistics used to create
 daily variables.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>hourly_weather <span class="ot">&lt;-</span> window_pane_demo_data<span class="sc">$</span>weather_hourly</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>daily_from_hourly <span class="ot">&lt;-</span> <span class="fu">aggregate_weather_daily</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>daily_from_hourly <span class="ot">&lt;-</span> <span class="fu">aggregate_to_daily</span>(</span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">weather =</span> hourly_weather,</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">id_col =</span> <span class="st">"site_id"</span>,</span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">time_col =</span> <span class="st">"time"</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="at">weather_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">"temp"</span>, <span class="st">"rh"</span>, <span class="st">"rain"</span>, <span class="st">"leaf_wetness"</span>),</span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="at">statistics =</span> <span class="fu">list</span>(</span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>    <span class="at">temp =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>),</span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>    <span class="at">rh =</span> <span class="st">"mean"</span>,</span>
@@ -1110,7 +1117,7 @@ models.</li>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

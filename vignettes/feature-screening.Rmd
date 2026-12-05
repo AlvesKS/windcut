@@ -7,6 +7,12 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+The examples pass `window_pane(...)$features` to the screening functions.
+In 0.1.0, pass the table returned directly by `window_pane()`.
+With 0.1.0 installed, run `vignette("feature-screening", package = "windcut")`
+for the matching tutorial.
+
 Run this setup first. It loads the packages used in the article and sets figure
 options used by the screening examples.
 

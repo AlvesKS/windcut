@@ -77,24 +77,26 @@ summarise_weather_window <- function(
   out
 }
 
-.resolve_weather_cols <- function(weather_cols, weather, metadata_cols = character()) {
+.resolve_weather_cols <- function(weather_cols, weather, metadata_cols = character(),
+                                  cols_arg = "weather_cols") {
+  cols_label <- paste0("`", cols_arg, "`")
   if (!is.data.frame(weather)) {
     stop("`weather` must be a data frame.", call. = FALSE)
   }
   .validate_summary_names(names(weather), "Column names in `weather`")
   if (!is.character(weather_cols) || !is.null(dim(weather_cols))) {
-    stop("`weather_cols` must be a character vector; use `character()` for condition-only summaries.", call. = FALSE)
+    stop(cols_label, " must be a character vector; use `character()` for condition-only summaries.", call. = FALSE)
   }
   if (length(weather_cols) == 0) {
     return(stats::setNames(character(), character()))
   }
-  .validate_summary_names(unname(weather_cols), "`weather_cols`")
+  .validate_summary_names(unname(weather_cols), cols_label)
   if (is.null(names(weather_cols))) {
     names(weather_cols) <- weather_cols
   }
-  .validate_summary_names(names(weather_cols), "Aliases in `weather_cols`")
+  .validate_summary_names(names(weather_cols), paste("Aliases in", cols_label))
   if (".conditions" %in% names(weather_cols)) {
-    stop("`.conditions` is reserved and cannot be a `weather_cols` alias.", call. = FALSE)
+    stop("`.conditions` is reserved and cannot be a ", cols_label, " alias.", call. = FALSE)
   }
   missing_cols <- setdiff(weather_cols, names(weather))
   if (length(missing_cols) > 0) {
@@ -102,7 +104,7 @@ summarise_weather_window <- function(
   }
   metadata <- intersect(weather_cols, metadata_cols)
   if (length(metadata) > 0) {
-    stop(sprintf("`weather_cols` cannot aggregate metadata columns: %s.", paste(metadata, collapse = ", ")), call. = FALSE)
+    stop(sprintf("%s cannot aggregate metadata columns: %s.", cols_label, paste(metadata, collapse = ", ")), call. = FALSE)
   }
   numeric_cols <- vapply(weather[unname(weather_cols)], function(x) {
     is.numeric(x) && is.null(dim(x))
@@ -113,11 +115,11 @@ summarise_weather_window <- function(
   weather_cols
 }
 
-.resolve_window_statistics <- function(statistics, variables) {
+.resolve_window_statistics <- function(statistics, variables, cols_arg = "weather_cols") {
   if (is.character(statistics)) {
     statistic_spec <- .resolve_weather_statistic_spec(statistics)
     if (length(variables) == 0) {
-      stop("Empty `weather_cols` requires `.conditions` summaries.", call. = FALSE)
+      stop("Empty `", cols_arg, "` requires `.conditions` summaries.", call. = FALSE)
     }
     out <- stats::setNames(
       rep(list(statistic_spec), length(variables)),

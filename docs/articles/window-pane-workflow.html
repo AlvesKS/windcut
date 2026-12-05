@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">windcut</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,6 +87,12 @@
 
     
     
+<p><strong>Version:</strong> This tutorial uses windcut 0.2.1. It uses
+the new coverage output and <code>sampling_interval</code> argument. In
+0.1.0, <code>window_pane()</code> returns the feature table directly.
+With 0.1.0 installed, run
+<code>vignette("window-pane-workflow", package = "windcut")</code> for
+the matching tutorial.</p>
 <p>Run this setup first. It loads the packages used in the article and
 sets figure options.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(windcut)</span>
@@ -229,8 +235,8 @@ site.</p>
 </tbody>
 </table>
 <p>The <code>weather</code> object is already daily. If your own data
-are hourly, use <code>aggregate_weather_daily()</code> before this step
-and choose the daily statistics that match each weather variable. Daily
+are hourly, use <code>aggregate_to_daily()</code> before this step and
+choose the daily statistics that match each weather variable. Daily
 column names keep the statistic in the name, such as
 <code>daily_mean_temp</code> and <code>daily_sum_rain</code>.</p>
 <p>The <code>site_id</code> column is important because it lets
@@ -1936,7 +1942,7 @@ predictors before modeling.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

@@ -7,6 +7,12 @@ vignette: >
   \usepackage[UTF-8]{inputenc}
 ---
 
+**Version:** This tutorial uses windcut 0.2.1.
+The summaries are extracted from `window_pane(...)$features`. In
+0.1.0, `window_pane()` returns the feature table directly.
+With 0.1.0 installed, run `vignette("biological-weather-summaries", package = "windcut")`
+for the matching tutorial.
+
 This article shows how to turn weather records into predictors that are easier
 to interpret biologically. A mean temperature can be useful, but plant disease
 risk often depends on exposure: how many observations were warm enough, how long

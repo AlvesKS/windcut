@@ -185,8 +185,8 @@ test_that("daily aliases match manual site-by-date calculations", {
   weather <- rbind(weather, transform(weather, time = time + 86400, solar_flux = solar_flux + 10))
   weather <- rbind(transform(weather, site = "A"), transform(weather, site = "B", wind_speed = wind_speed * 3))
   weather <- weather[rev(seq_len(nrow(weather))), ]
-  daily <- aggregate_weather_daily(
-    weather, id_col = "site", weather_cols = c(solar = "solar_flux", wind = "wind_speed"),
+  daily <- aggregate_to_daily(
+    weather, id_col = "site", value_cols = c(solar = "solar_flux", wind = "wind_speed"),
     statistics = list(solar = c("mean", "max"), wind = "sum")
   )
   expect_equal(nrow(daily), 4)
@@ -198,6 +198,33 @@ test_that("daily aliases match manual site-by-date calculations", {
     expect_identical(daily$daily_max_solar[i], max(group$solar_flux, na.rm = TRUE))
     expect_identical(daily$daily_sum_wind[i], sum(group$wind_speed))
   }
+})
+
+test_that("legacy daily aggregation retains named and positional calls", {
+  weather <- weather_api_fixture()
+  cols <- c(solar = "solar_flux")
+  stats <- list(solar = "mean")
+  expected <- aggregate_to_daily(weather, value_cols = cols, statistics = stats)
+  expect_no_warning({
+    named <- aggregate_weather_daily(weather = weather, weather_cols = cols, statistics = stats)
+    positional <- aggregate_weather_daily(weather, NULL, "time", "date", cols, stats)
+  })
+  expect_identical(named, expected)
+  expect_identical(positional, expected)
+})
+
+test_that("daily aggregation diagnostics identify value_cols", {
+  weather <- weather_api_fixture()
+  expect_error(aggregate_to_daily(weather, statistics = "mean"), "value_cols")
+  expect_error(aggregate_to_daily(weather, value_cols = NULL, statistics = "mean"), "value_cols")
+  expect_error(
+    aggregate_to_daily(weather, value_cols = character(), statistics = "mean"),
+    "value_cols.*conditions"
+  )
+  expect_error(
+    aggregate_to_daily(weather, value_cols = c(.conditions = "solar_flux"), statistics = "mean"),
+    "value_cols"
+  )
 })
 
 test_that("scan and pane aliases match manual half-open window calculations", {

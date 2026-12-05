@@ -36,7 +36,7 @@ test_that("default multi-series output works with simulate_assessment_data", {
   expect_equal(assessments$series_id, c("S01", "S02", "S03"))
 })
 
-test_that("aggregate_weather_daily creates daily rows by series", {
+test_that("aggregate_to_daily creates daily rows by series", {
   hourly <- simulate_weather_series(
     days = 4,
     n_series = 3,
@@ -44,10 +44,10 @@ test_that("aggregate_weather_daily creates daily rows by series", {
     seed = 2
   )
 
-  daily <- aggregate_weather_daily(
+  daily <- aggregate_to_daily(
     hourly,
     id_col = "site_id",
-    weather_cols = c("temp", "rh", "rain", "leaf_wetness"),
+    value_cols = c("temp", "rh", "rain", "leaf_wetness"),
     statistics = list(
       temp = c("mean", "max"),
       rh = "mean",
@@ -62,14 +62,14 @@ test_that("aggregate_weather_daily creates daily rows by series", {
   expect_equal(unique(as.numeric(table(daily$site_id))), 4)
 })
 
-test_that("aggregate_weather_daily accepts arbitrary weather columns and statistics", {
+test_that("aggregate_to_daily accepts arbitrary weather columns and statistics", {
   hourly <- simulate_weather_series(days = 2, seed = 3)
   names(hourly)[names(hourly) == "temp"] <- "temp2m"
   hourly$sradiation <- seq_len(nrow(hourly))
 
-  daily <- aggregate_weather_daily(
+  daily <- aggregate_to_daily(
     hourly,
-    weather_cols = c(air_temp = "temp2m", solar = "sradiation"),
+    value_cols = c(air_temp = "temp2m", solar = "sradiation"),
     statistics = list(
       air_temp = list(avg = "mean", p90 = function(x, na.rm = TRUE) stats::quantile(x, 0.9, na.rm = na.rm)),
       solar = "sum"
@@ -80,16 +80,16 @@ test_that("aggregate_weather_daily accepts arbitrary weather columns and statist
   expect_equal(nrow(daily), 2)
 })
 
-test_that("aggregate_weather_daily can use original weather column names directly", {
+test_that("aggregate_to_daily can use original weather column names directly", {
   hourly <- simulate_weather_series(days = 2, seed = 31)
   names(hourly)[names(hourly) == "temp"] <- "temp2m"
   names(hourly)[names(hourly) == "rh"] <- "relhum"
   names(hourly)[names(hourly) == "rain"] <- "prectot"
   hourly$sradiation <- seq_len(nrow(hourly))
 
-  daily <- aggregate_weather_daily(
+  daily <- aggregate_to_daily(
     hourly,
-    weather_cols = c("temp2m", "relhum", "prectot", "sradiation"),
+    value_cols = c("temp2m", "relhum", "prectot", "sradiation"),
     statistics = list(
       temp2m = c("mean", "max"),
       relhum = "mean",
@@ -102,16 +102,16 @@ test_that("aggregate_weather_daily can use original weather column names directl
   expect_equal(nrow(daily), 2)
 })
 
-test_that("aggregate_weather_daily can use an existing date column", {
+test_that("aggregate_to_daily can use an existing date column", {
   hourly <- simulate_weather_series(days = 3, n_series = 2, id_col = "site_id", seed = 4)
   hourly$weather_day <- as.Date(hourly$time)
 
-  daily <- aggregate_weather_daily(
+  daily <- aggregate_to_daily(
     hourly,
     id_col = "site_id",
     time_col = "time",
     date_col = "weather_day",
-    weather_cols = c("temp", "rain"),
+    value_cols = c("temp", "rain"),
     statistics = list(temp = "mean", rain = "sum")
   )
 
@@ -120,7 +120,7 @@ test_that("aggregate_weather_daily can use an existing date column", {
   expect_equal(unique(as.numeric(table(daily$site_id))), 3)
 })
 
-test_that("aggregate_weather_daily can aggregate already dated data without a time column", {
+test_that("aggregate_to_daily can aggregate already dated data without a time column", {
   daily_input <- data.frame(
     site_id = rep(c("S01", "S02"), each = 4),
     day = rep(as.Date("2024-01-01") + 0:1, each = 2, times = 2),
@@ -128,12 +128,12 @@ test_that("aggregate_weather_daily can aggregate already dated data without a ti
     rain = rep(c(0, 2), 4)
   )
 
-  daily <- aggregate_weather_daily(
+  daily <- aggregate_to_daily(
     daily_input,
     id_col = "site_id",
     time_col = NULL,
     date_col = "day",
-    weather_cols = c("temp", "rain"),
+    value_cols = c("temp", "rain"),
     statistics = list(temp = "mean", rain = "sum"),
     keep_time = FALSE
   )
