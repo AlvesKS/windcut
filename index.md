@@ -41,7 +41,15 @@ correction, then reduce highly correlated predictors before downstream modeling.
 
 ## Installation
 
-Install the development version from GitHub:
+Install the stable release from [CRAN](https://CRAN.R-project.org/package=windcut):
+
+```r
+install.packages("windcut")
+```
+
+For tutorials that match your installed release, run `browseVignettes("windcut")`.
+To follow the quick start and tutorials on this website, install the development
+version from GitHub:
 
 ```r
 install.packages("pak")
