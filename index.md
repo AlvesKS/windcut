@@ -4,9 +4,9 @@ title: windcut
 
 # windcut <img src="logo.png" align="right" height="180" alt="windcut logo" class="home-inline-logo" />
 
-`windcut` helps plant disease epidemiologists convert weather time series into
-relative-time window features that can be used in forecasting and explanatory
-models of disease intensity.
+`windcut` helps plant disease epidemiologists turn environmental time series
+into predictors. Summarise measurements such as rainfall or soil moisture
+over periods defined relative to a biological event, such as flowering.
 
 ```{=html}
 <style>
@@ -68,7 +68,7 @@ correction, then reduce highly correlated predictors before downstream modeling.
 1. Start with the Getting Started tutorial to understand the core workflow.
 2. Move to the window-pane tutorial to think like an epidemiologist when defining candidate periods.
 3. Use the feature-screening tutorial to prioritize windows before fitting predictive models.
-4. Explore the FDA tutorial when you want to work with entire weather trajectories instead of pre-cut windows.
+4. Explore the FDA tutorial to identify periods when environmental trajectories differ between groups.
 
 ## Installation
 

@@ -1,9 +1,9 @@
 # windcut
 
 `windcut` is an R package for plant disease epidemiologists who need to turn
-raw weather time series into model-ready predictors. Define windows before,
-after, or around a biological reference date, then summarise the weather
-within each window for downstream modeling.
+environmental time series into predictors. Define windows before, after,
+or around a biological event such as flowering, then summarise measurements
+such as rainfall or soil moisture within each window.
 
 <!-- badges: start -->
 <a href="https://CRAN.R-project.org/package=windcut"><img height="20" src="https://www.r-pkg.org/badges/version/windcut" alt="Current CRAN release"></a>
@@ -23,12 +23,19 @@ install.packages("windcut")
 browseVignettes(package = "windcut")
 ```
 
-**Development version (0.2.1).** The website tutorials and the examples below
-use 0.2.1. To install the exact build used in the manuscript, follow the
+**GitHub release (0.2.1).** To follow the website tutorials and the examples
+below, install this version in a fresh R session:
+
+```r
+install.packages("pak")
+pak::pak("AlvesKS/windcut@v0.2.1")
+```
+
+To install the exact build used in the manuscript, follow the
 [reproduction instructions](https://github.com/AlvesKS/windcut-manuscript#run-it-yourself).
 Run `packageVersion("windcut")` to check your installed version.
 
-| Workflow | CRAN 0.1.0 | Development 0.2.1 |
+| Workflow | CRAN 0.1.0 | GitHub 0.2.1 |
 |---|---|---|
 | Daily aggregation | `aggregate_weather_daily(weather_cols = ...)` | `aggregate_to_daily(value_cols = ...)` |
 | Define windows | `make_windows()` for a regular grid | `make_windows()` or `define_windows()` for explicit intervals |
@@ -42,27 +49,30 @@ source("scripts/build_site.R")
 
 ## Why `windcut`?
 
-Disease intensity is often driven by weather in biologically meaningful periods
+Disease intensity can depend on environmental conditions during periods
 that are not known in advance. Instead of choosing one arbitrary period, you
 can scan many windows relative to each reference date and ask which combination
-of timing and weather variables is most informative.
+of timing and environmental variables is most informative.
 
 Windows can be generated in two ways: fixed-width windows that slide through
 time, such as `window_m05_z00`, `window_m04_p01`, and `window_m03_p02`, or
 variable-width windows that also compare different exposure durations. In these
 labels, `m` means before the reference date, `z` means the reference date, and
-`p` means after the reference date.
+`p` means after the reference date. The first boundary is included and the
+second is excluded: `window_m05_z00` covers the five days before the
+reference date when the unit is days.
 
 ## Core workflow
 
-1. Validate and standardise a weather time series.
+1. Validate and standardise an environmental time series.
 2. Generate candidate windows with `make_windows()` or enter your own periods
    with `define_windows(list(c(-15, -10), c(-11, -3)))`.
-3. Compute weather summaries per window with `scan_windows()`.
-4. Expand those summaries across site-specific reference dates with `window_pane()`.
-5. Screen candidate predictors with `screen_window_features()`.
-6. Reduce redundant predictors with `screen_feature_correlations()`.
-7. Build FDA-based summaries with interval-driven feature extraction.
+3. Apply the windows and summary rules to each assessment with `window_pane()`.
+4. Inspect coverage and reduce redundancy with `screen_feature_correlations()`.
+5. Optionally explore associations with the response using `screen_window_features()`.
+
+Alternatively, use `run_fda_analysis()` to compare environmental trajectories
+between groups and `extract_fda_features()` to summarise the selected intervals.
 
 ## Example (0.2.1)
 
@@ -135,7 +145,7 @@ aliases), with custom functions nested under each variable and an optional
 Condition expressions refer to original input column names, not aliases.
 
 ```r
-weather <- simulate_weather_series()
+weather <- simulate_weather_series(seed = 40)
 
 weather <- weather |>
   derive_vpd(temp, rh) |>
@@ -169,18 +179,27 @@ summary_statistics <- list(
   )
 )
 
+# Slide a 24-hour window through the 72 hours before assessment.
 windows <- make_windows(min_offset = -72, max_offset = 0, width = 24, reference_col = "assessment_time")
-assessments <- simulate_assessment_data(weather)
+assessments <- simulate_assessment_data(weather, seed = 42)
 
 features <- window_pane(
   weather = weather,
   assessments = assessments,
   windows = windows,
+  unit = "hours",
   reference_col = "assessment_time",
   weather_cols = c("temp", "rh", "rain", "leaf_wetness_est"),
   statistics = summary_statistics
 )$features
 ```
+
+The feature table contains one row per assessment. For the final 24 hours
+before assessment, the column names include:
+
+- `temp_mean_window_m24_z00`
+- `rain_total_window_m24_z00`
+- `favorable_hours_window_m24_z00`
 
 For richer simulated data with daily seasonality, rain events, and one
 site-specific disease assessment per weather series, use:
@@ -194,13 +213,6 @@ weather <- simulate_weather_series(
 )
 assessments <- simulate_assessment_data(weather, id_col = "site_id", seed = 42)
 ```
-
-The result is a single row per assessment with one column per
-metric-window combination, such as:
-
-- `temp_mean_window_m03_z00`
-- `rain_sum_window_m05_z00`
-- `rh_days_at_or_above_90_window_m10_m05`
 
 ## Current summaries
 

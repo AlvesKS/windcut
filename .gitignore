@@ -2,6 +2,7 @@
 .RData
 .Ruserdata
 .cache/
+/tmp/
 .pkgdown-assets/
 .r-library/
 windcut.Rcheck/

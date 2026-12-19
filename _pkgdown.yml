@@ -7,7 +7,7 @@ template:
 
 home:
   title: windcut
-  description: Weather time series feature engineering for plant disease epidemiology
+  description: Environmental predictors for plant disease epidemiology
 
 navbar:
   structure:

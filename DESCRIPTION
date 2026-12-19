@@ -1,5 +1,5 @@
 Package: windcut
-Title: Weather Time Series Feature Engineering for Plant Disease Epidemiology
+Title: Environmental Predictors for Plant Disease Epidemiology
 Version: 0.2.1
 Authors@R: 
     person(given = "Kaique S.",
@@ -7,12 +7,11 @@ Authors@R:
            role = c("aut", "cre"),
            email = "kaiquedsalves@gmail.com",
            comment = c(ORCID = "0000-0001-9187-0252"))
-Description: Tools for transforming weather time series into model-ready
-    features for plant disease epidemiology. The package supports
-    relative-time window panes around biological reference dates,
-    biologically interpretable weather summaries, feature screening, and
-    functional data analysis workflows for comparing weather trajectories
-    between disease classes.
+Description: Construct predictors from environmental time series for the
+    study of plant disease epidemics. Summarise measurements in windows
+    defined relative to biological events or use functional data analysis
+    to identify periods when trajectories differ between disease classes.
+    Inspect observation coverage and screen predictors for redundancy.
 License: MIT + file LICENSE
 URL: https://github.com/AlvesKS/windcut, https://alvesks.github.io/windcut/
 BugReports: https://github.com/AlvesKS/windcut/issues

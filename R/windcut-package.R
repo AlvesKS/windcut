@@ -1,9 +1,10 @@
-#' windcut: Weather Time Series Feature Engineering for Plant Disease Epidemiology
+#' windcut: Environmental Predictors for Plant Disease Epidemiology
 #'
-#' `windcut` provides functions to validate weather series, generate candidate
-#' relative-time windows, summarise weather inside those windows, simulate
-#' weather and assessment datasets, and create model-ready feature tables for
-#' plant disease epidemiology workflows.
+#' `windcut` constructs predictors from environmental time series aligned
+#' to biological events. Define windows directly or identify intervals by
+#' comparing trajectories between disease classes. Inspect observation
+#' coverage and screen the resulting predictors for redundancy.
+#' Simulated weather and assessment datasets are available for practice.
 #'
 #' @keywords internal
 "_PACKAGE"
