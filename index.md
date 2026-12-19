@@ -4,6 +4,32 @@ title: windcut
 
 # windcut <img src="logo.png" align="right" height="180" alt="windcut logo" class="home-inline-logo" />
 
+`windcut` helps plant disease epidemiologists convert weather time series into
+relative-time window features that can be used in forecasting and explanatory
+models of disease intensity.
+
+```{=html}
+<style>
+.template-home .package-badges {
+  clear: both;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+.template-home .package-badges a img {
+  display: block;
+  width: auto;
+  height: 20px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 767px) {
+  .template-home .page-header img.logo { width: 84px; }
+}
+</style>
 <div class="package-badges">
 <a href="https://CRAN.R-project.org/package=windcut"><img src="https://www.r-pkg.org/badges/version/windcut" alt="Current CRAN release"></a>
 <a href="https://cranlogs.r-pkg.org/badges/grand-total/windcut"><img src="https://cranlogs.r-pkg.org/badges/grand-total/windcut" alt="Total CRAN downloads"></a>
@@ -11,10 +37,7 @@ title: windcut
 <a href="https://github.com/AlvesKS/windcut/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/AlvesKS/windcut/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R CMD check status"></a>
 <a href="https://doi.org/10.5281/zenodo.24868748"><img src="https://zenodo.org/badge/doi/10.5281/zenodo.24868748.svg" alt="Preprint DOI: 10.5281/zenodo.24868748"></a>
 </div>
-
-`windcut` helps plant disease epidemiologists convert weather time series into
-relative-time window features that can be used in forecasting and explanatory
-models of disease intensity.
+```
 
 ::: {.grid-cards}
 ::: {.feature-card}
