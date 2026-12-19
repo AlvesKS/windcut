@@ -4,6 +4,14 @@ title: windcut
 
 # windcut <img src="logo.png" align="right" height="180" alt="windcut logo" class="home-inline-logo" />
 
+<div class="package-badges">
+<a href="https://CRAN.R-project.org/package=windcut"><img src="https://www.r-pkg.org/badges/version/windcut" alt="Current CRAN release"></a>
+<a href="https://cranlogs.r-pkg.org/badges/grand-total/windcut"><img src="https://cranlogs.r-pkg.org/badges/grand-total/windcut" alt="Total CRAN downloads"></a>
+<a href="https://cranlogs.r-pkg.org/badges/last-month/windcut"><img src="https://cranlogs.r-pkg.org/badges/last-month/windcut" alt="Monthly CRAN downloads"></a>
+<a href="https://github.com/AlvesKS/windcut/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/AlvesKS/windcut/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R CMD check status"></a>
+<a href="https://doi.org/10.5281/zenodo.24868748"><img src="https://zenodo.org/badge/doi/10.5281/zenodo.24868748.svg" alt="Preprint DOI: 10.5281/zenodo.24868748"></a>
+</div>
+
 `windcut` helps plant disease epidemiologists convert weather time series into
 relative-time window features that can be used in forecasting and explanatory
 models of disease intensity.

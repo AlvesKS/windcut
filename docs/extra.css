@@ -133,7 +133,7 @@
 }
 
 .visual-grid img,
-.template-home img:not(.logo) {
+.template-home img:not(.logo, .package-badges img) {
   width: 100%;
   border-radius: 18px;
   border: 1px solid #d8e2da;
@@ -172,9 +172,26 @@
 }
 
 [data-bs-theme="dark"] .visual-grid img,
-[data-bs-theme="dark"] .template-home img:not(.logo) {
+[data-bs-theme="dark"] .template-home img:not(.logo, .package-badges img) {
   border: 1px solid #33443a;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+}
+
+.package-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.package-badges > p {
+  display: contents;
+}
+
+.package-badges img {
+  display: block;
+  height: 20px;
+  width: auto;
 }
 
 [data-bs-theme="dark"] .markdown-body pre,
