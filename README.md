@@ -5,6 +5,14 @@ raw weather time series into model-ready predictors. Define windows before,
 after, or around a biological reference date, then summarise the weather
 within each window for downstream modeling.
 
+<!-- badges: start -->
+<a href="https://CRAN.R-project.org/package=windcut"><img height="20" src="https://www.r-pkg.org/badges/version/windcut" alt="Current CRAN release"></a>
+<a href="https://cranlogs.r-pkg.org/badges/grand-total/windcut"><img height="20" src="https://cranlogs.r-pkg.org/badges/grand-total/windcut" alt="Total CRAN downloads"></a>
+<a href="https://cranlogs.r-pkg.org/badges/last-month/windcut"><img height="20" src="https://cranlogs.r-pkg.org/badges/last-month/windcut" alt="Monthly CRAN downloads"></a>
+<a href="https://github.com/AlvesKS/windcut/actions/workflows/R-CMD-check.yaml"><img height="20" src="https://github.com/AlvesKS/windcut/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R CMD check status"></a>
+<a href="https://doi.org/10.5281/zenodo.24868748"><img height="20" src="https://zenodo.org/badge/doi/10.5281/zenodo.24868748.svg" alt="Preprint DOI: 10.5281/zenodo.24868748"></a>
+<!-- badges: end -->
+
 ## Installation and tutorials
 
 **CRAN release (0.1.0).** Install the package from CRAN and open its bundled
